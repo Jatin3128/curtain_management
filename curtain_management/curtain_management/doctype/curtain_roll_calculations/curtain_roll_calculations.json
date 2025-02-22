@@ -1,0 +1,55 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-02-23 03:01:25.540525",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tube",
+  "column_break_huqq",
+  "bottom",
+  "column_break_gipb",
+  "fabric"
+ ],
+ "fields": [
+  {
+   "fieldname": "tube",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Tube"
+  },
+  {
+   "fieldname": "column_break_huqq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bottom",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Bottom"
+  },
+  {
+   "fieldname": "column_break_gipb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fabric",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Fabric"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-02-23 03:04:27.792104",
+ "modified_by": "Administrator",
+ "module": "Curtain Management",
+ "name": "Curtain Roll Calculations",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

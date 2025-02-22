@@ -1,0 +1,176 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:CR-{customer}-{MM}-{####}",
+ "creation": "2025-02-23 02:47:36.178667",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_mavu",
+  "customer",
+  "type_of_curtain",
+  "colour",
+  "column_break_xwlu",
+  "date",
+  "sales_person",
+  "phone_no",
+  "column_break_ueoh",
+  "total_sr_mtr",
+  "amended_from",
+  "section_break_eqad",
+  "address",
+  "full_address",
+  "section_break_gmms",
+  "column_break_tvuc",
+  "items",
+  "section_break_gdrk",
+  "calculation",
+  "section_break_tlfb",
+  "comments"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_mavu",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Curtain Roll",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "type_of_curtain",
+   "fieldtype": "Data",
+   "label": "Type Of Curtain",
+   "translatable": 1
+  },
+  {
+   "fieldname": "colour",
+   "fieldtype": "Data",
+   "label": "Colour",
+   "translatable": 1
+  },
+  {
+   "fieldname": "column_break_xwlu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "fieldname": "sales_person",
+   "fieldtype": "Link",
+   "label": "Sales Person",
+   "options": "Sales Person"
+  },
+  {
+   "fieldname": "column_break_ueoh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_sr_mtr",
+   "fieldtype": "Data",
+   "label": "Total SR MTR",
+   "translatable": 1
+  },
+  {
+   "fieldname": "section_break_eqad",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Link",
+   "label": "Address",
+   "options": "Address"
+  },
+  {
+   "fieldname": "full_address",
+   "fieldtype": "HTML",
+   "label": "Full Address"
+  },
+  {
+   "fieldname": "section_break_gmms",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "Curtain Roll Item"
+  },
+  {
+   "fieldname": "section_break_tlfb",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "comments",
+   "fieldtype": "Small Text",
+   "label": "Comments",
+   "max_height": "75px",
+   "translatable": 1
+  },
+  {
+   "fieldname": "column_break_tvuc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "calculation",
+   "fieldtype": "Table",
+   "label": "Calculation",
+   "options": "Curtain Roll Calculations",
+   "width": "150px"
+  },
+  {
+   "fieldname": "section_break_gdrk",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fetch_from": "sales_person.custom_phone_no",
+   "fieldname": "phone_no",
+   "fieldtype": "Data",
+   "label": "Phone No",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-02-23 03:33:06.607452",
+ "modified_by": "Administrator",
+ "module": "Curtain Management",
+ "name": "Curtain Roll",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

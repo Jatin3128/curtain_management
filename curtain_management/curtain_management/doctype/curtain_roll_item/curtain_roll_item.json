@@ -1,0 +1,135 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-02-23 02:46:28.107659",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "width",
+  "height",
+  "column_break_onin",
+  "qty",
+  "motor",
+  "section_break_qjwo",
+  "colour",
+  "column_break_lyjq",
+  "print",
+  "section_break_fkoo",
+  "remote",
+  "manual",
+  "column_break_fqlb",
+  "3845"
+ ],
+ "fields": [
+  {
+   "columns": 1,
+   "fieldname": "width",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Width",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "height",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Height",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_onin",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "default": "1",
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "QTY",
+   "non_negative": 1,
+   "precision": "0",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "default": "0",
+   "fieldname": "motor",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Motor"
+  },
+  {
+   "fieldname": "section_break_qjwo",
+   "fieldtype": "Section Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "colour",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Colour",
+   "translatable": 1
+  },
+  {
+   "fieldname": "column_break_lyjq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "print",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Print",
+   "translatable": 1
+  },
+  {
+   "fieldname": "section_break_fkoo",
+   "fieldtype": "Section Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "remote",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Remote",
+   "translatable": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "manual",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Manual",
+   "translatable": 1
+  },
+  {
+   "fieldname": "column_break_fqlb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "3845",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "38/45",
+   "options": "\n38\n45"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-02-23 03:38:27.405507",
+ "modified_by": "Administrator",
+ "module": "Curtain Management",
+ "name": "Curtain Roll Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
