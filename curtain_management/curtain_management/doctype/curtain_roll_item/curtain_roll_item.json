@@ -8,18 +8,46 @@
  "field_order": [
   "width",
   "height",
+  "type",
   "column_break_onin",
   "qty",
-  "motor",
-  "section_break_qjwo",
   "colour",
-  "column_break_lyjq",
   "print",
   "section_break_fkoo",
   "remote",
-  "manual",
+  "motor",
+  "motor_qty",
   "column_break_fqlb",
-  "3845"
+  "3845",
+  "pipe",
+  "machine",
+  "auto_fetched_accessory_section",
+  "double_sided_tape",
+  "chain",
+  "bottom_lock",
+  "macroni_pipe",
+  "tape",
+  "column_break_pyaa",
+  "double_sided_tape_qty",
+  "chain_qty",
+  "bottom_lock_qty",
+  "macroni_pipe_qty",
+  "tape_qty",
+  "column_break_uqph",
+  "dst_uom",
+  "chain_uom",
+  "bottom_lock_uom",
+  "macroni_pipe_uom",
+  "tape_uom",
+  "section_break_nlih",
+  "fabric",
+  "fabric_qty",
+  "column_break_jvhr",
+  "tube",
+  "tube_qty",
+  "column_break_jilg",
+  "bottom",
+  "bottom_qty"
  ],
  "fields": [
   {
@@ -57,34 +85,10 @@
   },
   {
    "columns": 1,
-   "default": "0",
-   "fieldname": "motor",
-   "fieldtype": "Check",
-   "in_list_view": 1,
-   "label": "Motor"
-  },
-  {
-   "fieldname": "section_break_qjwo",
-   "fieldtype": "Section Break"
-  },
-  {
-   "columns": 1,
    "fieldname": "colour",
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Colour",
-   "translatable": 1
-  },
-  {
-   "fieldname": "column_break_lyjq",
-   "fieldtype": "Column Break"
-  },
-  {
-   "columns": 1,
-   "fieldname": "print",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Print",
    "translatable": 1
   },
   {
@@ -94,36 +98,246 @@
   {
    "columns": 1,
    "fieldname": "remote",
-   "fieldtype": "Data",
+   "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Remote",
-   "translatable": 1
-  },
-  {
-   "columns": 1,
-   "fieldname": "manual",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Manual",
-   "translatable": 1
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Remote\"]]",
+   "options": "Item",
+   "read_only": 1
   },
   {
    "fieldname": "column_break_fqlb",
    "fieldtype": "Column Break"
   },
   {
-   "columns": 1,
    "fieldname": "3845",
    "fieldtype": "Select",
-   "in_list_view": 1,
    "label": "38/45",
    "options": "\n38\n45"
+  },
+  {
+   "columns": 1,
+   "default": "0",
+   "fieldname": "print",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Print"
+  },
+  {
+   "columns": 1,
+   "fieldname": "motor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Motor",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Motor\"]]",
+   "options": "Item"
+  },
+  {
+   "columns": 1,
+   "fieldname": "type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Type",
+   "options": "\nManual\nMotorized",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "pipe",
+   "fieldtype": "Link",
+   "label": "Pipe",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"pipe\"]]",
+   "options": "Item"
+  },
+  {
+   "columns": 1,
+   "fieldname": "machine",
+   "fieldtype": "Link",
+   "label": "Machine",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Machine\"]]",
+   "options": "Item"
+  },
+  {
+   "fieldname": "auto_fetched_accessory_section",
+   "fieldtype": "Section Break",
+   "label": "Auto fetched Accessory"
+  },
+  {
+   "default": "Double Sided Tape",
+   "fieldname": "double_sided_tape",
+   "fieldtype": "Link",
+   "label": "Double Sided Tape",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "chain",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Chain",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Chain\"]]",
+   "options": "Item"
+  },
+  {
+   "default": "Bottom Lock",
+   "fieldname": "bottom_lock",
+   "fieldtype": "Link",
+   "label": "Bottom Lock",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "default": "Macroni Pipe",
+   "fieldname": "macroni_pipe",
+   "fieldtype": "Link",
+   "label": "Macroni Pipe",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "default": "Tape",
+   "fieldname": "tape",
+   "fieldtype": "Link",
+   "label": "Tape",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_uqph",
+   "fieldtype": "Column Break",
+   "hidden": 1
+  },
+  {
+   "fetch_from": "double_sided_tape.stock_uom",
+   "fieldname": "dst_uom",
+   "fieldtype": "Data",
+   "label": "DST UOM",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "chain.stock_uom",
+   "fieldname": "chain_uom",
+   "fieldtype": "Data",
+   "label": "Chain UOM",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "bottom_lock.stock_uom",
+   "fieldname": "bottom_lock_uom",
+   "fieldtype": "Data",
+   "label": "Bottom Lock UOM",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "macroni_pipe.stock_uom",
+   "fieldname": "macroni_pipe_uom",
+   "fieldtype": "Data",
+   "label": "Macroni Pipe UOM",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "tape.stock_uom",
+   "fieldname": "tape_uom",
+   "fieldtype": "Data",
+   "label": "Tape UOM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_pyaa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "chain_qty",
+   "fieldtype": "Float",
+   "label": "Chain QTY"
+  },
+  {
+   "fieldname": "bottom_lock_qty",
+   "fieldtype": "Float",
+   "label": "Bottom Lock QTY"
+  },
+  {
+   "fieldname": "macroni_pipe_qty",
+   "fieldtype": "Float",
+   "label": "Macroni Pipe QTY"
+  },
+  {
+   "fieldname": "tape_qty",
+   "fieldtype": "Float",
+   "label": "Tape QTY"
+  },
+  {
+   "fieldname": "section_break_nlih",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_jvhr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_jilg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "motor_qty",
+   "fieldtype": "Float",
+   "label": "Motor QTY",
+   "precision": "0"
+  },
+  {
+   "fieldname": "double_sided_tape_qty",
+   "fieldtype": "Float",
+   "label": "Double Sided Tape QTY",
+   "precision": "2"
+  },
+  {
+   "description": "In Square Meter",
+   "fieldname": "tube_qty",
+   "fieldtype": "Float",
+   "label": "Tube QTY",
+   "precision": "2"
+  },
+  {
+   "description": "In Square Meter",
+   "fieldname": "fabric_qty",
+   "fieldtype": "Float",
+   "label": "Fabric QTY",
+   "precision": "2"
+  },
+  {
+   "description": "In Square Meter",
+   "fieldname": "bottom_qty",
+   "fieldtype": "Float",
+   "label": "Bottom QTY",
+   "precision": "2"
+  },
+  {
+   "default": "Fabric",
+   "fieldname": "fabric",
+   "fieldtype": "Link",
+   "label": "Fabric",
+   "options": "Item"
+  },
+  {
+   "default": "Tube",
+   "fieldname": "tube",
+   "fieldtype": "Link",
+   "label": "Tube",
+   "options": "Item"
+  },
+  {
+   "default": "Bottom",
+   "fieldname": "bottom",
+   "fieldtype": "Link",
+   "label": "Bottom",
+   "options": "Item"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-02-23 03:38:27.405507",
+ "modified": "2025-03-02 04:17:05.297040",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Roll Item",

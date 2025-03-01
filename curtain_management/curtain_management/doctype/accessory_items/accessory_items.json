@@ -1,0 +1,86 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-02-25 01:04:33.693893",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "curtain_type",
+  "column_break_lwei",
+  "pipe",
+  "machine",
+  "motor",
+  "remote",
+  "column_break_dnlo",
+  "qty"
+ ],
+ "fields": [
+  {
+   "fieldname": "column_break_lwei",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_dnlo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "curtain_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Curtain Type",
+   "options": "\nManual\nMotorized"
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty",
+   "precision": "2"
+  },
+  {
+   "fieldname": "pipe",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Pipe",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"pipe\"]]",
+   "options": "Item"
+  },
+  {
+   "fieldname": "machine",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Machine",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Machine\"]]",
+   "options": "Item"
+  },
+  {
+   "fieldname": "motor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Motor",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Motor\"]]",
+   "options": "Item"
+  },
+  {
+   "fieldname": "remote",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Remote",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Remote\"]]",
+   "options": "Item"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-02-27 02:13:08.899386",
+ "modified_by": "Administrator",
+ "module": "Curtain Management",
+ "name": "accessory items",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

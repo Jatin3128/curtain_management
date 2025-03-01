@@ -16,6 +16,8 @@
   "phone_no",
   "column_break_ueoh",
   "total_sr_mtr",
+  "ratesq_meter",
+  "quotation",
   "amended_from",
   "section_break_eqad",
   "address",
@@ -23,6 +25,7 @@
   "section_break_gmms",
   "column_break_tvuc",
   "items",
+  "accessory",
   "section_break_gdrk",
   "calculation",
   "section_break_tlfb",
@@ -51,8 +54,9 @@
   },
   {
    "fieldname": "type_of_curtain",
-   "fieldtype": "Data",
+   "fieldtype": "Select",
    "label": "Type Of Curtain",
+   "options": "\nManual\nMotorized",
    "translatable": 1
   },
   {
@@ -143,12 +147,31 @@
    "fieldtype": "Data",
    "label": "Phone No",
    "read_only": 1
+  },
+  {
+   "fieldname": "accessory",
+   "fieldtype": "Table",
+   "hidden": 1,
+   "label": "Accessory",
+   "options": "accessory items"
+  },
+  {
+   "fieldname": "ratesq_meter",
+   "fieldtype": "Currency",
+   "label": "Rate/SQ Meter"
+  },
+  {
+   "fieldname": "quotation",
+   "fieldtype": "Link",
+   "label": "Quotation",
+   "options": "Quotation",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-02-23 03:33:06.607452",
+ "modified": "2025-03-01 23:00:28.229326",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Roll",

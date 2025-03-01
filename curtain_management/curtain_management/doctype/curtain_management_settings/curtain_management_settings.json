@@ -1,0 +1,85 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-03-02 02:57:16.809542",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "auth_key",
+  "column_break_doba",
+  "auth_secret",
+  "item_mapping_section",
+  "item_map_curtain_roll"
+ ],
+ "fields": [
+  {
+   "fieldname": "item_mapping_section",
+   "fieldtype": "Section Break",
+   "label": "Item Mapping"
+  },
+  {
+   "description": "This is mapping for auto fetched item.",
+   "fieldname": "item_map_curtain_roll",
+   "fieldtype": "Table",
+   "label": "Item Map Curtain Roll",
+   "options": "Item Map Curtain Roll"
+  },
+  {
+   "fieldname": "auth_key",
+   "fieldtype": "Data",
+   "label": "Auth key"
+  },
+  {
+   "fieldname": "column_break_doba",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "auth_secret",
+   "fieldtype": "Password",
+   "label": "Auth Secret"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2025-03-02 03:37:08.760378",
+ "modified_by": "Administrator",
+ "module": "Curtain Management",
+ "name": "Curtain Management Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Curtain management admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Administrator",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
