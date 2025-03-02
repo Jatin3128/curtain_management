@@ -242,3 +242,7 @@ doctype_js = {"Quotation" : "public/js/quotation.js"}
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+# Fixtures
+# --------
+fixtures = ["Accessory Type", "Curtain Management Settings"]
+

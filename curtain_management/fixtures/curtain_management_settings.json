@@ -1,0 +1,117 @@
+[
+ {
+  "auth_key": null,
+  "auth_secret": "*************",
+  "docstatus": 0,
+  "doctype": "Curtain Management Settings",
+  "item_map_curtain_roll": [
+   {
+    "item_code": "Pipe 45",
+    "item_key": "pipe_45",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Pipe 38",
+    "item_key": "pipe_38",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Pipe 50",
+    "item_key": "pipe_50",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Machine 45",
+    "item_key": "machine_45",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Machine 38",
+    "item_key": "machine_38",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Machine 50",
+    "item_key": "machine_50",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Double Sided Tape",
+    "item_key": "dst",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Tube",
+    "item_key": "tube",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Bottom",
+    "item_key": "bottom",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Fabric",
+    "item_key": "fabric",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Bottom Lock",
+    "item_key": "bottom_lock",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Macroni Pipe",
+    "item_key": "macroni_pipe",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Tape",
+    "item_key": "tape",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Metal chain",
+    "item_key": "metal_chain",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Plastic Chain",
+    "item_key": "plastic_chain",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   }
+  ],
+  "modified": "2025-03-02 03:30:29.470685",
+  "name": "Curtain Management Settings"
+ }
+]
