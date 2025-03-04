@@ -14,7 +14,7 @@ frappe.ui.form.on("Curtain Roll", {
                 })
                 if (quotation_res.message.status == "success") {
                     frm.doc.quotation = quotation_res.message.quotation
-                    frm.save()
+                    frm.save('Update');
                     let d = new frappe.ui.Dialog({
                         title: __("Quotation Created"),
                         fields: [
@@ -52,13 +52,6 @@ frappe.ui.form.on("Curtain Roll", {
        );
        
     },
-    items_add: function(frm, cdt, cdn){
-        let row = frappe.get_doc(cdt, cdn);
-        console.log("frm.doc.type_of_curtain")
-        row.type = frm.doc.type_of_curtain
-        frm.refresh_field("items")
-        console.log(frm.doc.type_of_curtain)
-    },
     async address(frm){
         address_doc = await frappe.call({
             method: "curtain_management.curtain_management.doctype.curtain_roll.curtain_roll.get_address",
@@ -73,6 +66,30 @@ frappe.ui.form.on("Curtain Roll", {
 
 });
 frappe.ui.form.on("Curtain Roll Item", {
+    items_add: async function(frm, cdt, cdn){
+        let row = frappe.get_doc(cdt, cdn);
+        console.log("frm.doc.type_of_curtain")
+        row.type = frm.doc.type_of_curtain
+        frm.refresh_field("items")
+        console.log(frm.doc.type_of_curtain)
+        let settings = await frappe.db.get_doc("Curtain Management Settings");
+        let item_map = settings.item_map_curtain_roll;
+
+        function getItemCode(field_name) {
+            let item = item_map.find(i => i.item_key === field_name);
+            return item ? item.item_code : "";
+    }
+       
+        row.double_sided_tape = getItemCode("double_sided_tape")
+        row.tube = getItemCode("tube")
+        row.bottom = getItemCode("bottom")
+        row.fabric = getItemCode("fabric")
+        row.bottom_lock = getItemCode("bottom_lock")
+        row.macroni_pipe = getItemCode("macroni_pipe")
+        row.tape = getItemCode("tape")
+        console.log("item_map", item_map)
+        frm.refresh_field("items")
+    },
     type: async function(frm, cdt, cdn){
         let row = frappe.get_doc(cdt, cdn);
         calculate_accessories(row, frm)

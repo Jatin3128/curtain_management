@@ -163,7 +163,6 @@
    "label": "Auto fetched Accessory"
   },
   {
-   "default": "Double Sided Tape",
    "fieldname": "double_sided_tape",
    "fieldtype": "Link",
    "label": "Double Sided Tape",
@@ -179,7 +178,6 @@
    "options": "Item"
   },
   {
-   "default": "Bottom Lock",
    "fieldname": "bottom_lock",
    "fieldtype": "Link",
    "label": "Bottom Lock",
@@ -187,7 +185,6 @@
    "read_only": 1
   },
   {
-   "default": "Macroni Pipe",
    "fieldname": "macroni_pipe",
    "fieldtype": "Link",
    "label": "Macroni Pipe",
@@ -195,7 +192,6 @@
    "read_only": 1
   },
   {
-   "default": "Tape",
    "fieldname": "tape",
    "fieldtype": "Link",
    "label": "Tape",
@@ -313,21 +309,18 @@
    "precision": "2"
   },
   {
-   "default": "Fabric",
    "fieldname": "fabric",
    "fieldtype": "Link",
    "label": "Fabric",
    "options": "Item"
   },
   {
-   "default": "Tube",
    "fieldname": "tube",
    "fieldtype": "Link",
    "label": "Tube",
    "options": "Item"
   },
   {
-   "default": "Bottom",
    "fieldname": "bottom",
    "fieldtype": "Link",
    "label": "Bottom",
@@ -337,7 +330,7 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-03-02 04:17:05.297040",
+ "modified": "2025-03-04 23:08:16.778509",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Roll Item",

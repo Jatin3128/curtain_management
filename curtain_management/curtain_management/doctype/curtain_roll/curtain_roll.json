@@ -161,6 +161,7 @@
    "label": "Rate/SQ Meter"
   },
   {
+   "allow_on_submit": 1,
    "fieldname": "quotation",
    "fieldtype": "Link",
    "label": "Quotation",
@@ -171,7 +172,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-03-01 23:00:28.229326",
+ "modified": "2025-03-04 22:36:53.101237",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Roll",

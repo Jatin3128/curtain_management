@@ -244,5 +244,6 @@ doctype_js = {"Quotation" : "public/js/quotation.js"}
 
 # Fixtures
 # --------
-fixtures = ["Accessory Type", "Curtain Management Settings"]
-
+fixtures = [
+    {"doctype": "Item", "filters": [["disabled", "=", 0]]}
+]
