@@ -72,7 +72,7 @@ def update_item_quantities(item, item_list):
 
 def create_bom_document(po_doc, consolidated_items):
     bom = frappe.new_doc("BOM")
-    bom.item = po_doc.custom_finish_good
+    bom.item = po_doc.finish_good
     bom.quantity = po_doc.total_sr_mtr
     bom.custom_type_of_curtain = po_doc.doctype
     bom.custom_production_link = po_doc.name
