@@ -61,7 +61,7 @@ def create_quotation(doc):
 
 		
 		quotation.append("items", {
-			"item_code": doc.custom_finish_good,
+			"item_code": doc.finish_good,
 			"qty": doc.total_sr_mtr,
 			"rate": doc.ratesq_meter
 

@@ -15,6 +15,7 @@
   "sales_person",
   "phone_no",
   "column_break_ueoh",
+  "finish_good",
   "total_sr_mtr",
   "ratesq_meter",
   "quotation",
@@ -49,8 +50,10 @@
   {
    "fieldname": "customer",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Customer",
-   "options": "Customer"
+   "options": "Customer",
+   "reqd": 1
   },
   {
    "fieldname": "type_of_curtain",
@@ -72,7 +75,9 @@
   {
    "fieldname": "date",
    "fieldtype": "Date",
-   "label": "Date"
+   "in_list_view": 1,
+   "label": "Date",
+   "reqd": 1
   },
   {
    "fieldname": "sales_person",
@@ -158,7 +163,9 @@
   {
    "fieldname": "ratesq_meter",
    "fieldtype": "Currency",
-   "label": "Rate/SQ Meter"
+   "in_list_view": 1,
+   "label": "Rate/SQ Meter",
+   "reqd": 1
   },
   {
    "allow_on_submit": 1,
@@ -167,12 +174,21 @@
    "label": "Quotation",
    "options": "Quotation",
    "read_only": 1
+  },
+  {
+   "fieldname": "finish_good",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Finish Good",
+   "link_filters": "[[\"Item\",\"item_group\",\"=\",\"Finished Curtain\"]]",
+   "options": "Item",
+   "reqd": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-03-04 22:36:53.101237",
+ "modified": "2025-03-05 20:25:33.439719",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Roll",
