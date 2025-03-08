@@ -32,8 +32,7 @@ class CurtainRoll(Document):
 @frappe.whitelist()
 def get_address(address):
 		address_doc = frappe.get_doc("Address", address)
-		address_dict = f"""{address_doc.address_line1}, {address_doc.address_line2} <br> 
-		{address_doc.city}, {address_doc.state}, {address_doc.country}, {address_doc.pincode}"""
+		address_dict = f"""{address_doc.address_line1}, {address_doc.address_line2} <br>{address_doc.city}, {address_doc.state}, {address_doc.country}, {address_doc.pincode}"""
 		
 		if address_doc.phone:
 			address_dict += f"<br><b> Phone :</b> {address_doc.phone}"

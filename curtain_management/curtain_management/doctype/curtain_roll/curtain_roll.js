@@ -2,6 +2,17 @@
 // For license information, please see license.txt
 
 frappe.ui.form.on("Curtain Roll", {
+    onload: async function(frm) {
+        frm.set_query("address", function() {
+            return {
+                filters: {
+                    "link_name": frm.doc.customer,
+                    "link_doctype": "Customer"
+                }
+            };
+        }
+        );
+    },
     refresh: async function(frm) {
         if (frm.doc.docstatus == 1 && !frm.doc.quotation) {
             frm.add_custom_button(__('Create Quotation'), async () => {
@@ -40,16 +51,6 @@ frappe.ui.form.on("Curtain Roll", {
             });
             frm.change_custom_button_type('Create Quotation', null, 'primary');
         }
-        
-       frm.set_query("address", function() {
-           return {
-               filters: {
-                   "link_name": frm.doc.customer,
-                   "link_doctype": "Customer"
-               }
-           };
-       }
-       );
        
     },
     async address(frm){
@@ -59,8 +60,12 @@ frappe.ui.form.on("Curtain Roll", {
                 address: frm.doc.address
             }
         });
+        frm.set_value('display_address', address_doc.message)
         
-        frm.set_df_property('full_address', 'options', address_doc.message)
+    },
+    async customer(frm){
+        let customer = await frappe.db.get_doc("Customer", frm.doc.customer)
+        frm.set_value('address', customer.customer_primary_address)
         
     }
 
@@ -69,8 +74,7 @@ frappe.ui.form.on("Curtain Roll Item", {
     items_add: async function(frm, cdt, cdn){
         let row = frappe.get_doc(cdt, cdn);
         console.log("frm.doc.type_of_curtain")
-        row.type = frm.doc.type_of_curtain
-        frm.refresh_field("items")
+        
         console.log(frm.doc.type_of_curtain)
         let settings = await frappe.db.get_doc("Curtain Management Settings");
         let item_map = settings.item_map_curtain_roll;
@@ -93,7 +97,7 @@ frappe.ui.form.on("Curtain Roll Item", {
     type: async function(frm, cdt, cdn){
         let row = frappe.get_doc(cdt, cdn);
         calculate_accessories(row, frm)
-
+        console.log(row.name)
         let grid_row = frm.fields_dict.items.grid.grid_rows_by_docname[row.name];
         if (grid_row) {
             if (row.type === "Manual") {
@@ -104,8 +108,14 @@ frappe.ui.form.on("Curtain Roll Item", {
                 grid_row.toggle_reqd("motor", false);
                 grid_row.toggle_editable("chain", true);
                 grid_row.toggle_reqd("chain", true);
+                
+                grid_row.toggle_editable("chain_print_qty", true);
+                grid_row.toggle_reqd("chain_print_qty", true);
+                row.motor_qty = ""
+                grid_row.set_field_property('motor_qty', 'read_only', 1)
                 row.remote = ""
                 row.motor = ""
+                row.motor_qty = ""
                 
                 if(row.height){
                     console.log("height", row.height)
@@ -120,11 +130,12 @@ frappe.ui.form.on("Curtain Roll Item", {
 
             } else if (row.type === "Motorized") {
                 row.chain = ""
+                row.motor_qty = 1
                 console.log("motorized");
                 grid_row.toggle_editable("remote", true);
-                grid_row.toggle_reqd("remote", true);
+                
                 grid_row.toggle_editable("motor", true);
-                grid_row.toggle_reqd("motor", true);
+                
                 grid_row.toggle_editable("chain", false);
                 grid_row.toggle_reqd("chain", false);
             }
@@ -156,28 +167,37 @@ function calculate_accessories(row, frm){
         if(((row.width*row.height/100)*row.qty)/100 > 4){
             row.pipe="Pipe 45"
             row.machine = "Machine 45"
-            row.chain_qty = row.height <=250 ? (row.height*row.qty - 50)*2: (row.height*row.qty - 70)*2
-            frm.refresh_field("items")
+            
+            
         }
         else if(((row.width*row.height/100)*row.qty)/100  <= 4){
             row.pipe="Pipe 38"
             row.machine = "Machine 38"
-            frm.refresh_field("items")
+            
         }
+        row.chain_qty = row.height <=250 ? (row.height*row.qty - 50)*2: (row.height*row.qty - 70)*2
+        row.chain_print_qty = row.height <=250 ? (row.height - 50)*2: (row.height - 70)*2
         row.double_sided_tape_qty = 0
-        row.tube_qty = flt(row.width*row.qty) - 5
-        row.bottom_qty = flt(row.width*row.qty) - 5.5
-        row.fabric_qty = flt(row.width*row.qty) - 6
+        row.tube_qty = flt(row.width) - 3
+        row.bottom_qty = flt(row.width) - 3
+        row.fabric_print_qty = flt(row.width) - 3.5
+        row.fabric_qty = flt(row.width*row.height/10000)*row.qty
         
+        frm.refresh_field("items")
+
     } else if (row.type === "Motorized") {
     
-        row.chain_qty = 0
+        row.chain_qty = ""
+        row.chain_print_qty = ""
         row.pipe="Pipe 50"
         row.machine = "Machine 50"
         row.double_sided_tape_qty = (row.width/100)*row.qty
-        row.tube_qty = flt(row.width*row.qty) - 3
-        row.bottom_qty = flt(row.width*row.qty) - 3
-        row.fabric_qty = flt(row.width*row.qty) - 3.5
+        row.tube_qty = flt(row.width) - 5
+        row.bottom_qty = flt(row.width) - 5.5
+        row.fabric_print_qty = flt(row.width) - 6
+
+        row.fabric_qty = flt(row.width*row.height/10000)*row.qty
+        
         frm.refresh_field("items")
     }
     else{
