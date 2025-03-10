@@ -86,4 +86,38 @@ def create_bom_document(po_doc, consolidated_items):
     return bom
 
 
+def setting_qoutation_in_production_order(doc,method=None):
+    """
+    Set Quotation in Production Order
+    """
+    try:
+        for row in doc.items:
+            if row.custom_production_order_type and row.custom_production_order:
+                po = frappe.get_doc(row.custom_production_order_type, row.custom_production_order)
+                if not po.quotation:
+                    po.quotation = doc.name
+                    po.save(ignore_permissions=True)
+                    frappe.db.commit()  
+                else:
+                    frappe.throw(_(f"Quotation already set in Production Order {po.doctype} - {po.name}"))
+    except Exception as e:
+        frappe.log_error(frappe.get_traceback(), _("Error in setting_qoutation_in_production_order"))
+        frappe.throw(_("Error in setting_qoutation_in_production_order"))
+                
+           
+def cancelling_attached_production_order(doc, method=None):
+    """
+    Cancelling Attached Production Order
+    """
+    try:
+        for row in doc.items:
+            if row.custom_production_order_type and row.custom_production_order:
+                po = frappe.get_doc(row.custom_production_order_type, row.custom_production_order)
+                if po.quotation == doc.name:
+                    po.docstatus = 2
+                    po.save(ignore_permissions=True)
+                    frappe.db.commit()
+    except Exception as e:
+        frappe.log_error(frappe.get_traceback(), _("Error in cancelling_attached_production_order"))
+        frappe.throw(_("Error in cancelling_attached_production_order"))
 

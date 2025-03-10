@@ -55,14 +55,14 @@ def create_quotation(doc):
 		quotation.shipping_address_name = doc.address
 		quotation.custom_sales_person = doc.sales_person
 		quotation.custom_phone_no = doc.phone_no
-		quotation.custom_type_of_curtain = doc.doctype
-		quotation.custom_production_link = doc.name
 
 		
 		quotation.append("items", {
 			"item_code": doc.finish_good,
 			"qty": doc.total_sr_mtr,
-			"rate": doc.ratesq_meter
+			"rate": doc.ratesq_meter,
+			"custom_production_order": doc.name,
+			"custom_production_order_type": doc.doctype
 
 		})
 

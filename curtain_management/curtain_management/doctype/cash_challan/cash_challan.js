@@ -40,6 +40,53 @@ frappe.ui.form.on("Cash Challan", {
             const company = frappe.defaults.get_user_default("Company")
             frm.set_value("company", company)
         }
+        frm.add_custom_button(__('Get Production Items'), function() {
+			// Step 1: Ask the user to select the production order doctype
+			let d = new frappe.ui.Dialog({
+				title: __('Select Production Order Doctype'),
+				fields: [
+					{
+						label: __('Production Order Type'),
+						fieldname: 'production_doctype',
+						fieldtype: 'Select',
+                        // TODO: Add additional doctypes as needed
+						options: ['Curtain Roll', 'Track Curtain'], // add additional doctypes as needed
+						reqd: 1
+					}
+				],
+				primary_action_label: __('Select'),
+				primary_action: function(values) {
+					d.hide();
+					let selected_doctype = values.production_doctype;
+					
+					// Step 2: Open the MultiSelectDialog for the selected doctype
+					new frappe.ui.form.MultiSelectDialog({
+						doctype: selected_doctype,
+						target: frm,
+						setters: {
+							// Add any additional filter fields if needed
+                            customer: frm.doc.customer,
+						},
+						add_filters_group: 1,
+						date_field: "date", // adjust this if your date field is named differently
+                        child_fieldname: "items", // child table fieldname, whose records will be shown &amp; can be filtered
+                        child_columns: ["item_code", "qty"],
+						get_query() {
+							return {
+								filters: { docstatus: ['!=', 2] }
+							};
+						},
+						action(selections, args) {
+							console.log('Selected items:', selections);
+                            console.log(args);
+							// Process the selected items (e.g., add them to the Cash Challan)
+						}
+					});
+				}
+			});
+			d.show();
+		});
+
     },
     on_submit(frm){
         frappe.show_alert({

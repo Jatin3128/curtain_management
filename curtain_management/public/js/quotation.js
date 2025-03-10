@@ -1,5 +1,87 @@
 frappe.ui.form.on('Quotation', {
     refresh: function(frm) {
+        frm.add_custom_button(__('Get Production Items'), function() {
+			// Step 1: Ask the user to select the production order doctype
+			let d = new frappe.ui.Dialog({
+				title: __('Select Production Order Doctype'),
+				fields: [
+					{
+						label: __('Production Order Type'),
+						fieldname: 'production_doctype',
+						fieldtype: 'Select',
+						// TODO: Add additional doctypes as needed
+						options: ['Curtain Roll', 'Track Curtain'],
+						reqd: 1
+					},
+					{
+						label: __('Customer'),
+						fieldname: 'customer',
+						fieldtype: 'Link',
+						options:"Customer",
+						reqd: 1,
+						default: `${frm.doc.party_name ? frm.doc.party_name : ''}`
+					}
+				],
+				primary_action_label: __('Select'),
+				primary_action: async function(values) {
+
+					d.hide();
+					let selected_doctype = values.production_doctype;
+					if(!frm.doc.party_name){
+						frm.doc.quotation_to = "Customer";
+						frm.doc.party_name = values.customer;
+						frm.refresh_field("quotation_to");
+						frm.refresh_field("party_name");
+					}
+					
+					
+					// Step 2: Open the MultiSelectDialog for the selected doctype
+					let dn = new frappe.ui.form.MultiSelectDialog({
+						doctype: selected_doctype,
+						target: frm,
+						setters: {
+							"customer": values.customer
+						},
+						primary_action_label: __('Add to Quotation'),
+						add_filters_group: 1, // Disable primary filters
+						date_field: "date",
+						columns: ["name", "customer", "finish_good", "total_sr_mtr"],
+						get_query: () => {
+							return {
+								filters: { 'customer': values.customer, docstatus: 0, quotation: "" }
+							};
+						},
+						async action(selections) {
+							console.log('Selected items:', selections);
+							
+							for (let each of selections) {
+								let cur_doc = await frappe.db.get_doc(selected_doctype, each);
+								let cur_item = await frappe.db.get_doc("Item", cur_doc.finish_good);
+								let row = frm.add_child('items', {
+									"item_code" : cur_doc.finish_good,
+									"qty" : cur_doc.total_sr_mtr,
+									"rate" : cur_doc.ratesq_meter,
+									"custom_production_order" : cur_doc.name,
+									"custom_production_order_type" : selected_doctype,
+									"item_name": cur_item.item_name,
+									"description": cur_item.description,
+									"uom": cur_item.stock_uom,
+									"stock_uom": cur_item.stock_uom,
+								});
+								
+								
+								console.log(cur_doc);
+								
+							}
+							frm.refresh_field("items");
+							dn.hide();
+						}
+					});
+				}
+			});
+			d.show();
+		});
+		
         if (frm.doc.docstatus == 1 && frm.doc.custom_production_link) {
             frm.add_custom_button(__('Create BOM'), async function() {
                 await frappe.call({
