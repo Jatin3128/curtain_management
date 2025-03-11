@@ -2,9 +2,9 @@
 // For license information, please see license.txt
 
 frappe.ui.form.on("American Curtain", {
-	refresh: function (frm) {
+	validate: function (frm) {
         // Ensure calculations run when form loads
-        // calculate_totals(frm);
+        calculate_totals(frm);
     },
 });
 frappe.ui.form.on("American Curtain Item", {
@@ -105,14 +105,17 @@ function calculate_totals(cur_frm) {
     let total_fabric_qty = 0;
     let total_sheer_qty = 0;
     let total_pieces = 0;
+    let total_track = 0;
 
     for (let row of cur_frm.doc.items){
         total_fabric_qty += row.fabric_qty || 0;
         total_sheer_qty += row.sheer_qty || 0;
         total_pieces += row.qty || 0;
+        total_track += row.width || 0;
     }
 
     cur_frm.set_value("total_fabric", total_fabric_qty);
     cur_frm.set_value("total_sheer", total_sheer_qty);
     cur_frm.set_value("pieces", total_pieces);
+    cur_frm.set_value("total_track", (total_track/100));
 }
