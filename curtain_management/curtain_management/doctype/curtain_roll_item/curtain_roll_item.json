@@ -122,14 +122,6 @@
   },
   {
    "columns": 1,
-   "default": "0",
-   "fieldname": "print",
-   "fieldtype": "Check",
-   "in_list_view": 1,
-   "label": "Print"
-  },
-  {
-   "columns": 1,
    "fieldname": "motor",
    "fieldtype": "Link",
    "in_list_view": 1,
@@ -365,12 +357,20 @@
   {
    "fieldname": "column_break_thue",
    "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "print",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Print",
+   "precision": "0"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-03-08 21:00:45.540917",
+ "modified": "2025-03-12 02:40:01.801953",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Roll Item",
