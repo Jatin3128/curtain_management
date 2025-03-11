@@ -2,10 +2,34 @@
 // For license information, please see license.txt
 
 frappe.ui.form.on("American Curtain", {
-	validate: function (frm) {
+	validate: async function (frm) {
         // Ensure calculations run when form loads
         calculate_totals(frm);
+        if(!frm.doc.full_address){
+            address_doc = await frappe.call({
+                method: "curtain_management.curtain_management.doctype.curtain_roll.curtain_roll.get_address",
+                args: {
+                    address: frm.doc.address
+                }
+            });
+            frm.set_value('full_address', address_doc.message)
+        }
     },
+    async address(frm){
+        address_doc = await frappe.call({
+            method: "curtain_management.curtain_management.doctype.curtain_roll.curtain_roll.get_address",
+            args: {
+                address: frm.doc.address
+            }
+        });
+        frm.set_value('full_address', address_doc.message)
+        
+    },
+    async customer(frm){
+        let customer = await frappe.db.get_doc("Customer", frm.doc.customer)
+        frm.set_value('address', customer.customer_primary_address)
+        
+    }
 });
 frappe.ui.form.on("American Curtain Item", {
 	width: function (frm, cdt, cdn) {
