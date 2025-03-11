@@ -22,6 +22,13 @@ frappe.ui.form.on("American Curtain Item", {
         calculateFabricQty(row);
         calculateSheerQty(row);
     },
+    qty: function (frm, cdt, cdn) {
+        let row = locals[cdt][cdn];
+        calculate_fabric_parts(row);
+        calculateSheerParts(row);
+        calculateFabricQty(row);
+        calculateSheerQty(row);
+    },
     fabric_fullness: function (frm, cdt, cdn) {
         let row = locals[cdt][cdn];
         calculate_fabric_parts(row);
