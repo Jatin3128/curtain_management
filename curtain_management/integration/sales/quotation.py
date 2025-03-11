@@ -52,7 +52,7 @@ def update_item_quantities(item, item_list):
         elif i["item_code"] == item.pipe:
             i["qty"] += (item.width / 100) * item.qty
         elif i["item_code"] == item.machine:
-            i["qty"] += 1
+            i["qty"] += item.qty
         elif i["item_code"] == item.chain:
             i["qty"] += item.chain_qty
         elif i["item_code"] == item.double_sided_tape:
@@ -60,11 +60,11 @@ def update_item_quantities(item, item_list):
         elif i["item_code"] == item.bottom_lock:
             i["qty"] += item.bottom_lock_qty
         elif i["item_code"] == item.tube:
-            i["qty"] += item.tube_qty
+            i["qty"] += item.tube_qty * item.qty
         elif i["item_code"] == item.fabric:
             i["qty"] += item.fabric_qty
         elif i["item_code"] == item.bottom:
-            i["qty"] += item.bottom_qty
+            i["qty"] += item.bottom_qty * item.qty
         elif i["item_code"] == item.tape:
             i["qty"] += item.tape_qty
         elif i["item_code"] == item.macroni_pipe:
