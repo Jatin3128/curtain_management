@@ -115,7 +115,7 @@ function calculateFabricQty(row) {
         return "";
     }
 
-    row.fabric_qty = Math.round((((row.height + 30) / 100) * row.fabric_parts) * row.qty)
+    row.fabric_qty =(((row.height + 30) / 100) * row.fabric_parts) * row.qty
     cur_frm.refresh_field("items"); // No rounding as per formula
 }
 
@@ -126,7 +126,7 @@ function calculateSheerQty(row) {
         return "";
     }
 
-    row.sheer_qty = Math.round((((row.height + 30) / 100) * row.sheer_parts) * row.qty)
+    row.sheer_qty = (((row.height + 30) / 100) * row.sheer_parts) * row.qty
     cur_frm.refresh_field("items");
     
 }

@@ -15,8 +15,10 @@
   "installation_date",
   "sales__person",
   "column_break_mznf",
+  "finish_good",
   "total_sheer",
   "pieces",
+  "quotation",
   "amended_from",
   "section_break_xewb",
   "address",
@@ -142,12 +144,26 @@
    "fieldtype": "Table",
    "label": "Items",
    "options": "American Curtain Item"
+  },
+  {
+   "default": "American Curtain",
+   "fieldname": "finish_good",
+   "fieldtype": "Link",
+   "label": "Finish Good",
+   "options": "Item"
+  },
+  {
+   "fieldname": "quotation",
+   "fieldtype": "Link",
+   "label": "Quotation",
+   "options": "Quotation",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-03-12 02:02:42.285857",
+ "modified": "2025-03-16 02:34:24.487723",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "American Curtain",
