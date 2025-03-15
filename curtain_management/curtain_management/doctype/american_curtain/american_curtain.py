@@ -1,9 +1,43 @@
 # Copyright (c) 2025, Jatin Sarna and contributors
 # For license information, please see license.txt
 
-# import frappe
+import frappe
+from frappe import _
 from frappe.model.document import Document
 
 
 class AmericanCurtain(Document):
 	pass
+
+
+@frappe.whitelist()
+def create_quotation(doc):
+	try:	
+		doc = frappe.parse_json(doc)
+		quotaion_exist = frappe.db.get_all("Quotation", filters= {"custom_production_link": doc.name, "docstatus": ["<", 2]})
+		if quotaion_exist:
+			frappe.throw(_(f"Quotation {quotaion_exist[0]['name']} already exist for this production order"))
+			
+		quotation = frappe.new_doc("Quotation")
+		quotation.quotation_to = "Customer"
+		quotation.party_name = doc.customer
+		quotation.customer_address = doc.address
+		quotation.shipping_address_name = doc.address
+		quotation.custom_sales_person = doc.sales_person
+		quotation.custom_phone_no = doc.phone_no
+
+		
+		quotation.append("items", {
+			"item_code": doc.finish_good,
+			"qty": doc.total_fabric,
+			"rate": doc.ratesq_meter,
+			"custom_production_order": doc.name,
+			"custom_production_order_type": doc.doctype
+
+		})
+
+		quotation.save(ignore_permissions=True)
+		return {"status": "success", "quotation": quotation.name}
+	except Exception as e:
+		frappe.log_error(f"{e},/n {frappe.get_traceback()}", _("Failed to create Quotation"))
+		frappe.throw(_("Failed to create Quotation"))
