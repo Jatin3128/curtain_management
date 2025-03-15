@@ -1,6 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "format:AC-{customer}-{#####}",
  "creation": "2025-03-11 03:02:22.734605",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -151,6 +152,7 @@
    "fieldname": "finish_good",
    "fieldtype": "Link",
    "label": "Finish Good",
+   "link_filters": "[[\"Item\",\"item_group\",\"=\",\"Finished Curtain\"]]",
    "options": "Item"
   },
   {
@@ -171,10 +173,11 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-03-16 03:33:53.232134",
+ "modified": "2025-03-16 04:52:55.360975",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "American Curtain",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {
