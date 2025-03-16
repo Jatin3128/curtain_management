@@ -10,6 +10,7 @@
   "height",
   "column_break_orcu",
   "qty",
+  "location",
   "section_break_orqk",
   "fabric_fullness",
   "column_break_wgmx",
@@ -154,12 +155,20 @@
    "fieldtype": "Float",
    "label": "Sheer QTY",
    "precision": "2"
+  },
+  {
+   "columns": 1,
+   "fieldname": "location",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Location",
+   "translatable": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-03-16 02:31:23.006372",
+ "modified": "2025-03-16 05:37:07.724083",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "American Curtain Item",
