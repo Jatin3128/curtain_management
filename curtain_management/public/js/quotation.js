@@ -10,7 +10,7 @@ frappe.ui.form.on('Quotation', {
 						fieldname: 'production_doctype',
 						fieldtype: 'Select',
 						// TODO: Add additional doctypes as needed
-						options: ['Curtain Roll', 'Track Curtain'],
+						options: ['Curtain Roll', 'American Curtain'],
 						reqd: 1
 					},
 					{

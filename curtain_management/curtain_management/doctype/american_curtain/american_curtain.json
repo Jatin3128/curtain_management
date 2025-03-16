@@ -18,6 +18,7 @@
   "quotation",
   "column_break_mznf",
   "finish_good",
+  "total_sq_mtr",
   "total_sheer",
   "pieces",
   "ratesq_meter",
@@ -168,12 +169,18 @@
    "label": "Rate/SQ Meter",
    "non_negative": 1,
    "precision": "2"
+  },
+  {
+   "fieldname": "total_sq_mtr",
+   "fieldtype": "Float",
+   "label": "Total SQ MTR",
+   "precision": "2"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-03-16 04:52:55.360975",
+ "modified": "2025-03-16 06:49:40.981803",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "American Curtain",

@@ -14,10 +14,12 @@
   "column_break_prvi",
   "date",
   "installation_date",
-  "column_break_lcgd",
-  "finish_good",
   "total_track",
   "number_of_lines",
+  "column_break_lcgd",
+  "finish_good",
+  "total_sq_mtr",
+  "ratesq_meter",
   "quotation",
   "amended_from",
   "section_break_nzin",
@@ -121,12 +123,24 @@
    "fieldtype": "Text",
    "label": "Full Address",
    "read_only": 1
+  },
+  {
+   "fieldname": "total_sq_mtr",
+   "fieldtype": "Float",
+   "label": "Total SQ MTR",
+   "precision": "2"
+  },
+  {
+   "fieldname": "ratesq_meter",
+   "fieldtype": "Float",
+   "label": "Rate/SQ Meter",
+   "precision": "2"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-03-16 05:18:54.227526",
+ "modified": "2025-03-16 07:16:32.281841",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Manual Track",
