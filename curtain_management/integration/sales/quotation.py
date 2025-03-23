@@ -59,8 +59,8 @@ def update_item_quantities(item, item_list):
             i["qty"] += item.double_sided_tape_qty
         elif i["item_code"] == item.bottom_lock:
             i["qty"] += item.bottom_lock_qty
-        elif i["item_code"] == item.tube:
-            i["qty"] += item.tube_qty * item.qty
+        # elif i["item_code"] == item.tube:
+        #     i["qty"] += item.tube_qty * item.qty
         elif i["item_code"] == item.fabric:
             i["qty"] += item.fabric_qty
         elif i["item_code"] == item.bottom:

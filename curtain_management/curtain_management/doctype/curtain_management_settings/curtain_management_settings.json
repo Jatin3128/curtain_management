@@ -9,7 +9,12 @@
   "column_break_doba",
   "auth_secret",
   "item_mapping_section",
-  "item_map_curtain_roll"
+  "item_map_curtain_roll",
+  "item_map_american_curtain",
+  "item_map_manual_track",
+  "default_finish_goods_section",
+  "curtain_roll_finish_goods",
+  "american_curtain_finish_goods"
  ],
  "fields": [
   {
@@ -22,7 +27,7 @@
    "fieldname": "item_map_curtain_roll",
    "fieldtype": "Table",
    "label": "Item Map Curtain Roll",
-   "options": "Item Map Curtain Roll"
+   "options": "Item Map"
   },
   {
    "fieldname": "auth_key",
@@ -37,12 +42,43 @@
    "fieldname": "auth_secret",
    "fieldtype": "Password",
    "label": "Auth Secret"
+  },
+  {
+   "description": "This is mapping for auto fetched item.",
+   "fieldname": "item_map_american_curtain",
+   "fieldtype": "Table",
+   "label": "Item Map American Curtain",
+   "options": "Item Map"
+  },
+  {
+   "description": "This is mapping for auto fetched item.",
+   "fieldname": "item_map_manual_track",
+   "fieldtype": "Table",
+   "label": "Item Map Manual Track",
+   "options": "Item Map"
+  },
+  {
+   "fieldname": "default_finish_goods_section",
+   "fieldtype": "Section Break",
+   "label": "default Finish Goods"
+  },
+  {
+   "fieldname": "american_curtain_finish_goods",
+   "fieldtype": "Table",
+   "label": "American Curtain Finish Goods",
+   "options": "Default Finish Goods"
+  },
+  {
+   "fieldname": "curtain_roll_finish_goods",
+   "fieldtype": "Table",
+   "label": "Curtain Roll Finish Goods",
+   "options": "Default Finish Goods"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-03-02 03:37:08.760378",
+ "modified": "2025-03-23 13:45:40.673902",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Management Settings",

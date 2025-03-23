@@ -15,19 +15,17 @@
   "date",
   "installation_date",
   "sales__person",
-  "quotation",
   "column_break_mznf",
-  "finish_good",
-  "total_sq_mtr",
   "total_sheer",
   "pieces",
-  "ratesq_meter",
+  "quotation",
   "amended_from",
   "section_break_xewb",
   "address",
   "full_address",
   "section_break_myoe",
   "items",
+  "finish_goods",
   "section_break_jklz",
   "comment"
  ],
@@ -149,14 +147,6 @@
    "options": "American Curtain Item"
   },
   {
-   "default": "American Curtain",
-   "fieldname": "finish_good",
-   "fieldtype": "Link",
-   "label": "Finish Good",
-   "link_filters": "[[\"Item\",\"item_group\",\"=\",\"Finished Curtain\"]]",
-   "options": "Item"
-  },
-  {
    "fieldname": "quotation",
    "fieldtype": "Link",
    "label": "Quotation",
@@ -164,23 +154,16 @@
    "read_only": 1
   },
   {
-   "fieldname": "ratesq_meter",
-   "fieldtype": "Float",
-   "label": "Rate/SQ Meter",
-   "non_negative": 1,
-   "precision": "2"
-  },
-  {
-   "fieldname": "total_sq_mtr",
-   "fieldtype": "Float",
-   "label": "Total SQ MTR",
-   "precision": "2"
+   "fieldname": "finish_goods",
+   "fieldtype": "Table",
+   "label": "Finish Goods",
+   "options": "Finish Goods"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-03-16 06:49:40.981803",
+ "modified": "2025-03-23 13:34:29.250900",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "American Curtain",

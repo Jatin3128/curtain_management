@@ -8,17 +8,14 @@
  "field_order": [
   "section_break_mavu",
   "customer",
+  "phone_no",
   "project",
-  "type_of_curtain",
-  "colour",
   "column_break_xwlu",
   "date",
   "sales_person",
-  "phone_no",
+  "colour",
   "column_break_ueoh",
-  "finish_good",
-  "total_sr_mtr",
-  "ratesq_meter",
+  "type_of_curtain",
   "quotation",
   "amended_from",
   "section_break_eqad",
@@ -27,7 +24,7 @@
   "section_break_gmms",
   "column_break_tvuc",
   "items",
-  "accessory",
+  "finish_goods",
   "section_break_gdrk",
   "calculation",
   "section_break_tlfb",
@@ -91,11 +88,6 @@
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "total_sr_mtr",
-   "fieldtype": "Float",
-   "label": "Total SR MTR"
-  },
-  {
    "fieldname": "section_break_eqad",
    "fieldtype": "Section Break"
   },
@@ -149,35 +141,12 @@
    "read_only": 1
   },
   {
-   "fieldname": "accessory",
-   "fieldtype": "Table",
-   "hidden": 1,
-   "label": "Accessory",
-   "options": "accessory items"
-  },
-  {
-   "fieldname": "ratesq_meter",
-   "fieldtype": "Currency",
-   "in_list_view": 1,
-   "label": "Rate/SQ Meter",
-   "reqd": 1
-  },
-  {
    "allow_on_submit": 1,
    "fieldname": "quotation",
    "fieldtype": "Link",
    "label": "Quotation",
    "options": "Quotation",
    "read_only": 1
-  },
-  {
-   "fieldname": "finish_good",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Finish Good",
-   "link_filters": "[[\"Item\",\"item_group\",\"=\",\"Finished Curtain\"]]",
-   "options": "Item",
-   "reqd": 1
   },
   {
    "depends_on": "eval:doc.display_address!=\"\"",
@@ -190,12 +159,18 @@
    "fieldname": "project",
    "fieldtype": "Data",
    "label": "Project"
+  },
+  {
+   "fieldname": "finish_goods",
+   "fieldtype": "Table",
+   "label": "Finish Goods",
+   "options": "Finish Goods"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-03-09 01:46:42.950154",
+ "modified": "2025-03-23 14:02:34.755391",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Roll",

@@ -146,8 +146,8 @@ doctype_js = {"Quotation" : "public/js/quotation.js"}
 # }
 doc_events = {
     "Quotation": {
-        "on_submit": "curtain_management.curtain_management.integration.sales.quotation.setting_qoutation_in_production_order",
-        "on_cancel": "curtain_management.curtain_management.integration.sales.quotation.cancelling_attached_production_order",
+        "on_submit": "curtain_management.integration.sales.quotation.setting_qoutation_in_production_order",
+        "on_cancel": "curtain_management.integration.sales.quotation.cancelling_attached_production_order",
     }
 }
 

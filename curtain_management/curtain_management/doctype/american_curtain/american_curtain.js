@@ -45,6 +45,21 @@ frappe.ui.form.on("American Curtain", {
 	validate: async function (frm) {
         // Ensure calculations run when form loads
         calculate_totals(frm);
+        console.log(frm.doc.finish_goods)
+        if (frm.doc.finish_goods.length == 0){
+            let finish_goods_row = await frappe.db.get_doc('Curtain Management Settings');
+            console.log(finish_goods_row.american_curtain_finish_goods)
+            for(let finish_goods of finish_goods_row.american_curtain_finish_goods){
+                let row = frm.add_child('finish_goods');
+                row.finish_goods = finish_goods.item_code;
+                if(finish_goods.item_code=="Fabric"){
+                    row.qty = frm.doc.total_fabric;
+                }else if(finish_goods.item_code=="Sheer"){
+                    row.qty = frm.doc.total_sheer;
+                }
+            }
+           
+        }
         if(!frm.doc.full_address){
             address_doc = await frappe.call({
                 method: "curtain_management.curtain_management.doctype.curtain_roll.curtain_roll.get_address",

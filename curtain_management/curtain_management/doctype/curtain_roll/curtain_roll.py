@@ -27,7 +27,6 @@ class CurtainRoll(Document):
 			Document.append("calculation", {"tube":tube,"bottom":bottom,"fabric":fabric})
 			total += ((item.width*item.height/100)*item.qty)/100
 			
-		Document.total_sr_mtr = total
 		
 @frappe.whitelist()
 def get_address(address):
@@ -56,15 +55,15 @@ def create_quotation(doc):
 		quotation.custom_sales_person = doc.sales_person
 		quotation.custom_phone_no = doc.phone_no
 
+		for item in doc.finish_goods:
+			quotation.append("items", {
+				"item_code": item.get("finish_goods"),
+				"qty": item.get("qty"),
+				"rate": item.get("rate_per_uom"),
+				"custom_production_order": doc.name,
+				"custom_production_order_type": doc.doctype
+			})
 		
-		quotation.append("items", {
-			"item_code": doc.finish_good,
-			"qty": doc.total_sr_mtr,
-			"rate": doc.ratesq_meter,
-			"custom_production_order": doc.name,
-			"custom_production_order_type": doc.doctype
-
-		})
 
 		quotation.save(ignore_permissions=True)
 		return {"status": "success", "quotation": quotation.name}

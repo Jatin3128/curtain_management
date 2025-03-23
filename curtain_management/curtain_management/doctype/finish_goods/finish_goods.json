@@ -1,0 +1,73 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-03-23 13:29:54.348790",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "finish_goods",
+  "column_break_lmhh",
+  "qty",
+  "column_break_fwph",
+  "uom",
+  "column_break_vxre",
+  "rate_per_uom"
+ ],
+ "fields": [
+  {
+   "fieldname": "finish_goods",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Finish Goods",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_lmhh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "QTY",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_fwph",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rate_per_uom",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Rate Per UOM",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_vxre",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "finish_goods.stock_uom",
+   "fieldname": "uom",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "UOM"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-03-23 14:30:22.687940",
+ "modified_by": "Administrator",
+ "module": "Curtain Management",
+ "name": "Finish Goods",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

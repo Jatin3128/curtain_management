@@ -56,18 +56,22 @@ frappe.ui.form.on('Quotation', {
 							
 							for (let each of selections) {
 								let cur_doc = await frappe.db.get_doc(selected_doctype, each);
-								let cur_item = await frappe.db.get_doc("Item", cur_doc.finish_good);
-								let row = frm.add_child('items', {
-									"item_code" : cur_doc.finish_good,
-									"qty" : cur_doc.total_sr_mtr,
-									"rate" : cur_doc.ratesq_meter,
-									"custom_production_order" : cur_doc.name,
-									"custom_production_order_type" : selected_doctype,
-									"item_name": cur_item.item_name,
-									"description": cur_item.description,
-									"uom": cur_item.stock_uom,
-									"stock_uom": cur_item.stock_uom,
-								});
+								for(let item of frm.doc.finish_goods){
+									let cur_item = await frappe.db.get_doc("Item", item.finish_goods);
+									let row = frm.add_child('items', {
+										"item_code" : item.finish_goods,
+										"qty" : item.qty,
+										"rate" : item.rate_per_uom,
+										"custom_production_order" : cur_doc.name,
+										"custom_production_order_type" : selected_doctype,
+										"item_name": cur_item.item_name,
+										"description": cur_item.description,
+										"uom": cur_item.stock_uom,
+										"stock_uom": cur_item.stock_uom,
+									});
+
+								}
+								
 								
 								
 								console.log(cur_doc);
@@ -82,13 +86,13 @@ frappe.ui.form.on('Quotation', {
 			d.show();
 		});
 		
-        if (frm.doc.docstatus == 1 && frm.doc.custom_production_link) {
+        if (frm.doc.docstatus == 1) {
             frm.add_custom_button(__('Create BOM'), async function() {
                 await frappe.call({
                     method: "curtain_management.integration.sales.quotation.create_bom",
                     args: {
-                        production_order: frm.doc.custom_production_link,
-                        production_doctype: frm.doc.custom_type_of_curtain
+                        production_order: frm.doc.items[0].custom_production_order,
+                        production_doctype: frm.doc.items[0].custom_production_order_type
                     }
                 })
             });

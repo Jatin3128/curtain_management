@@ -53,6 +53,25 @@ frappe.ui.form.on("Curtain Roll", {
         }
        
     },
+    async validate(frm){
+        if (frm.doc.finish_goods.length == 0){
+            let finish_goods_row = await frappe.db.get_doc('Curtain Management Settings');
+            console.log(finish_goods_row.curtain_roll_finish_goods)
+            for(let finish_goods of finish_goods_row.curtain_roll_finish_goods){
+                let row = frm.add_child('finish_goods');
+                row.finish_goods = finish_goods.item_code;
+                let total = 0
+                for(let item of frm.doc.items){
+                    console.log("item", item)
+                    total = total + ((item.width*item.height/100)*item.qty)/100
+                }
+                console.log("total", total)
+                row.qty = total
+
+            }
+           
+        }
+    },
     async address(frm){
         address_doc = await frappe.call({
             method: "curtain_management.curtain_management.doctype.curtain_roll.curtain_roll.get_address",
@@ -119,7 +138,7 @@ frappe.ui.form.on("Curtain Roll Item", {
                 
                 if(row.height){
                     console.log("height", row.height)
-                    row.chain_qty = row.height <=250 ? ((row.height*row.qty - 50)*2): ((row.height*row.qty - 70)*2)
+                    row.chain_qty = row.height <=250 ? ((row.height - 50)*2)*row.qty: ((row.height - 70)*2)*row.qty
                     console.log("chain_qty", row.chain_qty)
                     frm.refresh_field("items")
                 }else{
@@ -175,7 +194,7 @@ function calculate_accessories(row, frm){
             row.machine = "Machine 38"
             
         }
-        row.chain_qty = row.height <=250 ? (row.height*row.qty - 50)*2: (row.height*row.qty - 70)*2
+        row.chain_qty = row.height <=250 ? ((row.height - 50)*2)*row.qty: ((row.height*row.qty - 70)*2)*row.qty
         row.chain_print_qty = row.height <=250 ? (row.height - 50)*2: (row.height - 70)*2
         row.double_sided_tape_qty = 0
         row.tube_qty = flt(row.width) - 3

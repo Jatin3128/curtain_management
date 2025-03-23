@@ -1,27 +1,20 @@
 {
  "actions": [],
  "allow_rename": 1,
- "creation": "2025-03-02 02:59:20.636026",
+ "creation": "2025-03-23 13:41:40.040267",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
-  "item_key",
   "item_code"
  ],
  "fields": [
   {
-   "fieldname": "item_key",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Item Key",
-   "reqd": 1
-  },
-  {
    "fieldname": "item_code",
    "fieldtype": "Link",
    "in_list_view": 1,
-   "label": "Item code",
+   "label": "Item Code",
+   "link_filters": "[]",
    "options": "Item",
    "reqd": 1
   }
@@ -29,10 +22,10 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-03-02 03:15:34.589294",
+ "modified": "2025-03-23 13:46:42.005707",
  "modified_by": "Administrator",
  "module": "Curtain Management",
- "name": "Item Map Curtain Roll",
+ "name": "Default Finish Goods",
  "owner": "Administrator",
  "permissions": [],
  "sort_field": "modified",
