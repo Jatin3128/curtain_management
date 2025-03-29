@@ -5,5 +5,5 @@
 from frappe.model.document import Document
 
 
-class ManualTrackItem(Document):
+class trackdefaults(Document):
 	pass

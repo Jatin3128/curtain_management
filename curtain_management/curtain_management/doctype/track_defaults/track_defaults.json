@@ -1,0 +1,114 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-03-30 01:04:45.956413",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_code",
+  "track",
+  "runner",
+  "belt",
+  "overlap",
+  "plastic_baser",
+  "motor_base",
+  "corner",
+  "corner_lock"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item Code",
+   "link_filters": "[[\"Item\",\"item_group\",\"=\",\"Track\"]]",
+   "options": "Item"
+  },
+  {
+   "columns": 1,
+   "fieldname": "track",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Track",
+   "link_filters": "[]",
+   "options": "Item"
+  },
+  {
+   "columns": 1,
+   "fieldname": "runner",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Runner",
+   "link_filters": "[]",
+   "options": "Item"
+  },
+  {
+   "columns": 1,
+   "fieldname": "belt",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Belt",
+   "link_filters": "[]",
+   "options": "Item"
+  },
+  {
+   "columns": 1,
+   "fieldname": "overlap",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Overlap",
+   "link_filters": "[]",
+   "options": "Item"
+  },
+  {
+   "columns": 1,
+   "fieldname": "plastic_baser",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Plastic Baser",
+   "link_filters": "[]",
+   "options": "Item"
+  },
+  {
+   "columns": 1,
+   "fieldname": "motor_base",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Motor Base",
+   "link_filters": "[]",
+   "options": "Item"
+  },
+  {
+   "columns": 1,
+   "fieldname": "corner",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Corner",
+   "link_filters": "[]",
+   "options": "Item"
+  },
+  {
+   "columns": 1,
+   "fieldname": "corner_lock",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Corner Lock",
+   "link_filters": "[]",
+   "options": "Item"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-03-30 01:09:58.019437",
+ "modified_by": "Administrator",
+ "module": "Curtain Management",
+ "name": "track defaults",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

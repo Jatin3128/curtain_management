@@ -88,13 +88,25 @@ frappe.ui.form.on('Quotation', {
 		
         if (frm.doc.docstatus == 1) {
             frm.add_custom_button(__('Create BOM'), async function() {
-                await frappe.call({
-                    method: "curtain_management.integration.sales.quotation.create_bom",
-                    args: {
-                        production_order: frm.doc.items[0].custom_production_order,
-                        production_doctype: frm.doc.items[0].custom_production_order_type
-                    }
-                })
+				let consolidated_po = [];
+				for (let item of frm.doc.items) {
+					if (item.custom_production_order && !consolidated_po.some(po => po.po === item.custom_production_order)) {
+						consolidated_po.push({
+							"po_type": item.custom_production_order_type,
+							"po": item.custom_production_order
+						});
+					}
+				}
+				for (let po of consolidated_po) {
+
+					await frappe.call({
+						method: "curtain_management.integration.sales.quotation.create_bom",
+						args: {
+							production_order: po.po,
+							production_doctype: po.po_type
+						}
+					})
+				}
             });
             frm.change_custom_button_type('Create BOM', null, 'primary');
         }

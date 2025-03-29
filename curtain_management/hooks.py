@@ -251,5 +251,7 @@ doc_events = {
 # Fixtures
 # --------
 fixtures = [
-    {"doctype": "Item", "filters": [["disabled", "=", 0]]}
+    {"doctype": "Item", "filters": [["disabled", "=", 0]]},
+    {"doctype": "Item Group"},
+    {"doctype": "Curtain Management Settings"}
 ]

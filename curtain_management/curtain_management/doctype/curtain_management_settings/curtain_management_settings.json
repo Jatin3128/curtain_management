@@ -11,10 +11,13 @@
   "item_mapping_section",
   "item_map_curtain_roll",
   "item_map_american_curtain",
-  "item_map_manual_track",
+  "item_map_track_type",
+  "item_map_track",
+  "track_line_items",
   "default_finish_goods_section",
   "curtain_roll_finish_goods",
-  "american_curtain_finish_goods"
+  "american_curtain_finish_goods",
+  "track_finish_goods"
  ],
  "fields": [
   {
@@ -51,13 +54,6 @@
    "options": "Item Map"
   },
   {
-   "description": "This is mapping for auto fetched item.",
-   "fieldname": "item_map_manual_track",
-   "fieldtype": "Table",
-   "label": "Item Map Manual Track",
-   "options": "Item Map"
-  },
-  {
    "fieldname": "default_finish_goods_section",
    "fieldtype": "Section Break",
    "label": "default Finish Goods"
@@ -73,12 +69,38 @@
    "fieldtype": "Table",
    "label": "Curtain Roll Finish Goods",
    "options": "Default Finish Goods"
+  },
+  {
+   "description": "This is mapping for auto fetched item.",
+   "fieldname": "item_map_track",
+   "fieldtype": "Table",
+   "label": "Item Map Track",
+   "options": "Item Map"
+  },
+  {
+   "fieldname": "track_finish_goods",
+   "fieldtype": "Table",
+   "label": "Track Finish Goods",
+   "options": "Default Finish Goods"
+  },
+  {
+   "description": "This is mapping for auto fetched item.",
+   "fieldname": "item_map_track_type",
+   "fieldtype": "Table",
+   "label": "Item Map Track Type",
+   "options": "Item Map"
+  },
+  {
+   "fieldname": "track_line_items",
+   "fieldtype": "Table",
+   "label": "Track Line Items",
+   "options": "track defaults"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-03-23 13:45:40.673902",
+ "modified": "2025-03-30 01:09:30.377614",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Management Settings",

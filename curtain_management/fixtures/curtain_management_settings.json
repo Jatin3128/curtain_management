@@ -1,9 +1,12 @@
 [
  {
+  "american_curtain_finish_goods": [],
   "auth_key": null,
   "auth_secret": "*************",
+  "curtain_roll_finish_goods": [],
   "docstatus": 0,
   "doctype": "Curtain Management Settings",
+  "item_map_american_curtain": [],
   "item_map_curtain_roll": [
    {
     "item_code": "Pipe 45",
@@ -111,7 +114,181 @@
     "parenttype": "Curtain Management Settings"
    }
   ],
-  "modified": "2025-03-02 03:30:29.470685",
-  "name": "Curtain Management Settings"
+  "item_map_track": [],
+  "item_map_track_type": [
+   {
+    "item_code": "Glydea American",
+    "item_key": "glydea_american",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track_type",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Glydea Wave",
+    "item_key": "glydea_wave",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track_type",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Manual American",
+    "item_key": "manual_american",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track_type",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Manual Wave",
+    "item_key": "manual_wave",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track_type",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Forest Motorized American",
+    "item_key": "forest_motorized_american",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track_type",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Forest Motorized Wave",
+    "item_key": "forest_motorized_wave",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track_type",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Forest Manual American",
+    "item_key": "forest_manual_american",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track_type",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Forest Manual Wave",
+    "item_key": "forest_manual_wave",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track_type",
+    "parenttype": "Curtain Management Settings"
+   }
+  ],
+  "modified": "2025-03-30 02:32:24.448474",
+  "name": "Curtain Management Settings",
+  "track_finish_goods": [],
+  "track_line_items": [
+   {
+    "belt": "Glydea Belt",
+    "corner": "Corner Glydea",
+    "corner_lock": "Corner Lock Glydea",
+    "item_code": "Glydea American",
+    "motor_base": "Motor Base Glydea",
+    "overlap": "Overlap American Glydea",
+    "parent": "Curtain Management Settings",
+    "parentfield": "track_line_items",
+    "parenttype": "Curtain Management Settings",
+    "plastic_baser": "Plastic Baser Glydea",
+    "runner": "Runner American Glydea",
+    "track": "Track Glydea"
+   },
+   {
+    "belt": "Glydea Belt",
+    "corner": "Corner Glydea",
+    "corner_lock": "Corner Lock Glydea",
+    "item_code": "Glydea Wave",
+    "motor_base": "Motor Base Glydea",
+    "overlap": "Overlap Wave Glydea",
+    "parent": "Curtain Management Settings",
+    "parentfield": "track_line_items",
+    "parenttype": "Curtain Management Settings",
+    "plastic_baser": "Plastic Baser",
+    "runner": "Runner Wave Glydea",
+    "track": "Track Glydea"
+   },
+   {
+    "belt": null,
+    "corner": "Corner Manual",
+    "corner_lock": "Corner Lock",
+    "item_code": "Manual American",
+    "motor_base": null,
+    "overlap": null,
+    "parent": "Curtain Management Settings",
+    "parentfield": "track_line_items",
+    "parenttype": "Curtain Management Settings",
+    "plastic_baser": null,
+    "runner": "Runner Manual American",
+    "track": "Manual Track"
+   },
+   {
+    "belt": null,
+    "corner": "Corner Manual",
+    "corner_lock": "Corner Lock",
+    "item_code": "Manual Wave",
+    "motor_base": null,
+    "overlap": null,
+    "parent": "Curtain Management Settings",
+    "parentfield": "track_line_items",
+    "parenttype": "Curtain Management Settings",
+    "plastic_baser": null,
+    "runner": "Runner Manual Wave",
+    "track": "Manual Track"
+   },
+   {
+    "belt": "Forest Belt",
+    "corner": "Corner Forest",
+    "corner_lock": "Corner Lock Forest",
+    "item_code": "Forest Motorized American",
+    "motor_base": "Motor Base Forest",
+    "overlap": "Overlap American Forest",
+    "parent": "Curtain Management Settings",
+    "parentfield": "track_line_items",
+    "parenttype": "Curtain Management Settings",
+    "plastic_baser": "Plastic Baser Forest",
+    "runner": "Runner American Forest",
+    "track": "Track Forest Motorized"
+   },
+   {
+    "belt": "Forest Belt",
+    "corner": "Corner Forest",
+    "corner_lock": "Corner Lock Forest",
+    "item_code": "Forest Motorized Wave",
+    "motor_base": "Motor Base Forest",
+    "overlap": "Overlap Wave Forest",
+    "parent": "Curtain Management Settings",
+    "parentfield": "track_line_items",
+    "parenttype": "Curtain Management Settings",
+    "plastic_baser": "Plastic Baser Forest",
+    "runner": "Runner Forest Wave",
+    "track": "Track Forest Motorized"
+   },
+   {
+    "belt": null,
+    "corner": "Corner Manual Forest",
+    "corner_lock": "Corner Lock Manual Forest",
+    "item_code": "Forest Manual American",
+    "motor_base": null,
+    "overlap": null,
+    "parent": "Curtain Management Settings",
+    "parentfield": "track_line_items",
+    "parenttype": "Curtain Management Settings",
+    "plastic_baser": null,
+    "runner": "Runner Manual American",
+    "track": "Manual Track Forest"
+   },
+   {
+    "belt": null,
+    "corner": "Corner Manual Forest",
+    "corner_lock": "Corner Lock Manual Forest",
+    "item_code": "Forest Manual Wave",
+    "motor_base": null,
+    "overlap": null,
+    "parent": "Curtain Management Settings",
+    "parentfield": "track_line_items",
+    "parenttype": "Curtain Management Settings",
+    "plastic_baser": null,
+    "runner": "Runner Manual Wave",
+    "track": "Manual Track Forest"
+   }
+  ]
  }
 ]
