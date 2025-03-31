@@ -124,15 +124,15 @@
   {
    "fieldname": "bom_item",
    "fieldtype": "Table",
-   "hidden": 1,
    "label": "Bom Item",
-   "options": "Accessory Item"
+   "options": "Accessory Item",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-03-27 15:56:50.382395",
+ "modified": "2025-04-01 01:53:37.178799",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Track",

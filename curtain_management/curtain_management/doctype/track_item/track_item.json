@@ -53,6 +53,7 @@
   },
   {
    "columns": 1,
+   "default": "1",
    "fieldname": "qty",
    "fieldtype": "Float",
    "in_list_view": 1,
@@ -164,6 +165,7 @@
    "fieldtype": "Column Break"
   },
   {
+   "default": "1",
    "fieldname": "remote_qty",
    "fieldtype": "Float",
    "label": "Remote QTY",
@@ -263,7 +265,7 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-03-30 00:59:48.311593",
+ "modified": "2025-04-01 01:38:23.830187",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Track Item",
