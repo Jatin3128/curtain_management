@@ -1,9 +1,29 @@
 [
  {
-  "american_curtain_finish_goods": [],
+  "american_curtain_finish_goods": [
+   {
+    "item_code": "Fabric",
+    "parent": "Curtain Management Settings",
+    "parentfield": "american_curtain_finish_goods",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Sheer",
+    "parent": "Curtain Management Settings",
+    "parentfield": "american_curtain_finish_goods",
+    "parenttype": "Curtain Management Settings"
+   }
+  ],
   "auth_key": null,
   "auth_secret": "*************",
-  "curtain_roll_finish_goods": [],
+  "curtain_roll_finish_goods": [
+   {
+    "item_code": "Curtain Roll",
+    "parent": "Curtain Management Settings",
+    "parentfield": "curtain_roll_finish_goods",
+    "parenttype": "Curtain Management Settings"
+   }
+  ],
   "docstatus": 0,
   "doctype": "Curtain Management Settings",
   "item_map_american_curtain": [],
@@ -114,7 +134,85 @@
     "parenttype": "Curtain Management Settings"
    }
   ],
-  "item_map_track": [],
+  "item_map_track": [
+   {
+    "item_code": "Runner American Forest",
+    "item_key": "runner",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Track Glydea",
+    "item_key": "track",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Plastic Baser",
+    "item_key": "plastic_baser",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Motor Base Forest",
+    "item_key": "motor",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Motor Base Forest",
+    "item_key": "motor_base",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "American Curtain",
+    "item_key": "fabric_tape",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Remote 1 CH",
+    "item_key": "remote",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Forest Belt",
+    "item_key": "belt",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Corner Manual",
+    "item_key": "corner",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Corner Forest",
+    "item_key": "corner_lock",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Overlap American Forest",
+    "item_key": "overlap",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track",
+    "parenttype": "Curtain Management Settings"
+   }
+  ],
   "item_map_track_type": [
    {
     "item_code": "Glydea American",
@@ -173,7 +271,7 @@
     "parenttype": "Curtain Management Settings"
    }
   ],
-  "modified": "2025-03-30 02:32:24.448474",
+  "modified": "2025-04-01 01:19:26.177726",
   "name": "Curtain Management Settings",
   "track_finish_goods": [],
   "track_line_items": [
