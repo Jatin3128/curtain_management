@@ -2,6 +2,46 @@
 // For license information, please see license.txt
 
 frappe.ui.form.on("Track", {
+    refresh: async function(frm) {
+        if (frm.doc.docstatus == 1 && !frm.doc.quotation) {
+            frm.add_custom_button(__('Create Quotation'), async () => {
+            
+                let quotation_res = await frappe.call({
+                    method: "curtain_management.curtain_management.doctype.track.track.create_quotation",
+                    args: {
+                        doc: frm.doc
+                    }
+                })
+                if (quotation_res.message.status == "success") {
+                    frm.doc.quotation = quotation_res.message.quotation
+                    frm.save('Update');
+                    let d = new frappe.ui.Dialog({
+                        title: __("Quotation Created"),
+                        fields: [
+                            {
+                                fieldname: 'message',
+                                fieldtype: 'HTML',
+                                options: __(`<p>Quotation ${quotation_res.message.quotation} has been created successfully</p>`)
+                            }
+                        ],
+                        primary_action_label: __('Open Quotation'),
+                        primary_action: () => {
+                            frappe.set_route("Form", "Quotation", quotation_res.message.quotation)
+                            d.hide();
+                        },
+                        secondary_action_label: __('Close'),
+                        secondary_action: () => {
+                            d.hide();
+                        }
+                    })
+                
+                    d.show();
+                }
+            });
+            frm.change_custom_button_type('Create Quotation', null, 'primary');
+        }
+       
+    },
 	before_save(frm) {
         total_track = 0;
         frm.doc.items.forEach(item => {

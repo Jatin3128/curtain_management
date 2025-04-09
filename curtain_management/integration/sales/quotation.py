@@ -1,6 +1,8 @@
 import frappe
 from frappe import _
 
+# TODO : fix the logic as per the BOM item table in every doctype
+
 @frappe.whitelist()
 def create_bom(production_order, production_doctype):
     """
@@ -12,7 +14,7 @@ def create_bom(production_order, production_doctype):
     """
     try:
         po_doc = get_production_order(production_doctype, production_order)
-        item_list = get_initial_item_list()
+        item_list = get_initial_item_list(production_doctype)
         consolidated_items = consolidate_items(po_doc, item_list)
         bom = create_bom_document(po_doc, consolidated_items)
         return {"status": "success", "bom": bom.name}
@@ -27,9 +29,20 @@ def get_production_order(production_doctype, production_order):
         frappe.throw(_(f"{production_doctype} not found"))
     return po_doc
 
-def get_initial_item_list():
+def get_initial_item_list(production_doctype):
+    item_map = None
+    if production_doctype == "American Curtain":
+        item_map = "item_map_american_curtain"
+    elif production_doctype == "Track":
+        item_map = "item_map_track"
+    elif production_doctype == "Curtain Roll":
+        item_map = "item_map_curtain_roll"
+    elif production_doctype == "Shutter":
+        item_map = "item_map_shutter"
+
     settings = frappe.get_doc("Curtain Management Settings")
-    return [{"item_code": item.item_code,"qty":0} for item in settings.item_map_curtain_roll]
+
+    return [{"item_code": item.item_code,"qty":0} for item in settings.item_map]
 
 def consolidate_items(po_doc, item_list):
     for item in po_doc.items:
@@ -121,3 +134,12 @@ def cancelling_attached_production_order(doc, method=None):
         frappe.log_error(frappe.get_traceback(), _("Error in cancelling_attached_production_order"))
         frappe.throw(_("Error in cancelling_attached_production_order"))
 
+
+
+def on_save(doc, method=None):
+    for item in doc.items:
+        if item.custom_production_order_type and item.custom_production_order:
+            po = frappe.get_doc(item.custom_production_order_type, item.custom_production_order)
+            po.quotation = doc.name
+            po.save(ignore_permissions=True)
+            frappe.db.commit()

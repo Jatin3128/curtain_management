@@ -147,6 +147,7 @@
    "options": "American Curtain Item"
   },
   {
+   "allow_on_submit": 1,
    "fieldname": "quotation",
    "fieldtype": "Link",
    "label": "Quotation",
@@ -163,7 +164,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-03-23 13:34:29.250900",
+ "modified": "2025-04-10 03:21:11.875575",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "American Curtain",

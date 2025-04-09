@@ -2,6 +2,7 @@
 # For license information, please see license.txt
 
 import frappe
+from frappe import _
 from frappe.model.document import Document
 
 
@@ -34,16 +35,17 @@ class Track(Document):
 					print (item.get(row.item_key), "this is item", row.item_key)
 					if not item.get(row.item_key):
 						continue
-					existing_item = next((d for d in bom_item if d.get("item_code") == item.get(row.item_key)), None)
+					existing_item = next((d for d in bom_item if d.get("item_code") == item.get(row.item_key) and d.get("finish_good") == item.get("track_type")) , None)
 					if existing_item:
 						existing_item["qty"] += item.get(f"{row.item_key}_qty")
 					else:
-						bom_item.append({"item_code": item.get(row.item_key), "qty": item.get(f"{row.item_key}_qty")})
+						bom_item.append({"finish_good": item.get("track_type"), "item_code": item.get(row.item_key), "qty": item.get(f"{row.item_key}_qty")})
 					
 			doc.bom_item = []
 			print(bom_item, "this is bom item")
 			for item in bom_item:
 				doc.append("bom_item", {
+					"finish_good": item.get("finish_good"),
 					"item_code": item.get("item_code"),
 					"qty": item.get("qty")
 				})
@@ -57,4 +59,34 @@ class Track(Document):
 
 		
 		
+@frappe.whitelist()
+def create_quotation(doc):
+	try:	
+		doc = frappe.parse_json(doc)
+		quotaion_exist = frappe.db.get_all("Quotation", filters= {"custom_production_link": doc.name, "docstatus": ["<", 2]})
+		if quotaion_exist:
+			frappe.throw(_(f"Quotation {quotaion_exist[0]['name']} already exist for this production order"))
+			
+		quotation = frappe.new_doc("Quotation")
+		quotation.quotation_to = "Customer"
+		quotation.party_name = doc.customer
+		quotation.customer_address = doc.address
+		quotation.shipping_address_name = doc.address
+		quotation.custom_sales_person = doc.sales_person
+		quotation.custom_phone_no = doc.phone_no
+
+		for item in doc.finish_goods:
+			quotation.append("items", {
+				"item_code": item.get("finish_goods"),
+				"qty": item.get("qty"),
+				"rate": item.get("rate_per_uom"),
+				"custom_production_order": doc.name,
+				"custom_production_order_type": doc.doctype
+			})
 		
+
+		quotation.save(ignore_permissions=True)
+		return {"status": "success", "quotation": quotation.name}
+	except Exception as e:
+		frappe.log_error(f"{e},/n {frappe.get_traceback()}", _("Failed to create Quotation"))
+		frappe.throw(_("Failed to create Quotation"))
