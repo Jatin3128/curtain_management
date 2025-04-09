@@ -1,0 +1,227 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-04-10 00:48:00.798844",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "place",
+  "column_break_uivm",
+  "qty",
+  "column_break_xvvt",
+  "width",
+  "column_break_wkxx",
+  "height",
+  "section_break_uign",
+  "type",
+  "column_break_ypsg",
+  "motor",
+  "column_break_pkjz",
+  "slat_size",
+  "column_break_road",
+  "slat_type",
+  "accessories_section",
+  "slats",
+  "gc",
+  "oct",
+  "box",
+  "column_break_lers",
+  "slats_width",
+  "gc_height",
+  "float_jmdx",
+  "box_width",
+  "column_break_uztd",
+  "slats_qty",
+  "gc_qty",
+  "oct_qty",
+  "box_size"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "place",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Place"
+  },
+  {
+   "fieldname": "column_break_uivm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "QTY",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_xvvt",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "width",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Width",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_wkxx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "height",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Height",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "accessories_section",
+   "fieldtype": "Section Break",
+   "label": "Accessories"
+  },
+  {
+   "fieldname": "slats",
+   "fieldtype": "Link",
+   "label": "Slats",
+   "options": "Item"
+  },
+  {
+   "fieldname": "gc",
+   "fieldtype": "Link",
+   "label": "G.C",
+   "options": "Item"
+  },
+  {
+   "fieldname": "oct",
+   "fieldtype": "Link",
+   "label": "OCT",
+   "options": "Item"
+  },
+  {
+   "fieldname": "column_break_lers",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "slats_width",
+   "fieldtype": "Float",
+   "label": "Slats Width"
+  },
+  {
+   "fieldname": "gc_height",
+   "fieldtype": "Float",
+   "label": "G.C Height"
+  },
+  {
+   "fieldname": "column_break_uztd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "slats_qty",
+   "fieldtype": "Float",
+   "label": "Slats QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "gc_qty",
+   "fieldtype": "Float",
+   "label": "G.C QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "oct_qty",
+   "fieldtype": "Float",
+   "label": "OCT QTY ",
+   "precision": "2"
+  },
+  {
+   "fieldname": "box",
+   "fieldtype": "Link",
+   "label": "BOX",
+   "options": "Item"
+  },
+  {
+   "fieldname": "float_jmdx",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "box_width",
+   "fieldtype": "Float",
+   "label": "Box Width"
+  },
+  {
+   "fieldname": "box_size",
+   "fieldtype": "Float",
+   "label": "Box Size"
+  },
+  {
+   "fieldname": "section_break_uign",
+   "fieldtype": "Section Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Type",
+   "options": "Remote\nSwitch\nHandle\nManual\nReceiver"
+  },
+  {
+   "fieldname": "column_break_ypsg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "motor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Motor",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Motor\"]]",
+   "options": "Item"
+  },
+  {
+   "fieldname": "column_break_pkjz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "slat_size",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Slat Size",
+   "options": "4CM\n5CM\n7CM"
+  },
+  {
+   "fieldname": "column_break_road",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "slat_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Slat Type"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-04-10 01:41:13.536557",
+ "modified_by": "Administrator",
+ "module": "Curtain Management",
+ "name": "Shutter Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
