@@ -10,6 +10,7 @@
   "auth_secret",
   "item_mapping_section",
   "item_map_curtain_roll",
+  "item_map_cr",
   "item_map_american_curtain",
   "item_map_track_type",
   "item_map_track",
@@ -95,12 +96,19 @@
    "fieldtype": "Table",
    "label": "Track Line Items",
    "options": "track defaults"
+  },
+  {
+   "description": "This is for calculating bom item",
+   "fieldname": "item_map_cr",
+   "fieldtype": "Table",
+   "label": "Item Map CR",
+   "options": "Item Map"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-04-05 13:46:06.679023",
+ "modified": "2025-04-12 04:02:35.882628",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Management Settings",

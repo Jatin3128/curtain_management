@@ -26,6 +26,22 @@ class CurtainRoll(Document):
 
 			Document.append("calculation", {"tube":tube,"bottom":bottom,"fabric":fabric})
 			total += ((item.width*item.height/100)*item.qty)/100
+                  
+	
+	def before_submit(self):
+		item_list = bom_item(self)
+		self.bom_items = []
+		self.bom_items = []
+		for item in item_list:
+			self.append("bom_items", {
+				"finish_good": self.doctype,
+				"item_code": item.get("item_code"),
+				"qty": item.get("qty")
+			})
+		self.db_update()
+		
+		
+        
 			
 		
 @frappe.whitelist()
@@ -70,3 +86,65 @@ def create_quotation(doc):
 	except Exception as e:
 		frappe.log_error(f"{e},/n {frappe.get_traceback()}", _("Failed to create Quotation"))
 		frappe.throw(_("Failed to create Quotation"))
+
+
+def bom_item(doc):
+	try:
+		item_list = get_initial_item_list(doc.doctype)
+		consolidated_items = consolidate_items(doc, item_list)
+		print(consolidated_items)
+		return consolidated_items
+		
+
+	except Exception as e: 
+		frappe.log_error(frappe.get_traceback(), _("Error in create_bom"))
+		frappe.throw(_("Error in create_bom"))
+
+def get_production_order(production_doctype, production_order):
+    po_doc = frappe.get_doc(production_doctype, production_order)
+    if not po_doc:
+        frappe.throw(_(f"{production_doctype} not found"))
+    return po_doc
+
+def get_initial_item_list(production_doctype):
+    settings = frappe.get_doc("Curtain Management Settings")
+    return [{"item_code": item.item_code,"qty":0} for item in settings.item_map_curtain_roll]
+
+def consolidate_items(po_doc, item_list):
+    for item in po_doc.items:
+        add_item_to_list(item.remote, item_list)
+        add_item_to_list(item.motor, item_list)
+        add_item_to_list(item.chain, item_list)
+        update_item_quantities(item, item_list)
+    return [item for item in item_list if item.get("qty")]
+
+def add_item_to_list(item_code, item_list):
+    if item_code and item_code not in [i["item_code"] for i in item_list]:
+        item_list.append({"item_code": item_code, "qty": 0})
+
+def update_item_quantities(item, item_list):
+    for i in item_list:
+        if i["item_code"] == item.remote:
+            i["qty"] += 1
+        elif i["item_code"] == item.motor:
+            i["qty"] += item.motor_qty
+        elif i["item_code"] == item.pipe:
+            i["qty"] += (item.width / 100) * item.qty
+        elif i["item_code"] == item.machine:
+            i["qty"] += item.qty
+        elif i["item_code"] == item.chain:
+            i["qty"] += item.chain_qty
+        elif i["item_code"] == item.double_sided_tape:
+            i["qty"] += item.double_sided_tape_qty
+        elif i["item_code"] == item.bottom_lock:
+            i["qty"] += item.bottom_lock_qty
+        # elif i["item_code"] == item.tube:
+        #     i["qty"] += item.tube_qty * item.qty
+        elif i["item_code"] == item.fabric:
+            i["qty"] += item.fabric_qty
+        elif i["item_code"] == item.bottom:
+            i["qty"] += item.bottom_qty * item.qty
+        elif i["item_code"] == item.tape:
+            i["qty"] += item.tape_qty
+        elif i["item_code"] == item.macroni_pipe:
+            i["qty"] += item.macroni_pipe_qty

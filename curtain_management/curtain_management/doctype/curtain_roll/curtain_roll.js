@@ -24,8 +24,7 @@ frappe.ui.form.on("Curtain Roll", {
                     }
                 })
                 if (quotation_res.message.status == "success") {
-                    frm.doc.quotation = quotation_res.message.quotation
-                    frm.save('Update');
+                    
                     let d = new frappe.ui.Dialog({
                         title: __("Quotation Created"),
                         fields: [

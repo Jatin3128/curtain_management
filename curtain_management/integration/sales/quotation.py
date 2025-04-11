@@ -13,15 +13,65 @@ def create_bom(production_order, production_doctype):
     production_doctype: curtain doctype
     """
     try:
+        # TODO put a check if there is already a BOM created for this production order
+
         po_doc = get_production_order(production_doctype, production_order)
-        item_list = get_initial_item_list(production_doctype)
-        consolidated_items = consolidate_items(po_doc, item_list)
-        bom = create_bom_document(po_doc, consolidated_items)
+        item_list = get_bom_item(po_doc)
+        print("item_list", item_list)
+        
+        for item in item_list:
+            bom = create_bom_doc(po_doc, item)
         return {"status": "success", "bom": bom.name}
-    
-    except Exception as e: 
+    except Exception as e:
         frappe.log_error(frappe.get_traceback(), _("Error in create_bom"))
         frappe.throw(_("Error in create_bom"))
+
+def create_bom_doc(po_doc, finish_good_items):
+    """
+    Create BOM document based on production order and item list
+    """
+    try:
+        bom = frappe.new_doc("BOM")
+        bom.item = list(finish_good_items.keys())[0]
+        print("bom.item", bom.item)
+        bom.custom_type_of_curtain = po_doc.doctype
+        bom.custom_production_link = po_doc.name
+        bom.quantity = sum(item.qty for item in po_doc.finish_goods if item.finish_goods == bom.item)
+        for item in finish_good_items[bom.item]:
+            bom.append("items", {
+                "item_code":item["item_code"],
+                "qty":item["qty"]
+            })
+            
+        bom.save()
+        return bom  
+    except Exception as e:
+        frappe.log_error(frappe.get_traceback(), _("Error in create_bom_doc"))
+        frappe.throw(_("Error in create_bom_doc"))
+
+def get_bom_item(po_doc):
+    """
+    Get BOM item list based on production order type
+    """
+    item_dict = {}
+    print("po_doc.bom_items", po_doc.bom_items)
+    for item in po_doc.bom_items:
+        # Check if the finish_good already exists in the dictionary
+        if item.finish_good not in item_dict:
+            item_dict[item.finish_good] = []
+
+        # Check if the item_code already exists under the finish_good
+        existing_item = next((i for i in item_dict[item.finish_good] if i["item_code"] == item.item_code), None)
+        if existing_item:
+            # Update the quantity if the item_code exists
+            existing_item["qty"] += item.qty
+        else:
+            # Add a new entry if the item_code does not exist
+            item_dict[item.finish_good].append({"item_code": item.item_code, "qty": item.qty})
+
+    # Convert the dictionary back to a list format
+    item_list = [{finish_good: items} for finish_good, items in item_dict.items()]
+    return item_list
 
 def get_production_order(production_doctype, production_order):
     po_doc = frappe.get_doc(production_doctype, production_order)
@@ -99,18 +149,22 @@ def create_bom_document(po_doc, consolidated_items):
     return bom
 
 
-def setting_qoutation_in_production_order(doc,method=None):
+def setting_qoutation_in_production_order(doc, method=None):
     """
     Set Quotation in Production Order
     """
     try:
+        po_doc = []  # Initialize po_doc outside the loop
         for row in doc.items:
             if row.custom_production_order_type and row.custom_production_order:
                 po = frappe.get_doc(row.custom_production_order_type, row.custom_production_order)
+                if po.name in po_doc:
+                    continue  # Skip if the production order is already processed
                 if not po.quotation:
                     po.quotation = doc.name
                     po.save(ignore_permissions=True)
-                    frappe.db.commit()  
+                    frappe.db.commit()
+                    po_doc.append(po.name)  # Add the processed production order to the list
                 else:
                     frappe.throw(_(f"Quotation already set in Production Order {po.doctype} - {po.name}"))
     except Exception as e:

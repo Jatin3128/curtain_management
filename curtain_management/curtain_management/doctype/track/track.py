@@ -13,7 +13,7 @@ class Track(Document):
 		for item in doc.items:
 			existing_item = next((d for d in doc.finish_goods if d.get("finish_goods") == item.track_type), None)
 			if existing_item:
-				existing_item["qty"] += item.width * item.qty
+				existing_item.qty += item.width * item.qty
 			else:
 				item_doc = frappe.get_doc("Item", item.track_type)
 				doc.append("finish_goods", {
@@ -26,25 +26,25 @@ class Track(Document):
 	def before_submit(self):
 		try:
 			doc = self
-			print(self.bom_item, "this is self")
+			print(self.bom_items, "this is self")
 			cur_setting = frappe.get_doc("Curtain Management Settings")
-			bom_item = []
+			bom_items = []
 			for item in doc.items:
 
 				for row in cur_setting.item_map_track:
 					print (item.get(row.item_key), "this is item", row.item_key)
 					if not item.get(row.item_key):
 						continue
-					existing_item = next((d for d in bom_item if d.get("item_code") == item.get(row.item_key) and d.get("finish_good") == item.get("track_type")) , None)
+					existing_item = next((d for d in bom_items if d.get("item_code") == item.get(row.item_key) and d.get("finish_good") == item.get("track_type")) , None)
 					if existing_item:
 						existing_item["qty"] += item.get(f"{row.item_key}_qty")
 					else:
-						bom_item.append({"finish_good": item.get("track_type"), "item_code": item.get(row.item_key), "qty": item.get(f"{row.item_key}_qty")})
+						bom_items.append({"finish_good": item.get("track_type"), "item_code": item.get(row.item_key), "qty": item.get(f"{row.item_key}_qty")})
 					
-			doc.bom_item = []
-			print(bom_item, "this is bom item")
-			for item in bom_item:
-				doc.append("bom_item", {
+			doc.bom_items = []
+			print(bom_items, "this is bom item")
+			for item in bom_items:
+				doc.append("bom_items", {
 					"finish_good": item.get("finish_good"),
 					"item_code": item.get("item_code"),
 					"qty": item.get("qty")

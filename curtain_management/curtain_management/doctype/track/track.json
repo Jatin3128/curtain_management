@@ -22,7 +22,7 @@
   "section_break_nzin",
   "items",
   "finish_goods",
-  "bom_item"
+  "bom_items"
  ],
  "fields": [
   {
@@ -123,9 +123,9 @@
    "options": "Finish Goods"
   },
   {
-   "fieldname": "bom_item",
+   "fieldname": "bom_items",
    "fieldtype": "Table",
-   "label": "Bom Item",
+   "label": "Bom Items",
    "options": "Accessory Item",
    "read_only": 1
   }
@@ -133,7 +133,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-04-10 02:10:22.666836",
+ "modified": "2025-04-12 01:54:39.333562",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Track",

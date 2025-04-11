@@ -27,6 +27,7 @@
   "finish_goods",
   "section_break_gdrk",
   "calculation",
+  "bom_items",
   "section_break_tlfb",
   "comments"
  ],
@@ -165,12 +166,19 @@
    "fieldtype": "Table",
    "label": "Finish Goods",
    "options": "Finish Goods"
+  },
+  {
+   "fieldname": "bom_items",
+   "fieldtype": "Table",
+   "label": "BOM Items",
+   "options": "Accessory Item",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-03-23 14:02:34.755391",
+ "modified": "2025-04-12 01:38:45.007015",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Roll",

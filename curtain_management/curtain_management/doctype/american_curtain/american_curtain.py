@@ -7,8 +7,16 @@ from frappe.model.document import Document
 
 
 class AmericanCurtain(Document):
-	pass
-
+	def before_submit(self):
+		doc = self
+		doc.bom_items = []
+		for item in doc.finish_goods:
+			doc.append("bom_items",{
+				"finish_good":item.get("finish_goods"),
+					"item_code": item.get("finish_goods"),
+					"qty": item.get("qty")
+			})
+		doc.db_update()
 
 @frappe.whitelist()
 def create_quotation(doc):
