@@ -17,6 +17,7 @@
   "column_break_ueoh",
   "type_of_curtain",
   "quotation",
+  "total_srmtr",
   "amended_from",
   "section_break_eqad",
   "address",
@@ -173,12 +174,19 @@
    "label": "BOM Items",
    "options": "Accessory Item",
    "read_only": 1
+  },
+  {
+   "fieldname": "total_srmtr",
+   "fieldtype": "Float",
+   "label": "Total SR/MTR",
+   "precision": "2",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-04-12 01:38:45.007015",
+ "modified": "2025-04-17 04:36:57.914207",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Roll",

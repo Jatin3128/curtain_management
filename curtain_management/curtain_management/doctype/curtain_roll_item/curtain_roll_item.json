@@ -15,6 +15,7 @@
   "print",
   "section_break_fkoo",
   "remote",
+  "remote_qty",
   "motor",
   "motor_qty",
   "column_break_fqlb",
@@ -126,7 +127,7 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Motor",
-   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Motor\"]]",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Motor\"],[\"Item\",\"item_name\",\"in\",[\"Forest Atlantis\",\"506 Altus RTS\",\"406 Sonesse\",\"510 Sonesse\",\"403 Sonesse\",\"505 Sonesse\",\"A-Ok AM45\",\"510 Altus RTS\",\"403 Altus RTS\"]]]",
    "options": "Item",
    "read_only": 1
   },
@@ -280,12 +281,10 @@
    "fieldtype": "Column Break"
   },
   {
-   "default": "1",
    "fieldname": "motor_qty",
    "fieldtype": "Float",
    "label": "Motor QTY",
-   "precision": "0",
-   "read_only": 1
+   "precision": "0"
   },
   {
    "fieldname": "double_sided_tape_qty",
@@ -365,12 +364,18 @@
    "in_list_view": 1,
    "label": "Print",
    "precision": "0"
+  },
+  {
+   "fieldname": "remote_qty",
+   "fieldtype": "Float",
+   "label": "Remote QTY",
+   "precision": "0"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-03-12 02:40:01.801953",
+ "modified": "2025-04-22 03:37:00.059807",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Roll Item",

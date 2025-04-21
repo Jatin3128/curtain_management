@@ -17,25 +17,58 @@
   "type",
   "column_break_ypsg",
   "motor",
+  "column_break_road",
+  "motor_qty",
   "column_break_pkjz",
   "slat_size",
-  "column_break_road",
-  "slat_type",
   "accessories_section",
   "slats",
   "gc",
-  "oct",
   "box",
+  "oct",
   "column_break_lers",
   "slats_width",
   "gc_height",
-  "float_jmdx",
   "box_width",
-  "column_break_uztd",
-  "slats_qty",
-  "gc_qty",
   "oct_qty",
-  "box_size"
+  "column_break_uztd",
+  "slats_pcs",
+  "gc_qty",
+  "box_size",
+  "column_break_sveu",
+  "slats_qty",
+  "channel_qty",
+  "box_qty",
+  "bom_item_section",
+  "last_slat",
+  "slat_lock",
+  "shutter_pipe",
+  "pipe_lock",
+  "bracket_of_pipe",
+  "manual_cylinder",
+  "manual_machine",
+  "column_break_kqdc",
+  "last_slat_qty",
+  "slat_lock_qty",
+  "shutter_pipe_qty",
+  "pipe_lock_qty",
+  "bracket_of_pipe_qty",
+  "manual_cylinder_qty",
+  "manual_machine_qty",
+  "column_break_ouwl",
+  "channel",
+  "channel_base",
+  "channel_brush",
+  "box_cover",
+  "motor_cylinder",
+  "handle_machine",
+  "column_break_klzt",
+  "channel_qty_copy",
+  "channel_base_qty",
+  "channel_brush_qty",
+  "box_cover_qty",
+  "motor_cylinder_qty",
+  "handle_machine_qty"
  ],
  "fields": [
   {
@@ -90,12 +123,14 @@
    "label": "Accessories"
   },
   {
+   "default": "Slats",
    "fieldname": "slats",
    "fieldtype": "Link",
    "label": "Slats",
    "options": "Item"
   },
   {
+   "default": "Channel",
    "fieldname": "gc",
    "fieldtype": "Link",
    "label": "G.C",
@@ -147,11 +182,8 @@
    "fieldname": "box",
    "fieldtype": "Link",
    "label": "BOX",
+   "link_filters": "[[\"Item\",\"item_code\",\"like\",\"%BOX%\"]]",
    "options": "Item"
-  },
-  {
-   "fieldname": "float_jmdx",
-   "fieldtype": "Float"
   },
   {
    "fieldname": "box_width",
@@ -185,7 +217,7 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Motor",
-   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Motor\"]]",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Motor\"],[\"Item\",\"item_code\",\"in\",[\"Somfy 503\",\"Somfy 506\"]]]",
    "options": "Item"
   },
   {
@@ -194,28 +226,233 @@
   },
   {
    "columns": 1,
+   "description": "In CM",
    "fieldname": "slat_size",
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Slat Size",
-   "options": "4CM\n5CM\n7CM"
+   "options": "4\n5\n7"
   },
   {
    "fieldname": "column_break_road",
    "fieldtype": "Column Break"
   },
   {
-   "columns": 1,
-   "fieldname": "slat_type",
-   "fieldtype": "Select",
-   "in_list_view": 1,
-   "label": "Slat Type"
+   "fieldname": "slats_pcs",
+   "fieldtype": "Float",
+   "label": "Slats PCS",
+   "precision": "2"
+  },
+  {
+   "fieldname": "bom_item_section",
+   "fieldtype": "Section Break",
+   "label": "BOM Item"
+  },
+  {
+   "default": "Last Slat",
+   "fieldname": "last_slat",
+   "fieldtype": "Link",
+   "label": "Last Slat",
+   "options": "Item"
+  },
+  {
+   "default": "Slat Lock",
+   "fieldname": "slat_lock",
+   "fieldtype": "Link",
+   "label": "Slat Lock",
+   "options": "Item"
+  },
+  {
+   "fieldname": "shutter_pipe",
+   "fieldtype": "Link",
+   "label": "Shutter Pipe",
+   "options": "Item"
+  },
+  {
+   "default": "Pipe Lock",
+   "fieldname": "pipe_lock",
+   "fieldtype": "Link",
+   "label": "Pipe Lock",
+   "options": "Item"
+  },
+  {
+   "fieldname": "column_break_kqdc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_slat_qty",
+   "fieldtype": "Float",
+   "label": "Last Slat QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "slat_lock_qty",
+   "fieldtype": "Float",
+   "label": "Slat Lock QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "shutter_pipe_qty",
+   "fieldtype": "Float",
+   "label": "Shutter Pipe QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "pipe_lock_qty",
+   "fieldtype": "Float",
+   "label": "Pipe Lock QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_ouwl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "channel",
+   "fieldtype": "Link",
+   "label": "Channel",
+   "options": "Item"
+  },
+  {
+   "default": "Channel base",
+   "fieldname": "channel_base",
+   "fieldtype": "Link",
+   "label": "Channel Base",
+   "options": "Item"
+  },
+  {
+   "default": "Channel Brush",
+   "fieldname": "channel_brush",
+   "fieldtype": "Link",
+   "label": "Channel Brush",
+   "options": "Item"
+  },
+  {
+   "fieldname": "box_cover",
+   "fieldtype": "Link",
+   "label": "Box Cover",
+   "options": "Item"
+  },
+  {
+   "fieldname": "column_break_klzt",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "channel_qty",
+   "fieldtype": "Float",
+   "label": "Channel QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "channel_base_qty",
+   "fieldtype": "Float",
+   "label": "Channel Base QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "channel_brush_qty",
+   "fieldtype": "Float",
+   "label": "Channel Brush QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "box_cover_qty",
+   "fieldtype": "Float",
+   "label": "Box Cover QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_sveu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "channel_qty_copy",
+   "fieldtype": "Float",
+   "label": "Channel QTY Copy",
+   "precision": "2"
+  },
+  {
+   "default": "Manual Cylinder",
+   "fieldname": "manual_cylinder",
+   "fieldtype": "Link",
+   "label": "Manual Cylinder",
+   "options": "Item"
+  },
+  {
+   "default": "Manual Machine",
+   "fieldname": "manual_machine",
+   "fieldtype": "Link",
+   "label": "Manual Machine",
+   "options": "Item"
+  },
+  {
+   "fieldname": "manual_cylinder_qty",
+   "fieldtype": "Float",
+   "label": "Manual Cylinder QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "manual_machine_qty",
+   "fieldtype": "Float",
+   "label": "Manual Machine QTY",
+   "precision": "2"
+  },
+  {
+   "default": "Motor Cylinder",
+   "fieldname": "motor_cylinder",
+   "fieldtype": "Link",
+   "label": "Motor Cylinder",
+   "options": "Item"
+  },
+  {
+   "default": "Handle Machine",
+   "fieldname": "handle_machine",
+   "fieldtype": "Link",
+   "label": "Handle Machine",
+   "options": "Item"
+  },
+  {
+   "fieldname": "motor_cylinder_qty",
+   "fieldtype": "Float",
+   "label": "Motor Cylinder QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "handle_machine_qty",
+   "fieldtype": "Float",
+   "label": "Handle Machine QTY",
+   "precision": "2"
+  },
+  {
+   "default": "Bracket of Pipe",
+   "fieldname": "bracket_of_pipe",
+   "fieldtype": "Link",
+   "label": "Bracket of Pipe ",
+   "options": "Item"
+  },
+  {
+   "fieldname": "bracket_of_pipe_qty",
+   "fieldtype": "Float",
+   "label": " Bracket of Pipe QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "box_qty",
+   "fieldtype": "Float",
+   "label": "Box QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "motor_qty",
+   "fieldtype": "Float",
+   "label": "Motor QTY",
+   "precision": "2"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-04-10 01:41:13.536557",
+ "modified": "2025-04-20 06:17:45.617877",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Shutter Item",

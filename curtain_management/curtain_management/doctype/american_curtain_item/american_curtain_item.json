@@ -100,7 +100,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Fabric Roll Width",
-   "options": "140\n280\n300",
+   "options": "\n140\n280\n300",
    "precision": "0"
   },
   {
@@ -113,7 +113,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Sheer Roll Width",
-   "options": "140\n280\n300",
+   "options": "\n140\n280\n300",
    "precision": "0"
   },
   {
@@ -168,7 +168,7 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-03-16 05:37:07.724083",
+ "modified": "2025-04-18 18:48:19.763100",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "American Curtain Item",

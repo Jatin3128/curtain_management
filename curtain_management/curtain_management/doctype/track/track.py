@@ -13,12 +13,12 @@ class Track(Document):
 		for item in doc.items:
 			existing_item = next((d for d in doc.finish_goods if d.get("finish_goods") == item.track_type), None)
 			if existing_item:
-				existing_item.qty += item.width * item.qty
+				existing_item.qty += (item.width/100) * item.qty
 			else:
 				item_doc = frappe.get_doc("Item", item.track_type)
 				doc.append("finish_goods", {
 					"finish_goods": item.track_type,
-					"qty": item.width * item.qty,
+					"qty": (item.width/100) * item.qty,
 					"uom": item_doc.stock_uom
 				})
 
@@ -37,10 +37,14 @@ class Track(Document):
 						continue
 					existing_item = next((d for d in bom_items if d.get("item_code") == item.get(row.item_key) and d.get("finish_good") == item.get("track_type")) , None)
 					if existing_item:
-						existing_item["qty"] += item.get(f"{row.item_key}_qty")
+						if row.item_key == "track":
+							existing_item["qty"] += item.get(f"{row.item_key}_qty") / 100
+						else:
+							existing_item["qty"] += item.get(f"{row.item_key}_qty")
 					else:
-						bom_items.append({"finish_good": item.get("track_type"), "item_code": item.get(row.item_key), "qty": item.get(f"{row.item_key}_qty")})
-					
+							
+						qty = item.get(f"{row.item_key}_qty") / 100 if row.item_key == "track" else item.get(f"{row.item_key}_qty")
+						bom_items.append({"finish_good": item.get("track_type"), "item_code": item.get(row.item_key), "qty": qty})
 			doc.bom_items = []
 			print(bom_items, "this is bom item")
 			for item in bom_items:

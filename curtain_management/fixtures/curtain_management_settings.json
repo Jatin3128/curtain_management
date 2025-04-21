@@ -27,6 +27,7 @@
   "docstatus": 0,
   "doctype": "Curtain Management Settings",
   "item_map_american_curtain": [],
+  "item_map_cr": [],
   "item_map_curtain_roll": [
    {
     "item_code": "Pipe 45",
@@ -131,6 +132,127 @@
     "item_key": "plastic_chain",
     "parent": "Curtain Management Settings",
     "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   }
+  ],
+  "item_map_shutter": [
+   {
+    "item_code": "Slats",
+    "item_key": "slats",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Last Slat",
+    "item_key": "last_slat",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Slat Lock",
+    "item_key": "slat_lock",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Channel",
+    "item_key": "gc",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Box 25 CM",
+    "item_key": "box",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Box Cover 15",
+    "item_key": "box_cover",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Pipe lock",
+    "item_key": "pipe_lock",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Bracket of Pipe",
+    "item_key": "bracket_of_pipe",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Manual Cylinder",
+    "item_key": "manual_cylinder",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Manual Machine",
+    "item_key": "manual_machine",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Channel",
+    "item_key": "channel",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Channel Base",
+    "item_key": "channel_base",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Channel Brush",
+    "item_key": "channel_brush",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Motor Cylinder",
+    "item_key": "motor_cylinder",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Handle Machine",
+    "item_key": "handle_machine",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Motor Base Forest",
+    "item_key": "motor",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Shutter Pipe",
+    "item_key": "shutter_pipe",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
     "parenttype": "Curtain Management Settings"
    }
   ],
@@ -271,8 +393,16 @@
     "parenttype": "Curtain Management Settings"
    }
   ],
-  "modified": "2025-04-01 01:19:26.177726",
+  "modified": "2025-04-20 06:37:01.777680",
   "name": "Curtain Management Settings",
+  "shutter_finish_goods": [
+   {
+    "item_code": "Shutter",
+    "parent": "Curtain Management Settings",
+    "parentfield": "shutter_finish_goods",
+    "parenttype": "Curtain Management Settings"
+   }
+  ],
   "track_finish_goods": [],
   "track_line_items": [
    {

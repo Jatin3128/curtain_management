@@ -100,7 +100,7 @@ async function row_calculate(row, frm, item_map) {
            if (item.item_key == "glydea_american"){        
             row.track_qty = (row.width - 14)*row.qty;
             row.runner_qty = (Math.round(row.width / 100 * 10))*row.qty;
-            row.belt_qty = ((row.width/100) * 2.2)*row.qty;
+            row.belt_qty = (((row.width* 2)+20 ) /100)*row.qty;
             row.overlap_qty = row.qty
             row.plastic_baser_qty = (row.open_from == "Middle")?row.qty*2:row.qty;
             row.motor_base_qty = row.qty;
@@ -110,7 +110,7 @@ async function row_calculate(row, frm, item_map) {
            if (item.item_key == "glydea_wave"){
             row.track_qty = (row.width - 14)*row.qty;
             row.runner_qty = (row.width / 100)*row.qty;
-            row.belt_qty = ((row.width/100) * 2.2)*row.qty;
+            row.belt_qty = (((row.width* 2)+20 ) /100)*row.qty;
             row.overlap_qty = row.qty
             row.plastic_baser_qty = (row.open_from == "Middle")?row.qty*2:row.qty;
             row.motor_base_qty = row.qty;
@@ -118,13 +118,13 @@ async function row_calculate(row, frm, item_map) {
             return;
            }
            if (item.item_key == "manual_american"){
-            row.track_qty = (row.width)*row.qty;
+            row.track_qty = (row.width/100)*row.qty;
             row.runner_qty = (Math.round(row.width / 100 * 10))*row.qty;
             frm.refresh_field('items');
             return;
            }
            if (item.item_key == "manual_wave"){
-            row.track_qty = (row.width)*row.qty;
+            row.track_qty = (row.width/100)*row.qty;
             row.runner_qty = (row.width / 100)*row.qty;
             frm.refresh_field('items');
             return;

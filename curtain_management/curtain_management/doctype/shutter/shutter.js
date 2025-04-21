@@ -1,11 +1,28 @@
 // Copyright (c) 2025, Jatin Sarna and contributors
 // For license information, please see license.txt
 
-// frappe.ui.form.on("Shutter", {
-// 	refresh(frm) {
+frappe.ui.form.on("Shutter", {
+	async validate(frm) {
+    let total_srmtr = 0;
+    frm.doc.finish_goods = [];
+    let finish_goods_row = await frappe.db.get_doc('Curtain Management Settings');
+    console.log(finish_goods_row.curtain_roll_finish_goods)
+    for(let finish_goods of finish_goods_row.shutter_finish_goods){
+        let row = frm.add_child('finish_goods');
+        row.finish_goods = finish_goods.item_code;
+        let total = 0
+        for(let item of frm.doc.items){
+            console.log("item", item)
+            total = total + ((item.width*item.height/100)*item.qty)/100
+            total_srmtr = total_srmtr + ((item.width*item.height/100)*item.qty)/100
 
-// 	},
-// });
+        }
+        console.log("total", total)
+        row.qty = total
+    }
+    frm.doc.total_square_meter = total_srmtr
+	},
+});
 frappe.ui.form.on("Shutter Item", {
 	async width(frm, ctd,cdn){
         const row = locals[ctd][cdn]
@@ -22,18 +39,33 @@ frappe.ui.form.on("Shutter Item", {
     async slat_size(frm, ctd,cdn){
         const row = locals[ctd][cdn]
         await calculate_row(row, frm);
-	}
+	},
+  async type(frm,cdt,cdn){
+        const row = locals[cdt][cdn]
+        await calculate_row_for_type(row, frm);
+  }
    
 });
 
 async function calculate_row(row, frm) {
     row.box_size = getValueByHeight(row.height);
     row.box_width = row.width - 1;
-    // slat_qty = ??
+    row.slats_pcs = Math.round((row.height / row.slat_size-2)*row.qty);
     row.slats_width = row.width - 8;
     row.gc_qty = 2*row.qty;
     row.gc_height = row.height - row.box_size;
-    row.oct_qty = row.width - 9;
+    row.oct_qty = (row.width - 9)*row.qty;
+    row.box = `Box ${row.box_size} CM`;
+    row.box_cover = `Box Cover ${row.box_size}`;
+    row.slats_qty = row.slats_pcs*row.slats_width;
+    row.last_slat_qty = row.qty*(row.slats_width-8);
+    // row.slat_lock_qty = need better undertsanding of this
+    row.channel_qty = row.gc_qty*row.gc_height;
+    row.channel_base_qty = row.qty*2;
+    row.channel_brush_qty = row.gc_height*(4*row.qty)/100;
+    row.pipe_lock_qty = Math.round((row.width/50)+row.qty);
+
+
     frm.refresh_field('items');
 
 }
@@ -55,4 +87,34 @@ function getValueByHeight(height) {
     } else {
       return 0;
     }
+  }
+  async function calculate_row_for_type(row, frm) {
+    if (row.type == "Remote" || row.type == "Switch" || row.type == "Receiver") {
+      row.bracket_of_pipe_qty = row.qty;
+      row.motor_cylinder_qty = row.qty;
+      row.manual_cylinder_qty = 0
+      row.manual_machine_qty = 0
+      row.handle_machine_qty = 0
+    }
+    if (row.type == "Manual"){
+      row.bracket_of_pipe_qty = 0;
+      row.motor_cylinder_qty = 0;
+      row.handle_machine_qty = 0;
+      row.manual_machine_qty = row.qty;
+      row.manual_cylinder_qty = 1;
+      
+    }
+    if(row.type == "Handle"){
+      row.handle_machine_qty = row.qty;
+      row.manual_machine_qty = 0
+      row.manual_cylinder_qty = 1;
+    }
+    else{
+      row.bracket_of_pipe_qty = 0;
+      row.motor_cylinder_qty = 0
+      row.manual_cylinder_qty = 0
+      row.manual_machine_qty = 0
+      row.handle_machine_qty = 0
+    }
+    frm.refresh_field('items');
   }

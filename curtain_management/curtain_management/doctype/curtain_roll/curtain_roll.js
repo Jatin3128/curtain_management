@@ -53,7 +53,12 @@ frappe.ui.form.on("Curtain Roll", {
        
     },
     async validate(frm){
-        if (frm.doc.finish_goods.length == 0){
+
+        // Ensure calculations run when form loads
+        
+            
+            let total_srmtr = 0;
+            frm.doc.finish_goods = [];
             let finish_goods_row = await frappe.db.get_doc('Curtain Management Settings');
             console.log(finish_goods_row.curtain_roll_finish_goods)
             for(let finish_goods of finish_goods_row.curtain_roll_finish_goods){
@@ -63,13 +68,13 @@ frappe.ui.form.on("Curtain Roll", {
                 for(let item of frm.doc.items){
                     console.log("item", item)
                     total = total + ((item.width*item.height/100)*item.qty)/100
+                    total_srmtr = total_srmtr + ((item.width*item.height/100)*item.qty)/100
+
                 }
                 console.log("total", total)
                 row.qty = total
-
             }
-           
-        }
+            frm.doc.total_srmtr = total_srmtr
     },
     async address(frm){
         address_doc = await frappe.call({
@@ -102,7 +107,7 @@ frappe.ui.form.on("Curtain Roll Item", {
             return item ? item.item_code : "";
     }
        
-        row.double_sided_tape = getItemCode("double_sided_tape")
+        row.double_sided_tape = getItemCode("dst")
         row.tube = getItemCode("tube")
         row.bottom = getItemCode("bottom")
         row.fabric = getItemCode("fabric")
@@ -124,6 +129,10 @@ frappe.ui.form.on("Curtain Roll Item", {
                 grid_row.toggle_reqd("remote", false);
                 grid_row.toggle_editable("motor", false);
                 grid_row.toggle_reqd("motor", false);
+                grid_row.toggle_editable("remote_qty", false);
+                grid_row.toggle_reqd("remote_qty", false);
+                grid_row.toggle_editable("motor_qty", false);
+                grid_row.toggle_reqd("motor_qty", false);
                 grid_row.toggle_editable("chain", true);
                 grid_row.toggle_reqd("chain", true);
                 
@@ -134,6 +143,7 @@ frappe.ui.form.on("Curtain Roll Item", {
                 row.remote = ""
                 row.motor = ""
                 row.motor_qty = ""
+                row.remote_qty = ""
                 
                 if(row.height){
                     console.log("height", row.height)
@@ -148,14 +158,25 @@ frappe.ui.form.on("Curtain Roll Item", {
 
             } else if (row.type === "Motorized") {
                 row.chain = ""
+                row.chain_print_qty = ""
+                row.chain_qty = ""
                 row.motor_qty = 1
+                row.remote_qty = 1
+                row.tape = ""
+                row.tape_qty = ""
                 console.log("motorized");
                 grid_row.toggle_editable("remote", true);
+                grid_row.toggle_editable("remote_qty", true);
+                grid_row.toggle_editable("motor_qty", true);
+                grid_row.set_field_property('motor_qty', 'read_only', 0)
+                grid_row.set_field_property('remote_qty', 'read_only', 0)
+
                 
                 grid_row.toggle_editable("motor", true);
                 
                 grid_row.toggle_editable("chain", false);
                 grid_row.toggle_reqd("chain", false);
+
             }
             grid_row.refresh();  
         } else {
@@ -208,7 +229,7 @@ function calculate_accessories(row, frm){
         row.chain_qty = ""
         row.chain_print_qty = ""
         row.pipe="Pipe 50"
-        row.machine = "Machine 50"
+        // row.machine = "Machine 50"
         row.double_sided_tape_qty = (row.width/100)*row.qty
         row.tube_qty = flt(row.width) - 5
         row.bottom_qty = flt(row.width) - 5.5
