@@ -59,9 +59,9 @@ def get_address(address):
 def create_quotation(doc):
 	try:	
 		doc = frappe.parse_json(doc)
-		quotaion_exist = frappe.db.get_all("Quotation Item", filters= {"custom_production_order": doc.name, "docstatus": ["<", 2]})
-		if quotaion_exist:
-			frappe.throw(_(f"Quotation {quotaion_exist[0]['name']} already exist for this production order"))
+		# quotaion_exist = frappe.db.get_all("Quotation Item", filters= {"custom_production_order": doc.name, "docstatus": ["<", 2]})
+		# if quotaion_exist:
+		# 	frappe.throw(_(f"Quotation {quotaion_exist[0]['name']} already exist for this production order"))
 			
 		quotation = frappe.new_doc("Quotation")
 		quotation.quotation_to = "Customer"
