@@ -133,7 +133,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-04-12 01:54:39.333562",
+ "modified": "2025-04-29 16:45:22.369814",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Track",
@@ -149,6 +149,19 @@
    "read": 1,
    "report": 1,
    "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Curtain management user",
    "share": 1,
    "submit": 1,
    "write": 1
