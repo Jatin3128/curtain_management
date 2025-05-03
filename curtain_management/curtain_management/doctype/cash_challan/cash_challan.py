@@ -8,9 +8,25 @@ from frappe import _
 
 class CashChallan(Document):
 	def before_submit(self):
-		self.make_stock_entry()
+		if self.update_stock:
+			self.make_stock_entry()
 	
-		
+	def on_cancel(self):
+		try:
+			print("Cancelling Stock Entry")
+			if self.stock_entry:
+				stock_entry = frappe.get_doc("Stock Entry", self.stock_entry)
+				if stock_entry.docstatus == 1:
+					stock_entry.cancel()
+					print("Stock Entry cancelled")
+				else:
+					frappe.throw(_("Stock Entry {0} is already cancelled").format(self.stock_entry))
+			else:
+				frappe.throw(_("No Stock Entry found for this Cash Challan"))
+		except Exception as e:
+			frappe.throw(_("Error cancelling Stock Entry: {0}").format(str(e)))
+
+
 	def make_stock_entry(self):
 		try:
 			stock_entry = frappe.new_doc("Stock Entry")
