@@ -36,6 +36,7 @@ def create_bom_doc(po_doc, finish_good_items):
         print("bom.item", bom.item)
         bom.custom_type_of_curtain = po_doc.doctype
         bom.custom_production_link = po_doc.name
+        bom.custom_quotation = po_doc.quotation
         bom.quantity = sum(item.qty for item in po_doc.finish_goods if item.finish_goods == bom.item)
         for item in finish_good_items[bom.item]:
             bom.append("items", {
