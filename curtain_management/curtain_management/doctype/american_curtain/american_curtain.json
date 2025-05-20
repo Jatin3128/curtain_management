@@ -179,7 +179,8 @@
   {
    "fieldname": "extra",
    "fieldtype": "Float",
-   "label": "Extra"
+   "label": "Extra",
+   "precision": "0"
   },
   {
    "fieldname": "column_break_fjry",
@@ -188,13 +189,14 @@
   {
    "fieldname": "deduction",
    "fieldtype": "Float",
-   "label": "Deduction"
+   "label": "Deduction",
+   "precision": "0"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-05-21 03:25:03.727275",
+ "modified": "2025-05-21 03:36:06.620615",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "American Curtain",
