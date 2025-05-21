@@ -1,0 +1,226 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-05-19 20:44:32.120561",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "customer",
+  "customer_no",
+  "total_fabric",
+  "total_track",
+  "column_break_rdwa",
+  "date",
+  "installation_date",
+  "sales__person",
+  "column_break_zkwd",
+  "total_sheer",
+  "pieces",
+  "quotation",
+  "amended_from",
+  "section_break_ztid",
+  "address",
+  "full_address",
+  "section_break_rvlq",
+  "items",
+  "finish_goods",
+  "bom_items",
+  "section_break_lehn",
+  "comment",
+  "section_break_zwqx",
+  "phone",
+  "column_break_wzxs",
+  "number_of_lines",
+  "section_break_bdio",
+  "track_items"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer_no",
+   "fieldtype": "Data",
+   "label": "Customer No",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_fabric",
+   "fieldtype": "Float",
+   "label": "Total Fabric",
+   "precision": "2"
+  },
+  {
+   "fieldname": "total_track",
+   "fieldtype": "Float",
+   "label": "Total Track",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_rdwa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "installation_date",
+   "fieldtype": "Date",
+   "label": "Installation Date"
+  },
+  {
+   "fieldname": "sales__person",
+   "fieldtype": "Link",
+   "label": "Sales  Person",
+   "options": "Sales Person"
+  },
+  {
+   "fieldname": "column_break_zkwd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_sheer",
+   "fieldtype": "Float",
+   "label": "Total Sheer",
+   "precision": "2"
+  },
+  {
+   "fieldname": "pieces",
+   "fieldtype": "Float",
+   "label": "Pieces"
+  },
+  {
+   "fieldname": "quotation",
+   "fieldtype": "Link",
+   "label": "Quotation",
+   "options": "Quotation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "American Curtain",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "section_break_ztid",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fetch_from": "customer.customer_primary_address",
+   "fieldname": "address",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Address",
+   "options": "Address",
+   "reqd": 1
+  },
+  {
+   "fieldname": "full_address",
+   "fieldtype": "Text",
+   "label": "Full Address",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_rvlq",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "American Curtain Item"
+  },
+  {
+   "fieldname": "finish_goods",
+   "fieldtype": "Table",
+   "label": "Finish Goods",
+   "options": "Finish Goods"
+  },
+  {
+   "fieldname": "bom_items",
+   "fieldtype": "Table",
+   "label": "BOM Items",
+   "options": "Accessory Item"
+  },
+  {
+   "fieldname": "section_break_lehn",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "comment",
+   "fieldtype": "Small Text",
+   "label": "Comment"
+  },
+  {
+   "fieldname": "section_break_zwqx",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fetch_from": "address.phone",
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone"
+  },
+  {
+   "fieldname": "column_break_wzxs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "number_of_lines",
+   "fieldtype": "Float",
+   "label": "Number Of Lines",
+   "precision": "0"
+  },
+  {
+   "fieldname": "section_break_bdio",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "track_items",
+   "fieldtype": "Table",
+   "label": "Track Items",
+   "options": "American Track Items"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-05-20 22:29:48.431660",
+ "modified_by": "Administrator",
+ "module": "Curtain Management",
+ "name": "American Track",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
