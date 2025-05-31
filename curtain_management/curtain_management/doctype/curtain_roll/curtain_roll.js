@@ -65,17 +65,22 @@ frappe.ui.form.on("Curtain Roll", {
                 let row = frm.add_child('finish_goods');
                 row.finish_goods = finish_goods.item_code;
                 let total = 0
+                let area=0
                 for(let item of frm.doc.items){
                     console.log("item", item)
-                    // check here if item.width*item.height < 10000 then add 10000 to total_srmtr
-                    total = total + ((item.width*item.height/100)*item.qty)/100
-                    total_srmtr = total_srmtr + ((item.width*item.height/100)*item.qty)/100
+                    area= (item.width*item.height/100)/100
+                    if (area < 1.0) {
+                                    area = 1.0;
+                                }
+                    total = total + (area*item.qty)
+                    total_srmtr = total_srmtr + (area*item.qty)
 
                 }
                 console.log("total", total)
                 row.qty = total
             }
             frm.doc.total_srmtr = total_srmtr
+            
     },
     async address(frm){
         address_doc = await frappe.call({
