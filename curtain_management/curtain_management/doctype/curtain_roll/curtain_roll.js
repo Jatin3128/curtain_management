@@ -67,6 +67,7 @@ frappe.ui.form.on("Curtain Roll", {
                 let total = 0
                 for(let item of frm.doc.items){
                     console.log("item", item)
+                    // check here if item.width*item.height < 10000 then add 10000 to total_srmtr
                     total = total + ((item.width*item.height/100)*item.qty)/100
                     total_srmtr = total_srmtr + ((item.width*item.height/100)*item.qty)/100
 
