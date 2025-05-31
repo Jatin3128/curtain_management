@@ -8,6 +8,7 @@
  "field_order": [
   "section_break_qcxg",
   "customer",
+  "customer_name",
   "customer_no",
   "total_fabric",
   "total_track",
@@ -15,6 +16,7 @@
   "date",
   "installation_date",
   "sales__person",
+  "project",
   "column_break_mznf",
   "total_sheer",
   "pieces",
@@ -191,12 +193,23 @@
    "fieldtype": "Float",
    "label": "Deduction",
    "precision": "0"
+  },
+  {
+   "fetch_from": "customer.zatca_customer_name_in_arabic",
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Data",
+   "label": "Project"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-05-21 03:36:06.620615",
+ "modified": "2025-05-31 18:53:07.638338",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "American Curtain",
