@@ -66,14 +66,16 @@ frappe.ui.form.on("Curtain Roll", {
                 row.finish_goods = finish_goods.item_code;
                 let total = 0
                 let area=0
+                let real_area = 0
                 for(let item of frm.doc.items){
                     console.log("item", item)
                     area= (item.width*item.height/100)/100
+                    real_area = (item.width*item.height/100)/100
                     if (area < 1.0) {
                                     area = 1.0;
                                 }
                     total = total + (area*item.qty)
-                    total_srmtr = total_srmtr + (area*item.qty)
+                    total_srmtr = total_srmtr + (real_area*item.qty)
 
                 }
                 console.log("total", total)
