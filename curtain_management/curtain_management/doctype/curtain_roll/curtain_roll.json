@@ -8,6 +8,7 @@
  "field_order": [
   "section_break_mavu",
   "customer",
+  "customer_name",
   "phone_no",
   "project",
   "column_break_xwlu",
@@ -181,12 +182,18 @@
    "label": "Total SR/MTR",
    "precision": "2",
    "read_only": 1
+  },
+  {
+   "fetch_from": "customer.zatca_customer_name_in_arabic",
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-04-29 16:42:04.378533",
+ "modified": "2025-05-31 18:27:26.337730",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Roll",
@@ -220,6 +227,7 @@
    "write": 1
   }
  ],
+ "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
