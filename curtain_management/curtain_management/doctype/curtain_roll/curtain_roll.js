@@ -59,26 +59,47 @@ frappe.ui.form.on("Curtain Roll", {
             
             let total_srmtr = 0;
             frm.doc.finish_goods = [];
+
             let finish_goods_row = await frappe.db.get_doc('Curtain Management Settings');
+
             console.log(finish_goods_row.curtain_roll_finish_goods)
             for(let finish_goods of finish_goods_row.curtain_roll_finish_goods){
+
                 let row = frm.add_child('finish_goods');
                 row.finish_goods = finish_goods.item_code;
                 let total = 0
-                let area=0
-                let real_area = 0
+                // let area=0
+                // let real_area = 0
                 for(let item of frm.doc.items){
                     console.log("item", item)
-                    area= (item.width*item.height/100)/100
-                    real_area = (item.width*item.height/100)/100
-                    if (area < 1.0) {
-                                    area = 1.0;
-                                }
-                    total = total + (area*item.qty)
-                    total_srmtr = total_srmtr + (real_area*item.qty)
 
+                    let real_area = (item.width*item.height/100)/100;
+
+                    let width = item.width;
+
+                    if(frm.doc.curtain_roll_calculation === "Width Wise" && item.width < 100){
+
+                    width = 100;
+                    }
+
+                    let area = (width*item.height/100)/100;
+                    
+                    total += area*item.qty;
+                    total_srmtr += real_area*item.qty;
                 }
-                console.log("total", total)
+
+                //     let width_for_area = item.width < 100 ? 100 : item.width;
+                //     area = (width_for_area*item.height/100)/100;
+                //     // area= (item.width*item.height/100)/100;
+
+                //     if (area < 1.0) {
+                //                     area = 1.0;
+                //                 }
+                    
+                //     total += (area*item.qty);
+                //     total_srmtr += (real_area*item.qty);
+                // }
+                // console.log("total", total)
                 row.qty = total
             }
             frm.doc.total_srmtr = total_srmtr
