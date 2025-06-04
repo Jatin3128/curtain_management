@@ -68,8 +68,6 @@ frappe.ui.form.on("Curtain Roll", {
                 let row = frm.add_child('finish_goods');
                 row.finish_goods = finish_goods.item_code;
                 let total = 0
-                // let area=0
-                // let real_area = 0
                 for(let item of frm.doc.items){
                     console.log("item", item)
 
@@ -87,19 +85,6 @@ frappe.ui.form.on("Curtain Roll", {
                     total += area*item.qty;
                     total_srmtr += real_area*item.qty;
                 }
-
-                //     let width_for_area = item.width < 100 ? 100 : item.width;
-                //     area = (width_for_area*item.height/100)/100;
-                //     // area= (item.width*item.height/100)/100;
-
-                //     if (area < 1.0) {
-                //                     area = 1.0;
-                //                 }
-                    
-                //     total += (area*item.qty);
-                //     total_srmtr += (real_area*item.qty);
-                // }
-                // console.log("total", total)
                 row.qty = total
             }
             frm.doc.total_srmtr = total_srmtr
