@@ -27,6 +27,7 @@
   "full_address",
   "section_break_vzne",
   "extra",
+  "parts",
   "column_break_fjry",
   "deduction",
   "section_break_myoe",
@@ -204,12 +205,18 @@
    "fieldname": "project",
    "fieldtype": "Data",
    "label": "Project"
+  },
+  {
+   "fieldname": "parts",
+   "fieldtype": "Float",
+   "label": "Parts",
+   "precision": "0"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-05-31 18:53:07.638338",
+ "modified": "2025-06-01 01:36:06.426752",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "American Curtain",
