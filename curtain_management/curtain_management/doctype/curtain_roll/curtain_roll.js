@@ -14,6 +14,12 @@ frappe.ui.form.on("Curtain Roll", {
         );
     },
     refresh: async function(frm) {
+
+        frappe.db.get_single_value('Curtain Management Settings', 'enable_line_item_calculations')
+            .then(value => {
+                frm.toggle_display('item_calculations', value === 1);
+            });
+            
         if (frm.doc.docstatus == 1 && !frm.doc.quotation) {
             frm.add_custom_button(__('Create Quotation'), async () => {
             
@@ -57,29 +63,59 @@ frappe.ui.form.on("Curtain Roll", {
         // Ensure calculations run when form loads
         
             
-            let total_srmtr = 0;
-            frm.doc.finish_goods = [];
-            let finish_goods_row = await frappe.db.get_doc('Curtain Management Settings');
-            console.log(finish_goods_row.curtain_roll_finish_goods)
-            for(let finish_goods of finish_goods_row.curtain_roll_finish_goods){
+        let total_srmtr = 0;
+        frm.doc.finish_goods = [];
+        
+        let finish_goods_row = await frappe.db.get_doc('Curtain Management Settings');
+        let calculation_type = frm.doc.item_calculations; // 'Product Wise' or 'Line Item Wise'
+        
+        // Clear finish_goods child table
+        frm.doc.finish_goods = [];
+        if (finish_goods_row.enable_line_item_calculations==1 && calculation_type == 'Line Item Wise'){
+            calculation_type= 'Line Item Wise';
+        }else{
+            calculation_type= 'Product Wise';
+        }
+
+        if (calculation_type === 'Line Item Wise') {
+            // New logic: One row per item in `items`
+            for (let item of frm.doc.items) {
+                let area = (item.width * item.height / 100) / 100;
+                if (area < 1.0) {
+                    area = 1.0;
+                }
+        
+                let row = frm.add_child('finish_goods');
+                row.finish_goods = finish_goods_row.curtain_roll_finish_goods[0].item_code
+                row.qty = area * item.qty;
+        
+                total_srmtr += area * item.qty;
+            }
+        }
+        else {
+            // Current logic: One row per finish_goods config, summing all items
+            for (let finish_goods of finish_goods_row.curtain_roll_finish_goods) {
                 let row = frm.add_child('finish_goods');
                 row.finish_goods = finish_goods.item_code;
-                let total = 0
-                let area=0
-                for(let item of frm.doc.items){
-                    console.log("item", item)
-                    area= (item.width*item.height/100)/100
+        
+                let total = 0;
+                for (let item of frm.doc.items) {
+                    let area = (item.width * item.height / 100) / 100;
                     if (area < 1.0) {
-                                    area = 1.0;
-                                }
-                    total = total + (area*item.qty)
-                    total_srmtr = total_srmtr + (area*item.qty)
-
+                        area = 1.0;
+                    }
+                    total += (area * item.qty);
                 }
-                console.log("total", total)
-                row.qty = total
+        
+                row.qty = total;
+                total_srmtr += total;
             }
-            frm.doc.total_srmtr = total_srmtr
+        }
+        
+        frm.doc.total_srmtr = total_srmtr;
+        frm.refresh_field('finish_goods');
+        frm.refresh_field('total_srmtr');
+        
             
     },
     async address(frm){
@@ -259,3 +295,6 @@ function calculate_accessories(row, frm){
         frm.refresh_field("items")
     }
 }
+
+
+

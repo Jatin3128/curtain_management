@@ -17,6 +17,7 @@
   "colour",
   "column_break_ueoh",
   "type_of_curtain",
+  "item_calculations",
   "quotation",
   "total_srmtr",
   "amended_from",
@@ -188,12 +189,19 @@
    "fieldname": "customer_name",
    "fieldtype": "Data",
    "label": "Customer Name"
+  },
+  {
+   "default": "Product Wise",
+   "fieldname": "item_calculations",
+   "fieldtype": "Select",
+   "label": "Item Calculations",
+   "options": "Product Wise\nLine Item Wise"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-05-31 18:27:26.337730",
+ "modified": "2025-06-06 19:04:21.661724",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Roll",

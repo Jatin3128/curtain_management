@@ -6,6 +6,7 @@
  "engine": "InnoDB",
  "field_order": [
   "auth_key",
+  "enable_line_item_calculations",
   "column_break_doba",
   "auth_secret",
   "item_mapping_section",
@@ -118,12 +119,18 @@
    "fieldtype": "Table",
    "label": "Shutter Finish Goods",
    "options": "Default Finish Goods"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_line_item_calculations",
+   "fieldtype": "Check",
+   "label": "Enable Line Item Calculations"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-04-20 06:27:48.452471",
+ "modified": "2025-06-06 17:36:48.695326",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Management Settings",
@@ -141,6 +148,7 @@
   }
  ],
  "read_only": 1,
+ "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": []
