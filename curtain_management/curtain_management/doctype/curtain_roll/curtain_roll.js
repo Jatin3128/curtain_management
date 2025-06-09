@@ -130,8 +130,9 @@ frappe.ui.form.on("Curtain Roll", {
     
     
 },
-// a map to store item quantities
-// // Iterate through the items in the form
+
+
+
 //     for (let item of frm.doc.items) {
 //         if (item.remote) { // Check if remote is defined
 //             // If remote is defined, add its quantity to the map
