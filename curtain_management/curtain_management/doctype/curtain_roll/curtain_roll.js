@@ -63,13 +63,13 @@ frappe.ui.form.on("Curtain Roll", {
             let finish_goods_row = await frappe.db.get_doc('Curtain Management Settings');
 
             console.log(finish_goods_row.curtain_roll_finish_goods)
+
             for(let finish_goods of finish_goods_row.curtain_roll_finish_goods){
 
                 let row = frm.add_child('finish_goods');
+
                 row.finish_goods = finish_goods.item_code;
                 let total = 0
-                // let area=0
-                // let real_area = 0
                 for(let item of frm.doc.items){
                     console.log("item", item)
 
@@ -87,24 +87,76 @@ frappe.ui.form.on("Curtain Roll", {
                     total += area*item.qty;
                     total_srmtr += real_area*item.qty;
                 }
-
-                //     let width_for_area = item.width < 100 ? 100 : item.width;
-                //     area = (width_for_area*item.height/100)/100;
-                //     // area= (item.width*item.height/100)/100;
-
-                //     if (area < 1.0) {
-                //                     area = 1.0;
-                //                 }
-                    
-                //     total += (area*item.qty);
-                //     total_srmtr += (real_area*item.qty);
-                // }
-                // console.log("total", total)
                 row.qty = total
             }
             frm.doc.total_srmtr = total_srmtr
-            
-    },
+
+             let itemQtyMap = {};   
+
+            for (let item of frm.doc.items) {
+            if (item.remote) {
+            itemQtyMap[item.remote] = (itemQtyMap[item.remote] || 0) + flt(item.remote_qty || 0);
+            }
+            if (item.motor) {
+            itemQtyMap[item.motor] = (itemQtyMap[item.motor] || 0) + flt(item.motor_qty || 0);
+            }
+            if (item.print) {
+            itemQtyMap[item.print] = (itemQtyMap[item.print] || 0) + flt(item.print_qty || 0);
+            }
+    }
+            let array = [];
+
+            for (let key in itemQtyMap) {
+             array.push({
+                 item_code: key,
+                 qty: itemQtyMap[key]
+        });
+    }
+
+
+             
+             
+        for (let obj of array) {
+             let row = frm.add_child("finish_goods");
+             row.finish_goods = obj.item_code;
+             row.qty = obj.qty;
+    }
+
+
+
+
+    
+    frm.refresh_field("finish_goods");
+    
+    
+},
+// a map to store item quantities
+// // Iterate through the items in the form
+//     for (let item of frm.doc.items) {
+//         if (item.remote) { // Check if remote is defined
+//             // If remote is defined, add its quantity to the map
+//             if (itemQtyMap[item.remote]) {  // Check if the item already exists in the map
+//                 // If it exists, add the quantity to the existing value
+//                 itemQtyMap[item.remote] += flt(item.remote_qty);
+//             } else { // If it doesn't exist, create a new entry in the map
+//                 // Initialize the quantity for this item
+//                 itemQtyMap[item.remote] = flt(item.remote_qty); 
+//             }
+//         }
+//         if (item.motor) { 
+//             if (itemQtyMap[item.motor]) {
+//                 itemQtyMap[item.motor] += flt(item.motor_qty);
+//             } else {
+//                 itemQtyMap[item.motor] = flt(item.motor_qty);
+//             }
+//         }
+
+// for (let item in itemQtyMap) { // Iterate through the keys in the itemQtyMap
+//     let row = frm.add_child("finish_goods");
+//     row.finish_goods = item;
+//     row.qty = itemQtyMap[item]; 
+// }           
+
     async address(frm){
         address_doc = await frappe.call({
             method: "curtain_management.curtain_management.doctype.curtain_roll.curtain_roll.get_address",
