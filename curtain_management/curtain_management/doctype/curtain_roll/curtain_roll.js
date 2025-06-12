@@ -59,6 +59,7 @@ frappe.ui.form.on("Curtain Roll", {
             
             let total_srmtr = 0;
             frm.doc.finish_goods = [];
+            let itemQtyMap = {};
 
             let finish_goods_row = await frappe.db.get_doc('Curtain Management Settings');
 
@@ -68,6 +69,10 @@ frappe.ui.form.on("Curtain Roll", {
                 let row = frm.add_child('finish_goods');
                 row.finish_goods = finish_goods.item_code;
                 let total = 0
+                
+
+
+
                 for(let item of frm.doc.items){
                     console.log("item", item)
 
@@ -84,10 +89,22 @@ frappe.ui.form.on("Curtain Roll", {
                     
                     total += area*item.qty;
                     total_srmtr += real_area*item.qty;
+
+                    if (item.remote) itemQtyMap[item.remote] = (itemQtyMap[item.remote] || 0) + flt(item.remote_qty);
+                    if (item.motor) itemQtyMap[item.motor] = (itemQtyMap[item.motor] || 0) + flt(item.motor_qty);
+                    if (item.print) itemQtyMap["Print"] = (itemQtyMap["Print"] || 0) + flt(item.print);
                 }
                 row.qty = total
             }
             frm.doc.total_srmtr = total_srmtr
+            add_rmp = frappe.db.get_value("Curtain Management Settings", "Curtain Management Settings", "add_remote_motor_and_print_in_curtain_roll");
+            if(add_rmp ){
+                for (let item_code in itemQtyMap) {
+                    let row = frm.add_child("finish_goods");
+                    row.finish_goods = item_code;
+                    row.qty = itemQtyMap[item_code];
+                }
+            }
             
     },
     async address(frm){

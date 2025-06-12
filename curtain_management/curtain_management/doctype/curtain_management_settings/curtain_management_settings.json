@@ -8,6 +8,8 @@
   "auth_key",
   "column_break_doba",
   "auth_secret",
+  "finish_items_control_section",
+  "add_remote_motor_and_print_in_curtain_roll",
   "item_mapping_section",
   "item_map_curtain_roll",
   "item_map_cr",
@@ -118,12 +120,23 @@
    "fieldtype": "Table",
    "label": "Shutter Finish Goods",
    "options": "Default Finish Goods"
+  },
+  {
+   "fieldname": "finish_items_control_section",
+   "fieldtype": "Section Break",
+   "label": "Finish Items control"
+  },
+  {
+   "default": "0",
+   "fieldname": "add_remote_motor_and_print_in_curtain_roll",
+   "fieldtype": "Check",
+   "label": "add remote, motor and print in curtain roll"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-04-20 06:27:48.452471",
+ "modified": "2025-06-13 04:07:40.050025",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Management Settings",
