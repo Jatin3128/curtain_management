@@ -120,28 +120,32 @@ def add_item_to_list(item_code, item_list):
         item_list.append({"item_code": item_code, "qty": 0})
 
 def update_item_quantities(item, item_list):
-    for i in item_list:
-        if i["item_code"] == item.remote:
-            i["qty"] += 1
-        elif i["item_code"] == item.motor:
-            i["qty"] += item.motor_qty
-        elif i["item_code"] == item.pipe:
-            i["qty"] += (item.width / 100) * item.qty
-        elif i["item_code"] == item.machine:
-            i["qty"] += item.qty
-        elif i["item_code"] == item.chain:
-            i["qty"] += item.chain_qty/100
-        elif i["item_code"] == item.double_sided_tape:
-            i["qty"] += item.double_sided_tape_qty
-        elif i["item_code"] == item.bottom_lock:
-            i["qty"] += item.bottom_lock_qty
-        # elif i["item_code"] == item.tube:
-        #     i["qty"] += item.tube_qty * item.qty
-        elif i["item_code"] == item.fabric:
-            i["qty"] += item.fabric_qty
-        elif i["item_code"] == item.bottom:
-            i["qty"] += item.bottom_qty/100 * item.qty
-        elif i["item_code"] == item.tape:
-            i["qty"] += item.tape_qty
-        elif i["item_code"] == item.macroni_pipe:
-            i["qty"] += item.macroni_pipe_qty
+	for i in item_list:
+		if i["item_code"] == item.remote:
+			i["qty"] += 1
+		elif i["item_code"] == item.motor:
+			i["qty"] += item.motor_qty
+		elif i["item_code"] == item.pipe:
+			i["qty"] += (item.width / 100) * item.qty
+		elif i["item_code"] == item.machine:
+			i["qty"] += item.qty
+		elif i["item_code"] == item.chain:
+			i["qty"] += item.chain_qty/100
+		elif i["item_code"] == item.double_sided_tape:
+			i["qty"] += item.double_sided_tape_qty
+		elif i["item_code"] == item.bottom_lock:
+			i["qty"] += item.bottom_lock_qty
+		# elif i["item_code"] == item.tube:
+		#     i["qty"] += item.tube_qty * item.qty
+		elif i["item_code"] == item.fabric:
+			i["qty"] += item.fabric_qty
+		elif i["item_code"] == item.bottom:
+			i["qty"] += item.bottom_qty/100 * item.qty
+		elif i["item_code"] == item.tape:
+			i["qty"] += item.tape_qty
+		elif i["item_code"] == item.macroni_pipe:
+			i["qty"] += item.macroni_pipe_qty
+		elif i["item_code"] == item.plastic_chain_lock:
+			i["qty"] += item.plastic_chain_lock_qty
+		elif i["item_code"] == item.metal_chain_lock:
+			i["qty"] += item.metal_chain_lock_qty

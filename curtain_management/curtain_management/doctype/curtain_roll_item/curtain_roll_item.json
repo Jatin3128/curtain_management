@@ -27,11 +27,15 @@
   "bottom_lock",
   "macroni_pipe",
   "tape",
+  "plastic_chain_lock",
+  "metal_chain_lock",
   "column_break_pyaa",
   "double_sided_tape_qty",
   "bottom_lock_qty",
   "macroni_pipe_qty",
   "tape_qty",
+  "plastic_chain_lock_qty",
+  "metal_chain_lock_qty",
   "column_break_uqph",
   "dst_uom",
   "bottom_lock_uom",
@@ -371,12 +375,38 @@
    "fieldtype": "Float",
    "label": "Remote QTY",
    "precision": "0"
+  },
+  {
+   "fieldname": "plastic_chain_lock",
+   "fieldtype": "Link",
+   "label": "Plastic Chain Lock",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "metal_chain_lock",
+   "fieldtype": "Link",
+   "label": "Metal Chain Lock",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "plastic_chain_lock_qty",
+   "fieldtype": "Float",
+   "label": "Plastic Chain Lock QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "metal_chain_lock_qty",
+   "fieldtype": "Float",
+   "label": "Metal Chain Lock QTY",
+   "precision": "2"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-06-12 21:42:27.915467",
+ "modified": "2025-06-13 04:25:10.451145",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Roll Item",

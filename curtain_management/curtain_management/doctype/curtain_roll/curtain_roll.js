@@ -227,8 +227,36 @@ frappe.ui.form.on("Curtain Roll Item", {
     qty: async function(frm, cdt, cdn){
         let row = frappe.get_doc(cdt, cdn);
         calculate_accessories(row, frm)
-    }
+    },
+    chain: async function(frm, cdt, cdn){
+        let settings = await frappe.db.get_doc("Curtain Management Settings");
+        let item_map = settings.item_map_curtain_roll;
 
+        function getItemCode(field_name) {
+            let item = item_map.find(i => i.item_key === field_name);
+            return item ? item.item_code : "";
+    }
+        let row = frappe.get_doc(cdt, cdn);
+        if(row.chain ===  getItemCode("plastic_chain")){
+            row.plastic_chain_lock_qty = row.qty
+            row.metal_chain_lock_qty = 0
+            row.plastic_chain_lock = getItemCode("plastic_chain_lock")
+            row.metal_chain_lock = ""
+            console.log("plastic_chain_lock", row.plastic_chain_lock)
+       
+        }else if(row.chain ===  getItemCode("metal_chain")){
+            row.plastic_chain_lock_qty = 0
+            row.metal_chain_lock_qty = row.qty
+            row.metal_chain_lock = getItemCode("metal_chain_lock")
+            row.plastic_chain_lock = ""
+        }else{
+            row.plastic_chain_lock_qty = ""
+            row.metal_chain_lock_qty = ""
+            row.plastic_chain_lock = ""
+            row.metal_chain_lock = ""
+        }
+        frm.refresh_field("items")
+    }
 });
 
 function calculate_accessories(row, frm){
