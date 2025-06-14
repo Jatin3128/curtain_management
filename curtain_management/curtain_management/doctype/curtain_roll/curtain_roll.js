@@ -50,12 +50,49 @@ frappe.ui.form.on("Curtain Roll", {
             });
             frm.change_custom_button_type('Create Quotation', null, 'primary');
         }
+
+        if (frm.doc.docstatus === 1) {
+    frm.add_custom_button(__('Create Cash Challan'), async () => {
+        let res = await frappe.call({
+            method: "curtain_management.curtain_management.doctype.curtain_roll.curtain_roll.create_cash_challan", 
+            args: {
+                production_order_type: frm.doc.doctype,
+                production_order: frm.doc.name
+            }
+        });
+
+        if (res.message.status === "success") {
+            let d = new frappe.ui.Dialog({
+                title: __("Cash Challan Created"),
+                fields: [
+                    {
+                        fieldname: 'message',
+                        fieldtype: 'HTML',
+                        options: __(`<p>Cash Challan <b>${res.message.name}</b> has been created successfully.</p>`)
+                    }
+                ],
+                primary_action_label: __('Open Challan'),
+                primary_action: () => {
+                    frappe.set_route("Form", "Cash Challan", res.message.name);
+                    d.hide();
+                },
+                secondary_action_label: __('Close'),
+                secondary_action: () => {
+                    d.hide();
+                }
+            });
+            d.show();
+        } else {
+            frappe.msgprint(__('Failed to create Cash Challan: ') + res.message);
+        }
+    });
+
+    frm.change_custom_button_type('Create Cash Challan', null, 'primary');
+}
+
        
     },
-    async validate(frm){
-
-        // Ensure calculations run when form loads
-        
+    async validate(frm){        
             
             let total_srmtr = 0;
             frm.doc.finish_goods = [];
