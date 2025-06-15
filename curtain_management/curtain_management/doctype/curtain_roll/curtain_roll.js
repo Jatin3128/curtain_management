@@ -52,43 +52,76 @@ frappe.ui.form.on("Curtain Roll", {
         }
 
         if (frm.doc.docstatus === 1) {
-    frm.add_custom_button(__('Create Cash Challan'), async () => {
-        let res = await frappe.call({
-            method: "curtain_management.curtain_management.doctype.curtain_roll.curtain_roll.create_cash_challan", 
-            args: {
-                production_order_type: frm.doc.doctype,
-                production_order: frm.doc.name
-            }
-        });
+            frm.add_custom_button(__('Create BOM'), async function() {
+                
+                await frappe.call({
+                    method: "curtain_management.integration.sales.quotation.create_bom",
+                    args: {
+                        production_order: frm.doc.name,
+                        production_doctype:  frm.doc.doctype
+                    }
+                })
+            });
 
-        if (res.message.status === "success") {
-            let d = new frappe.ui.Dialog({
-                title: __("Cash Challan Created"),
+            
+            frm.add_custom_button(__('Create Cash Challan'), async () => {
+                console.log("Click")
+                let df = new frappe.ui.Dialog({
+                title: __('Select Production Order Doctype'),
                 fields: [
                     {
-                        fieldname: 'message',
-                        fieldtype: 'HTML',
-                        options: __(`<p>Cash Challan <b>${res.message.name}</b> has been created successfully.</p>`)
+                        label: __('Source Warehouse'),
+                        fieldname: 'source_warehouse',
+                        fieldtype: 'Link',
+                        options: "Warehouse",
+                        reqd: 1
                     }
+                    
                 ],
-                primary_action_label: __('Open Challan'),
-                primary_action: () => {
-                    frappe.set_route("Form", "Cash Challan", res.message.name);
-                    d.hide();
-                },
-                secondary_action_label: __('Close'),
-                secondary_action: () => {
-                    d.hide();
-                }
-            });
-            d.show();
-        } else {
-            frappe.msgprint(__('Failed to create Cash Challan: ') + res.message);
-        }
-    });
+                primary_action_label: __('Create Cash Challan'),
+                primary_action: async function(values) {
 
-    frm.change_custom_button_type('Create Cash Challan', null, 'primary');
-}
+                    df.hide();
+                    let res = await frappe.call({
+                        method: "curtain_management.curtain_management.doctype.curtain_roll.curtain_roll.create_cash_challan", 
+                        args: {
+                            production_order_type: frm.doc.doctype,
+                            production_order: frm.doc.name,
+                            source_warehouse:values.source_warehouse
+                        }
+                    });
+
+                    if (res.message.status === "success") {
+                        let d = new frappe.ui.Dialog({
+                            title: __("Cash Challan Created"),
+                            fields: [
+                                {
+                                    fieldname: 'message',
+                                    fieldtype: 'HTML',
+                                    options: __(`<p>Cash Challan <b>${res.message.name}</b> has been created successfully.</p>`)
+                                }
+                            ],
+                            primary_action_label: __('Open Challan'),
+                            primary_action: () => {
+                                frappe.set_route("Form", "Cash Challan", res.message.name);
+                                d.hide();
+                            },
+                            secondary_action_label: __('Close'),
+                            secondary_action: () => {
+                                d.hide();
+                            }
+                        });
+                        d.show();
+                    } else {
+                        frappe.msgprint(__('Failed to create Cash Challan: ') + res.message);
+                    }
+                }
+            })
+            df.show()
+            });
+
+               
+        }
 
        
     },

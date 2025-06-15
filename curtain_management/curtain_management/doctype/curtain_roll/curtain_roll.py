@@ -121,7 +121,7 @@ def add_item_to_list(item_code, item_list):
 
 def update_item_quantities(item, item_list):
 
-  for i in item_list:
+	for i in item_list:
 		if i["item_code"] == item.remote:
 			i["qty"] += 1
 		elif i["item_code"] == item.motor:
@@ -152,23 +152,25 @@ def update_item_quantities(item, item_list):
 			i["qty"] += item.metal_chain_lock_qty
             
 @frappe.whitelist()
-def create_cash_challan(production_order_type, production_order):
+def create_cash_challan(production_order_type, production_order, source_warehouse):
 	try:
 		doc = frappe.get_doc(production_order_type, production_order)
 
 		challan = frappe.new_doc("Cash Challan")
-		challan.customer = getattr(doc, "customer", "")
-		challan.address = getattr(doc, "address", "")
-		challan.display_address = getattr(doc, "display_address", "")
+		challan.customer = doc.customer
+		challan.address = doc.address
+		challan.display_address = doc.display_address
 		challan.production_order_type = production_order_type
 		challan.production_order = production_order
+		challan.date = doc.date
 
 		# Handle finish_goods or items based on doctype's structure
-		if hasattr(doc, "finish_goods"):
+		if doc.get("finish_goods"):
 			for item in doc.finish_goods:
 				challan.append("items", {
-					"item_code": item.get("finish_goods") or item.get("item_code"),
-					"qty": item.get("qty") or 1
+					"item_code": item.get("finish_goods"),
+					"qty": item.get("qty"),
+					"source_warehouse":source_warehouse
 				})
 
 		challan.insert(ignore_permissions=True)
