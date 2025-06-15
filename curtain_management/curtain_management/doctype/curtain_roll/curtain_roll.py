@@ -120,7 +120,8 @@ def add_item_to_list(item_code, item_list):
         item_list.append({"item_code": item_code, "qty": 0})
 
 def update_item_quantities(item, item_list):
-	for i in item_list:
+
+  for i in item_list:
 		if i["item_code"] == item.remote:
 			i["qty"] += 1
 		elif i["item_code"] == item.motor:
@@ -149,3 +150,38 @@ def update_item_quantities(item, item_list):
 			i["qty"] += item.plastic_chain_lock_qty
 		elif i["item_code"] == item.metal_chain_lock:
 			i["qty"] += item.metal_chain_lock_qty
+            
+@frappe.whitelist()
+def create_cash_challan(production_order_type, production_order):
+	try:
+		doc = frappe.get_doc(production_order_type, production_order)
+
+		challan = frappe.new_doc("Cash Challan")
+		challan.customer = getattr(doc, "customer", "")
+		challan.address = getattr(doc, "address", "")
+		challan.display_address = getattr(doc, "display_address", "")
+		challan.production_order_type = production_order_type
+		challan.production_order = production_order
+
+		# Handle finish_goods or items based on doctype's structure
+		if hasattr(doc, "finish_goods"):
+			for item in doc.finish_goods:
+				challan.append("items", {
+					"item_code": item.get("finish_goods") or item.get("item_code"),
+					"qty": item.get("qty") or 1
+				})
+
+		challan.insert(ignore_permissions=True)
+
+		return {
+			"status": "success",
+			"name": challan.name
+		}
+
+	except Exception as e:
+		frappe.log_error(frappe.get_traceback(), "Cash Challan Creation Failed")
+		return {
+			"status": "failed",
+			"message": str(e)
+		}
+
