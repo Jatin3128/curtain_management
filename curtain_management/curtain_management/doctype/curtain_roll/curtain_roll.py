@@ -149,3 +149,25 @@ def update_item_quantities(item, item_list):
 			i["qty"] += item.plastic_chain_lock_qty
 		elif i["item_code"] == item.metal_chain_lock:
 			i["qty"] += item.metal_chain_lock_qty
+
+			
+@frappe.whitelist()
+def create_bom(production_order, production_doctype):
+    try:
+        doc = frappe.get_doc(production_doctype, production_order)
+        if not doc.finish_goods:
+            frappe.throw(_("No finish goods found in the document."))
+
+        for item in doc.finish_goods:
+            bom = frappe.new_doc("BOM")
+            bom.item = item.finish_goods
+            bom.quantity = item.qty or 1
+            bom.is_active = 1
+            bom.is_default = 1
+            bom.save(ignore_permissions=True)
+
+        return {"status": "success"}
+
+    except Exception as e:
+        frappe.log_error(frappe.get_traceback(), "Create BOM Error")
+        return {"status": "error", "message": str(e)}

@@ -50,28 +50,41 @@ frappe.ui.form.on("Curtain Roll", {
             });
             frm.change_custom_button_type('Create Quotation', null, 'primary');
         }
+
+        
+        if (frm.doc.docstatus == 1) {
+            frm.add_custom_button(__('Create BOM'), async function () {
+                await frappe.call({
+                    method: "curtain_management.integration.sales.quotation.create_bom",
+                    args: {
+                        production_order: frm.doc.name,
+                        production_doctype: "Curtain Roll"
+                    },
+                    callback: function (r) {
+                        if (r.message) {
+                            frappe.msgprint(__('BOM Created Successfully for ') + frm.doc.name);
+                        }else{
+                             frappe.msgprint(__('Failed to create BOM.'));
+                        }
+                    }
+                });
+            });
+            frm.change_custom_button_type('Create BOM', null, 'primary');
+        }
        
     },
     async validate(frm){
-
         // Ensure calculations run when form loads
-        
-            
             let total_srmtr = 0;
             frm.doc.finish_goods = [];
             let itemQtyMap = {};
-
             let finish_goods_row = await frappe.db.get_doc('Curtain Management Settings');
-
             console.log(finish_goods_row.curtain_roll_finish_goods)
             for(let finish_goods of finish_goods_row.curtain_roll_finish_goods){
 
                 let row = frm.add_child('finish_goods');
                 row.finish_goods = finish_goods.item_code;
                 let total = 0
-                
-
-
 
                 for(let item of frm.doc.items){
                     console.log("item", item)
@@ -201,8 +214,6 @@ frappe.ui.form.on("Curtain Roll Item", {
                 grid_row.toggle_editable("motor_qty", true);
                 grid_row.set_field_property('motor_qty', 'read_only', 0)
                 grid_row.set_field_property('remote_qty', 'read_only', 0)
-
-                
                 grid_row.toggle_editable("motor", true);
                 
                 grid_row.toggle_editable("chain", false);
@@ -213,8 +224,6 @@ frappe.ui.form.on("Curtain Roll Item", {
         } else {
             console.log("Grid row not found for", row.name);
         }
-    
-
     },
     width: async function(frm, cdt, cdn){
         let row = frappe.get_doc(cdt, cdn);
