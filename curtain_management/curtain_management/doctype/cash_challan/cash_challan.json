@@ -15,6 +15,8 @@
   "company",
   "stock_entry",
   "amended_from",
+  "production_order_type",
+  "production_order",
   "section_break_autp",
   "source_warehouse",
   "column_break_twgd",
@@ -134,12 +136,26 @@
    "label": "Company",
    "options": "Company",
    "reqd": 1
+  },
+  {
+   "fieldname": "production_order_type",
+   "fieldtype": "Link",
+   "label": "Production Order Type",
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "production_order",
+   "fieldtype": "Dynamic Link",
+   "label": "Production Order",
+   "options": "production_order_type",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-04-29 16:46:44.484856",
+ "modified": "2025-06-16 00:29:22.300290",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Cash Challan",
