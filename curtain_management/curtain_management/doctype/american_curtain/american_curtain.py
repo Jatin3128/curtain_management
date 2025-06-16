@@ -47,3 +47,39 @@ def create_quotation(doc):
 	except Exception as e:
 		frappe.log_error(f"{e},/n {frappe.get_traceback()}", _("Failed to create Quotation"))
 		frappe.throw(_("Failed to create Quotation"))
+
+@frappe.whitelist()
+def create_cash_challan(production_order_type, production_order, source_warehouse):
+	try:
+		doc = frappe.get_doc(production_order_type, production_order)
+
+		challan = frappe.new_doc("Cash Challan")
+		challan.customer = doc.customer
+		challan.address = doc.address
+		challan.display_address = doc.display_address
+		challan.production_order_type = production_order_type
+		challan.production_order = production_order
+		challan.date = doc.date
+
+		# Handle finish_goods or items based on doctype's structure
+		if doc.get("finish_goods"):
+			for item in doc.finish_goods:
+				challan.append("items", {
+					"item_code": item.get("finish_goods"),
+					"qty": item.get("qty"),
+					"source_warehouse":source_warehouse
+				})
+
+		challan.insert(ignore_permissions=True)
+
+		return {
+			"status": "success",
+			"name": challan.name
+		}
+
+	except Exception as e:
+		frappe.log_error(frappe.get_traceback(), "Cash Challan Creation Failed")
+		return {
+			"status": "failed",
+			"message": str(e)
+		}
