@@ -14,6 +14,10 @@ frappe.ui.form.on("Curtain Roll", {
         );
     },
     refresh: async function(frm) {
+        frappe.db.get_single_value('Curtain Management Settings', 'enable_line_item_calculations')
+            .then(value => {
+                frm.toggle_display('item_calculations', value === 1);
+            });
         if (frm.doc.docstatus == 1 && !frm.doc.quotation) {
             frm.add_custom_button(__('Create Quotation'), async () => {
             
@@ -132,9 +136,47 @@ frappe.ui.form.on("Curtain Roll", {
             let itemQtyMap = {};
 
             let finish_goods_row = await frappe.db.get_doc('Curtain Management Settings');
+            frm.doc.finish_goods = [];
+            
+            let calculation_type = frm.doc.item_calculations; 
+            // Clear finish_goods child table
+            frm.doc.finish_goods = [];
+            if (finish_goods_row.enable_line_item_calculations==1 && calculation_type == 'Line Item Wise'){
+                calculation_type= 'Line Item Wise';
+            }else{
+                calculation_type= 'Product Wise';
+            }
+
+
+            
 
             console.log(finish_goods_row.curtain_roll_finish_goods)
-            for(let finish_goods of finish_goods_row.curtain_roll_finish_goods){
+
+            if (calculation_type === 'Line Item Wise') {
+                // New logic: One row per item in `items`
+                for (let item of frm.doc.items) {
+                    let real_area = (item.width*item.height/100)/100;
+                    let width = item.width;
+
+                    if(frm.doc.curtain_roll_calculation === "Width Wise" && item.width < 100){
+                        width = 100;
+                    }
+
+                    let area = (width * item.height / 100) / 100;
+
+                    let row = frm.add_child('finish_goods');
+                    row.finish_goods = finish_goods_row.curtain_roll_finish_goods[0].item_code
+                    row.qty = area * item.qty;
+            
+                    total_srmtr += real_area*item.qty;
+                    if (item.remote) itemQtyMap[item.remote] = (itemQtyMap[item.remote] || 0) + flt(item.remote_qty);
+                    if (item.motor) itemQtyMap[item.motor] = (itemQtyMap[item.motor] || 0) + flt(item.motor_qty);
+                    if (item.print) itemQtyMap["Print"] = (itemQtyMap["Print"] || 0) + flt(item.print);
+
+                }
+            } else {
+                // Current logic: One row per finish_goods config, summing all items
+                for(let finish_goods of finish_goods_row.curtain_roll_finish_goods){
 
                 let row = frm.add_child('finish_goods');
                 row.finish_goods = finish_goods.item_code;
@@ -164,8 +206,11 @@ frappe.ui.form.on("Curtain Roll", {
                     if (item.motor) itemQtyMap[item.motor] = (itemQtyMap[item.motor] || 0) + flt(item.motor_qty);
                     if (item.print) itemQtyMap["Print"] = (itemQtyMap["Print"] || 0) + flt(item.print);
                 }
-                row.qty = total
+                    row.qty = total
+                }
             }
+
+            
             frm.doc.total_srmtr = total_srmtr
             add_rmp = frappe.db.get_value("Curtain Management Settings", "Curtain Management Settings", "add_remote_motor_and_print_in_curtain_roll");
             if(add_rmp ){
