@@ -129,7 +129,11 @@ frappe.ui.form.on("Curtain Roll", {
 
        
     },
-    async validate(frm){        
+    async validate(frm){     
+        
+        if(frm.is_new()){
+            frm.doc.quotation = ""
+        }
             
             let total_srmtr = 0;
             frm.doc.finish_goods = [];
