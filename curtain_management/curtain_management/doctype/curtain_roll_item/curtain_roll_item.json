@@ -13,7 +13,12 @@
   "qty",
   "colour",
   "print",
+  "price_section",
   "per_square_meter_rate",
+  "motor_rate",
+  "column_break_nlje",
+  "remote_rate",
+  "per_print_rate",
   "section_break_fkoo",
   "remote",
   "remote_qty",
@@ -408,12 +413,39 @@
    "fieldtype": "Float",
    "label": "Per Square Meter Rate",
    "precision": "2"
+  },
+  {
+   "fieldname": "price_section",
+   "fieldtype": "Section Break",
+   "label": "Price"
+  },
+  {
+   "fieldname": "motor_rate",
+   "fieldtype": "Float",
+   "label": "Motor Rate",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_nlje",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "remote_rate",
+   "fieldtype": "Float",
+   "label": "Remote Rate",
+   "precision": "2"
+  },
+  {
+   "fieldname": "per_print_rate",
+   "fieldtype": "Float",
+   "label": "Per Print Rate",
+   "precision": "2"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-06-21 13:30:49.617254",
+ "modified": "2025-06-21 16:25:32.770325",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Roll Item",

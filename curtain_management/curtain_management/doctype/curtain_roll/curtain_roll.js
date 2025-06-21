@@ -166,18 +166,18 @@ frappe.ui.form.on("Curtain Roll", {
                     let area = (width * item.height / 100) / 100;
 
                     let row = frm.add_child('finish_goods');
-                    row.finish_goods = "Curtain ROll Piece"
-                    row.qty = area * item.qty;
+                    row.finish_goods = "Roll Curtain"
+                    row.qty = item.qty;
                     if(item.type === "Manual"){
-                        row.description = `Curtain Roll - W${item.width}cm x H${item.height}cm, Qty: ${item.qty}, Type: ${item.type}, ${item.chain}: ${item.chain_qty}${item.chain_uom}, Print: ${item.print}`;
+                        row.description = `Curtain Roll - Type: ${item.type}, W${item.width}cm x H${item.height}cm, ${item.chain}, Print: ${item.print}`;
                     }
                     else{
-                        row.description = `Curtain Roll - W${item.width}cm x H${item.height}cm, Qty: ${item.qty}, Type: ${item.type}, ${item.remote}: ${item.remote_qty}, ${item.motor}: ${item.motor_qty}, Print: ${item.print}`
+                        row.description = `Curtain Roll - Type: ${item.type}, W${item.width}cm x H${item.height}cm, Qty: ${item.qty}, ${item.remote}: ${item.remote_qty}, ${item.motor}: ${item.motor_qty}, Print: ${item.print}`
                     }
+                   
+                    row.amount = ((area*item.qty)*item.per_square_meter_rate)+ item.remote_rate + item.motor_rate + (item.print * item.per_print_rate)
+
                     total_srmtr += real_area*item.qty;
-                    if (item.remote) itemQtyMap[item.remote] = (itemQtyMap[item.remote] || 0) + flt(item.remote_qty);
-                    if (item.motor) itemQtyMap[item.motor] = (itemQtyMap[item.motor] || 0) + flt(item.motor_qty);
-                    if (item.print) itemQtyMap["Print"] = (itemQtyMap["Print"] || 0) + flt(item.print);
 
                 }
             } else {
