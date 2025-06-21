@@ -69,10 +69,12 @@ def create_quotation(doc):
 		quotation.custom_phone_no = doc.phone_no
 
 		for item in doc.finish_goods:
+			
 			quotation.append("items", {
 				"item_code": item.get("finish_goods"),
 				"qty": item.get("qty"),
 				"description": item.get("description") or "",
+				"rate": (flt(item.get("amount"))/ flt(item.get("qty"))) if item.get("amount") else 0,
 				"amount": item.get("amount"),
 				"custom_production_order": doc.name,
 				"custom_production_order_type": doc.doctype

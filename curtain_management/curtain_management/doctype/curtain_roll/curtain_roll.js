@@ -175,7 +175,7 @@ frappe.ui.form.on("Curtain Roll", {
                         row.description = `Curtain Roll - Type: ${item.type}, W${item.width}cm x H${item.height}cm, Qty: ${item.qty}, ${item.remote}: ${item.remote_qty}, ${item.motor}: ${item.motor_qty}, Print: ${item.print}`
                     }
                    
-                    row.amount = ((area*item.qty)*item.per_square_meter_rate)+ item.remote_rate + item.motor_rate + (item.print * item.per_print_rate)
+                    row.amount = ((area*item.qty)*item.per_square_meter_rate) + item.remote_rate + item.motor_rate + (item.print * item.per_print_rate)
 
                     total_srmtr += real_area*item.qty;
 
