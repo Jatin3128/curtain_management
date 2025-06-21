@@ -12,7 +12,9 @@
   "column_break_fwph",
   "uom",
   "column_break_vxre",
-  "rate_per_uom"
+  "rate_per_uom",
+  "section_break_lvxo",
+  "description"
  ],
  "fields": [
   {
@@ -42,10 +44,10 @@
   {
    "fieldname": "rate_per_uom",
    "fieldtype": "Currency",
-   "hidden": 1,
    "in_list_view": 1,
    "label": "Rate Per UOM",
-   "precision": "2"
+   "precision": "2",
+   "read_only": 1
   },
   {
    "fieldname": "column_break_vxre",
@@ -57,17 +59,27 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "UOM"
+  },
+  {
+   "fieldname": "section_break_lvxo",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text",
+   "label": "Description"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-04-17 04:03:08.785364",
+ "modified": "2025-06-21 13:31:47.684907",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Finish Goods",
  "owner": "Administrator",
  "permissions": [],
+ "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": []

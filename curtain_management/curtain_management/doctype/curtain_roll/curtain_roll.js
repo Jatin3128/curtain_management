@@ -154,6 +154,7 @@ frappe.ui.form.on("Curtain Roll", {
 
             if (calculation_type === 'Line Item Wise') {
                 // New logic: One row per item in `items`
+                
                 for (let item of frm.doc.items) {
                     let real_area = (item.width*item.height/100)/100;
                     let width = item.width;
@@ -165,9 +166,14 @@ frappe.ui.form.on("Curtain Roll", {
                     let area = (width * item.height / 100) / 100;
 
                     let row = frm.add_child('finish_goods');
-                    row.finish_goods = finish_goods_row.curtain_roll_finish_goods[0].item_code
+                    row.finish_goods = "Curtain ROll Piece"
                     row.qty = area * item.qty;
-            
+                    if(item.type === "Manual"){
+                        row.description = `Curtain Roll - W${item.width}cm x H${item.height}cm, Qty: ${item.qty}, Type: ${item.type}, ${item.chain}: ${item.chain_qty}${item.chain_uom}, Print: ${item.print}`;
+                    }
+                    else{
+                        row.description = `Curtain Roll - W${item.width}cm x H${item.height}cm, Qty: ${item.qty}, Type: ${item.type}, ${item.remote}: ${item.remote_qty}, ${item.motor}: ${item.motor_qty}, Print: ${item.print}`
+                    }
                     total_srmtr += real_area*item.qty;
                     if (item.remote) itemQtyMap[item.remote] = (itemQtyMap[item.remote] || 0) + flt(item.remote_qty);
                     if (item.motor) itemQtyMap[item.motor] = (itemQtyMap[item.motor] || 0) + flt(item.motor_qty);

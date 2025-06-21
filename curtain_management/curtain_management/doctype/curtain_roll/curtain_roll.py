@@ -72,6 +72,7 @@ def create_quotation(doc):
 			quotation.append("items", {
 				"item_code": item.get("finish_goods"),
 				"qty": item.get("qty"),
+				"description": item.get("description") or "",
 				"rate": item.get("rate_per_uom"),
 				"custom_production_order": doc.name,
 				"custom_production_order_type": doc.doctype

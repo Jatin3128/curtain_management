@@ -13,6 +13,7 @@
   "qty",
   "colour",
   "print",
+  "per_square_meter_rate",
   "section_break_fkoo",
   "remote",
   "remote_qty",
@@ -401,17 +402,24 @@
    "fieldtype": "Float",
    "label": "Metal Chain Lock QTY",
    "precision": "2"
+  },
+  {
+   "fieldname": "per_square_meter_rate",
+   "fieldtype": "Float",
+   "label": "Per Square Meter Rate",
+   "precision": "2"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-06-13 04:25:10.451145",
+ "modified": "2025-06-21 13:30:49.617254",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Roll Item",
  "owner": "Administrator",
  "permissions": [],
+ "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": []
