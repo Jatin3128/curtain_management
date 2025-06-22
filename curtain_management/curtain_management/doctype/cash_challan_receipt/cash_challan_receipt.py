@@ -37,8 +37,8 @@ class CashChallanReceipt(Document):
 			for item in self.items:
 				stock_entry.append("items", {
 					"item_code": item.item_code,
-					"party_type": "Supplier",
-					"party_name": self.supplier,
+					"party_type": "Customer",
+					"party_name": self.customer,
 					"qty": item.qty,
 					"uom": item.uom,
 					"t_warehouse": item.target_warehouse,

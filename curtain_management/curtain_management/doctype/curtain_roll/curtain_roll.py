@@ -173,7 +173,9 @@ def create_cash_challan(production_order_type, production_order, source_warehous
 				challan.append("items", {
 					"item_code": item.get("finish_goods"),
 					"qty": item.get("qty"),
-					"source_warehouse":source_warehouse
+					"source_warehouse":source_warehouse,
+					"amount": item.get("amount"),
+					"rate": (flt(item.get("amount")) / flt(item.get("qty"))) if item.get("amount") else 0,
 				})
 
 		challan.insert(ignore_permissions=True)

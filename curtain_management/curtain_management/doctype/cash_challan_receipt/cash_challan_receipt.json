@@ -7,7 +7,7 @@
  "engine": "InnoDB",
  "field_order": [
   "section_break_fk2r",
-  "supplier",
+  "customer",
   "address",
   "display_address",
   "column_break_fxnd",
@@ -138,18 +138,18 @@
    "options": "Warehouse"
   },
   {
-   "fieldname": "supplier",
+   "fieldname": "customer",
    "fieldtype": "Link",
    "in_list_view": 1,
-   "label": "Supplier",
-   "options": "Supplier",
+   "label": "Customer",
+   "options": "Customer",
    "reqd": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-06-22 03:11:18.046614",
+ "modified": "2025-06-23 03:30:56.898157",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Cash Challan Receipt",

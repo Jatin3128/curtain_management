@@ -60,6 +60,7 @@ async function calculate_row(row, frm) {
     row.slats_qty = row.slats_pcs*row.slats_width;
     row.last_slat_qty = row.qty*(row.slats_width-8);
     // row.slat_lock_qty = need better undertsanding of this
+    // make it even but with the same unber of slats_pcs
     row.channel_qty = row.gc_qty*row.gc_height;
     row.channel_base_qty = row.qty*2;
     row.channel_brush_qty = row.gc_height*(4*row.qty)/100;

@@ -6,16 +6,16 @@ frappe.ui.form.on("Cash Challan Receipt", {
         frm.set_query("address", function() {
             return {
                 filters: {
-                    "link_name": frm.doc.supplier,
-                    "link_doctype": "Supplier"
+                    "link_name": frm.doc.customer,
+                    "link_doctype": "Customer"
                 }
             };
         }
         );
     },
-    async supplier(frm){
-        let supplier = await frappe.db.get_doc("Supplier", frm.doc.supplier)
-        frm.set_value('address', supplier.supplier_primary_address)
+    async customer(frm){
+        let customer = await frappe.db.get_doc("Customer", frm.doc.customer)
+        frm.set_value('address', customer.customer_primary_address)
         
     },
      async address(frm){
