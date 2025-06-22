@@ -6,27 +6,52 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
-  "width",
-  "height",
+  "track_type",
   "column_break_orcu",
+  "width",
   "qty",
+  "height",
   "location",
+  "column_break_fgbe",
+  "open_from",
   "section_break_orqk",
   "fabric_fullness",
-  "column_break_wgmx",
   "sheer_fullness",
-  "column_break_tshv",
+  "column_break_wgmx",
   "fabric_roll_width",
-  "column_break_znqr",
   "sheer_roll_width",
-  "section_break_deak",
+  "column_break_tshv",
   "fabric_parts",
-  "column_break_ijwy",
   "sheer_parts",
-  "column_break_ejoo",
+  "column_break_znqr",
   "fabric_qty",
-  "column_break_vhtz",
-  "sheer_qty"
+  "sheer_qty",
+  "section_break_imrv",
+  "track",
+  "motor",
+  "motor_base",
+  "fabric_tape",
+  "runner",
+  "plastic_baser",
+  "column_break_msia",
+  "track_qty",
+  "motor_qty",
+  "motor_base_qty",
+  "fabric_tape_qty",
+  "runner_qty",
+  "plastic_baser_qty",
+  "column_break_gwgy",
+  "remote",
+  "belt",
+  "corner",
+  "corner_lock",
+  "overlap",
+  "column_break_elya",
+  "remote_qty",
+  "belt_qty",
+  "corner_qty",
+  "corner_lock_qty",
+  "overlap_qty"
  ],
  "fields": [
   {
@@ -115,38 +140,22 @@
    "precision": "0"
   },
   {
-   "fieldname": "section_break_deak",
-   "fieldtype": "Section Break"
-  },
-  {
    "fieldname": "fabric_parts",
    "fieldtype": "Float",
    "label": "Fabric Parts",
-   "precision": "0"
-  },
-  {
-   "fieldname": "column_break_ijwy",
-   "fieldtype": "Column Break"
+   "precision": "2"
   },
   {
    "fieldname": "sheer_parts",
    "fieldtype": "Float",
    "label": "Sheer Parts",
-   "precision": "0"
-  },
-  {
-   "fieldname": "column_break_ejoo",
-   "fieldtype": "Column Break"
+   "precision": "2"
   },
   {
    "fieldname": "fabric_qty",
    "fieldtype": "Float",
    "label": "Fabric QTY",
    "precision": "2"
-  },
-  {
-   "fieldname": "column_break_vhtz",
-   "fieldtype": "Column Break"
   },
   {
    "fieldname": "sheer_qty",
@@ -161,12 +170,190 @@
    "in_list_view": 1,
    "label": "Location",
    "translatable": 1
+  },
+  {
+   "fieldname": "track_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Track Type",
+   "link_filters": "[[\"Item\",\"item_group\",\"=\",\"Track\"]]",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_fgbe",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "open_from",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Open From",
+   "options": "\nRight\nLeft\nMiddle",
+   "reqd": 1,
+   "translatable": 1
+  },
+  {
+   "fieldname": "section_break_imrv",
+   "fieldtype": "Section Break",
+   "label": "Accessories"
+  },
+  {
+   "fieldname": "track",
+   "fieldtype": "Link",
+   "label": "Track",
+   "options": "Item"
+  },
+  {
+   "fieldname": "motor",
+   "fieldtype": "Link",
+   "label": "Motor",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Motor\"]]",
+   "options": "Item"
+  },
+  {
+   "fieldname": "motor_base",
+   "fieldtype": "Link",
+   "label": "Motor Base",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Motor\"]]",
+   "options": "Item"
+  },
+  {
+   "fieldname": "fabric_tape",
+   "fieldtype": "Link",
+   "label": "Fabric Tape",
+   "options": "Item"
+  },
+  {
+   "fieldname": "runner",
+   "fieldtype": "Link",
+   "label": "Runner",
+   "options": "Item"
+  },
+  {
+   "fieldname": "plastic_baser",
+   "fieldtype": "Link",
+   "label": "Plastic Baser",
+   "options": "Item"
+  },
+  {
+   "fieldname": "column_break_msia",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "track_qty",
+   "fieldtype": "Float",
+   "label": "Track QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "motor_qty",
+   "fieldtype": "Float",
+   "label": "Motor QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "motor_base_qty",
+   "fieldtype": "Float",
+   "label": "Motor Base QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "fabric_tape_qty",
+   "fieldtype": "Float",
+   "label": "Fabric Tape QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "runner_qty",
+   "fieldtype": "Float",
+   "label": "Runner QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "plastic_baser_qty",
+   "fieldtype": "Float",
+   "label": "Plastic Baser QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_gwgy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "remote",
+   "fieldtype": "Link",
+   "label": "Remote",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Remote\"]]",
+   "options": "Item"
+  },
+  {
+   "fieldname": "belt",
+   "fieldtype": "Link",
+   "label": "Belt",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Remote\"]]",
+   "options": "Item"
+  },
+  {
+   "fieldname": "corner",
+   "fieldtype": "Link",
+   "label": "Corner",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Remote\"]]",
+   "options": "Item"
+  },
+  {
+   "fieldname": "corner_lock",
+   "fieldtype": "Link",
+   "label": "Corner Lock",
+   "options": "Item"
+  },
+  {
+   "fieldname": "overlap",
+   "fieldtype": "Link",
+   "label": "Overlap",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Remote\"]]",
+   "options": "Item"
+  },
+  {
+   "fieldname": "column_break_elya",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "remote_qty",
+   "fieldtype": "Float",
+   "label": "Remote QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "belt_qty",
+   "fieldtype": "Float",
+   "label": "Belt QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "corner_qty",
+   "fieldtype": "Float",
+   "label": "Corner QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "corner_lock_qty",
+   "fieldtype": "Float",
+   "label": "Corner Lock QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "overlap_qty",
+   "fieldtype": "Float",
+   "label": "Overlap QTY",
+   "precision": "2"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-05-31 19:15:15.868566",
+ "modified": "2025-06-22 01:57:41.353237",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "American Curtain Item",
