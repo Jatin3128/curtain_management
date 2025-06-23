@@ -1,0 +1,249 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:CR-{customer}-{MM}-{####}",
+ "creation": "2025-06-23 22:29:27.393005",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_mavu",
+  "customer",
+  "customer_name",
+  "phone_no",
+  "project",
+  "column_break_xwlu",
+  "date",
+  "sales_person",
+  "column_break_ueoh",
+  "quotation",
+  "amended_from",
+  "section_break_eqad",
+  "address",
+  "display_address",
+  "section_break_gzvw",
+  "curtain_roll_calculation",
+  "column_break_azvi",
+  "item_calculations",
+  "section_break_gmms",
+  "column_break_tvuc",
+  "items",
+  "finish_goods",
+  "section_break_gdrk",
+  "calculation",
+  "bom_items",
+  "section_break_tlfb",
+  "comments"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_mavu",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "customer.zatca_customer_name_in_arabic",
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name"
+  },
+  {
+   "fetch_from": "address.phone",
+   "fieldname": "phone_no",
+   "fieldtype": "Data",
+   "label": "Phone No",
+   "read_only": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Data",
+   "label": "Project"
+  },
+  {
+   "fieldname": "column_break_xwlu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sales_person",
+   "fieldtype": "Link",
+   "label": "Sales Person",
+   "options": "Sales Person"
+  },
+  {
+   "fieldname": "column_break_ueoh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "quotation",
+   "fieldtype": "Link",
+   "label": "Quotation",
+   "options": "Quotation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Hospital Track",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "section_break_eqad",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Link",
+   "label": "Address",
+   "options": "Address"
+  },
+  {
+   "depends_on": "eval:doc.display_address!=\"\"",
+   "fieldname": "display_address",
+   "fieldtype": "Text",
+   "label": "Full Address",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_gzvw",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "curtain_roll_calculation",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Curtain Roll Calculation",
+   "options": "Standard\nWidth Wise"
+  },
+  {
+   "fieldname": "column_break_azvi",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "item_calculations",
+   "fieldtype": "Select",
+   "label": "Item Calculations",
+   "options": "Product Wise\nLine Item Wise"
+  },
+  {
+   "fieldname": "section_break_gmms",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_tvuc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "Hospital Track Item"
+  },
+  {
+   "fieldname": "finish_goods",
+   "fieldtype": "Table",
+   "label": "Finish Goods",
+   "options": "Finish Goods"
+  },
+  {
+   "fieldname": "section_break_gdrk",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "calculation",
+   "fieldtype": "Table",
+   "label": "Calculation",
+   "options": "Curtain Roll Calculations",
+   "width": "150px"
+  },
+  {
+   "fieldname": "bom_items",
+   "fieldtype": "Table",
+   "label": "BOM Items",
+   "options": "Accessory Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_tlfb",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "comments",
+   "fieldtype": "Small Text",
+   "label": "Comments",
+   "max_height": "75px",
+   "translatable": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Hospital Track",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-06-24 03:35:01.720042",
+ "modified_by": "Administrator",
+ "module": "Curtain Management",
+ "name": "Hospital Track",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Curtain management user",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

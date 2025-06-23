@@ -9,10 +9,10 @@
   "column_break_doba",
   "auth_secret",
   "finish_items_control_section",
-  "enable_line_item_calculations",
   "add_remote_motor_and_print_in_curtain_roll",
   "item_mapping_section",
   "item_map_curtain_roll",
+  "item_map_hospital_track",
   "item_map_cr",
   "item_map_american_curtain",
   "item_map_track_type",
@@ -134,16 +134,17 @@
    "label": "add remote, motor and print in curtain roll"
   },
   {
-   "default": "0",
-   "fieldname": "enable_line_item_calculations",
-   "fieldtype": "Check",
-   "label": "Enable Line Item Calculations"
+   "description": "This is mapping for auto fetched item.",
+   "fieldname": "item_map_hospital_track",
+   "fieldtype": "Table",
+   "label": "Item Map Hospital Track",
+   "options": "Item Map"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-06-19 02:09:29.967301",
+ "modified": "2025-06-24 01:14:31.549155",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Management Settings",

@@ -56,7 +56,7 @@ frappe.ui.form.on("Track", {
             frm.add_custom_button(__('Create Cash Challan'), async () => {
                 console.log("Click")
                 let df = new frappe.ui.Dialog({
-                title: __('Select Production Order Doctype'),
+                title: __('Select Warehouse'),
                 fields: [
                     {
                         label: __('Source Warehouse'),
