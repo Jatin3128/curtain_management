@@ -24,7 +24,8 @@
   "curtain_roll_finish_goods",
   "american_curtain_finish_goods",
   "track_finish_goods",
-  "shutter_finish_goods"
+  "shutter_finish_goods",
+  "hospital_track_finish_goods"
  ],
  "fields": [
   {
@@ -146,12 +147,18 @@
    "fieldname": "enable_line_item_calculations",
    "fieldtype": "Check",
    "label": "Enable Line Item Calculations"
+  },
+  {
+   "fieldname": "hospital_track_finish_goods",
+   "fieldtype": "Table",
+   "label": "Hospital Track Finish Goods",
+   "options": "Default Finish Goods"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-06-24 13:58:42.510011",
+ "modified": "2025-06-25 01:02:57.002111",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Management Settings",

@@ -14,15 +14,16 @@
   "width_middle",
   "width_left",
   "shape",
+  "column_break_jkpn",
+  "teesh_pcs",
+  "height_teesh",
   "accessories_section",
   "teesh",
-  "height_teesh",
   "teesh_screws",
   "ring",
   "hospital_track_locks",
   "column_break_mebm",
   "teesh_qty",
-  "height_teesh_qty",
   "teesh_screws_qty",
   "ring_qty",
   "hospital_track_locks_qty",
@@ -42,10 +43,11 @@
  "fields": [
   {
    "fieldname": "type",
-   "fieldtype": "Select",
+   "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Type",
-   "options": "Track\nFabric\nTrack + Fabric",
+   "link_filters": "[[\"Item\",\"name\",\"in\",[\"Hospital Curtain with Track\",\"Hospital Track\",\"Hospital Curtain\"]]]",
+   "options": "Item",
    "reqd": 1
   },
   {
@@ -57,12 +59,14 @@
    "fieldtype": "Column Break"
   },
   {
+   "columns": 1,
    "fieldname": "location",
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Location"
   },
   {
+   "columns": 1,
    "fieldname": "width_right",
    "fieldtype": "Float",
    "in_list_view": 1,
@@ -71,6 +75,7 @@
    "precision": "2"
   },
   {
+   "columns": 1,
    "fieldname": "width_middle",
    "fieldtype": "Float",
    "in_list_view": 1,
@@ -79,6 +84,7 @@
    "precision": "2"
   },
   {
+   "columns": 1,
    "fieldname": "width_left",
    "fieldtype": "Float",
    "in_list_view": 1,
@@ -95,12 +101,6 @@
    "fieldname": "teesh",
    "fieldtype": "Link",
    "label": "Teesh",
-   "options": "Item"
-  },
-  {
-   "fieldname": "height_teesh",
-   "fieldtype": "Link",
-   "label": "Height Teesh",
    "options": "Item"
   },
   {
@@ -134,15 +134,7 @@
   {
    "fieldname": "teesh_qty",
    "fieldtype": "Float",
-   "in_list_view": 1,
    "label": "Teesh QTY",
-   "precision": "2"
-  },
-  {
-   "fieldname": "height_teesh_qty",
-   "fieldtype": "Float",
-   "in_list_view": 1,
-   "label": "Height Teesh QTY",
    "precision": "2"
   },
   {
@@ -194,14 +186,16 @@
   {
    "fieldname": "shape",
    "fieldtype": "Select",
-   "in_list_view": 1,
    "label": "Shape",
-   "options": "L\nU\n_I"
+   "options": "__\nL\nU\n_I"
   },
   {
+   "columns": 1,
    "fieldname": "hospital_track_jointer",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Hospital Track Jointer",
+   "link_filters": "[[\"Item\",\"name\",\"=\",\"Hospital Track Jointer\"]]",
    "options": "Item"
   },
   {
@@ -227,9 +221,30 @@
    "precision": "2"
   },
   {
+   "default": "1",
    "fieldname": "hospital_track_jointer_qty",
    "fieldtype": "Float",
    "label": "Hospital Track Jointer QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_jkpn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "height_teesh",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Height Teesh",
+   "precision": "2"
+  },
+  {
+   "columns": 1,
+   "fieldname": "teesh_pcs",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Teesh Pcs",
    "precision": "2"
   }
  ],
@@ -237,7 +252,7 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-06-24 01:55:54.435759",
+ "modified": "2025-06-25 01:26:50.140759",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Hospital Track Item",

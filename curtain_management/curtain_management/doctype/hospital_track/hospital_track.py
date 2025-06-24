@@ -1,9 +1,48 @@
 # Copyright (c) 2025, Jatin Sarna and contributors
 # For license information, please see license.txt
 
-# import frappe
+import frappe
 from frappe.model.document import Document
 
 
 class HospitalTrack(Document):
-	pass
+	def before_save(self):
+		doc = self
+		doc.finish_goods = []
+		for item in doc.items:
+			existing_item = next((d for d in doc.finish_goods if d.get("finish_goods") == item.type), None)
+			if existing_item:
+				existing_item.qty += (item.width_left + item.width_right + item.width_middle) / 100
+			else:
+				item_doc = frappe.get_doc("Item", item.type)
+				doc.append("finish_goods", {
+					"finish_goods": item.type,
+					"qty": (item.width_left + item.width_right + item.width_middle) / 100,
+					"uom": item_doc.stock_uom
+				})
+	def before_submit(self):
+		try:
+			doc = self
+			cur_setting = frappe.get_doc("Curtain Management Settings")
+			bom_items = []
+			for item in doc.items:
+				for row in cur_setting.item_map_hospital_track:
+					if not item.get(row.item_key):
+						continue
+					existing_item = next((d for d in bom_items if d.get("item_code") == item.get(row.item_key) and d.get("finish_good") == item.get("type")), None)
+					if existing_item:
+						existing_item["qty"] += item.get(f"{row.item_key}_qty") / 100
+					else:
+						qty = item.get(f"{row.item_key}_qty") / 100 if row.item_key == "track" else item.get(f"{row.item_key}_qty")
+						bom_items.append({"finish_good": item.get("type"), "item_code": item.get(row.item_key), "qty": qty})
+			doc.bom_items = []
+			for item in bom_items:
+				doc.append("bom_items", {
+					"finish_good": item.get("finish_good"),
+					"item_code": item.get("item_code"),
+					"qty": item.get("qty")
+				})
+			doc.db_update()
+			
+		except Exception as e:
+			frappe.log_error(frappe.get_traceback(), "Error in before_submit of HospitalTrack")
