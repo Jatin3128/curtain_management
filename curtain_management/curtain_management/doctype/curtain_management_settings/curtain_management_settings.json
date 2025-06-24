@@ -10,6 +10,7 @@
   "auth_secret",
   "finish_items_control_section",
   "add_remote_motor_and_print_in_curtain_roll",
+  "enable_line_item_calculations",
   "item_mapping_section",
   "item_map_curtain_roll",
   "item_map_hospital_track",
@@ -139,12 +140,18 @@
    "fieldtype": "Table",
    "label": "Item Map Hospital Track",
    "options": "Item Map"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_line_item_calculations",
+   "fieldtype": "Check",
+   "label": "Enable Line Item Calculations"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-06-24 01:14:31.549155",
+ "modified": "2025-06-24 13:58:42.510011",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Curtain Management Settings",
