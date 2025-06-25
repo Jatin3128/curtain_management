@@ -11,7 +11,7 @@
   "customer_name",
   "address",
   "phone",
-  "full_address",
+  "display_address",
   "column_break_prvi",
   "date",
   "installation_date",
@@ -113,12 +113,6 @@
    "options": "Track Item"
   },
   {
-   "fieldname": "full_address",
-   "fieldtype": "Text",
-   "label": "Full Address",
-   "read_only": 1
-  },
-  {
    "fieldname": "finish_goods",
    "fieldtype": "Table",
    "label": "Finish Goods",
@@ -142,12 +136,18 @@
    "fieldtype": "Link",
    "label": "Sales Person",
    "options": "Sales Person"
+  },
+  {
+   "fieldname": "display_address",
+   "fieldtype": "Text",
+   "label": "Full Address",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-05-31 19:00:35.663983",
+ "modified": "2025-06-25 03:09:52.501166",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Track",
