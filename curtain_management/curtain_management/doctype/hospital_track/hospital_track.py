@@ -10,15 +10,23 @@ class HospitalTrack(Document):
 		doc = self
 		doc.finish_goods = []
 		for item in doc.items:
-			existing_item = next((d for d in doc.finish_goods if d.get("finish_goods") == item.type), None)
-			if existing_item:
-				existing_item.qty += (item.width_left + item.width_right + item.width_middle) / 100
-			else:
-				item_doc = frappe.get_doc("Item", item.type)
+			width = (item.get('width_left') or 0 )+ (item.get('width_right') or 0 )+ (item.get('width_middle') or 0)
+			if doc.item_calculations == "Product Wise":
+				existing_item = next((d for d in doc.finish_goods if d.get("finish_goods") == item.type), None)
+				if existing_item:
+					existing_item.qty += (item.width_left + item.width_right + item.width_middle) / 100
+				else:
+					item_doc = frappe.get_doc("Item", item.type)
+					doc.append("finish_goods", {
+						"finish_goods": item.type,
+						"qty": (width) / 100,
+						"uom": item_doc.stock_uom
+					})
+			elif doc.item_calculations == "Line Item Wise":
 				doc.append("finish_goods", {
 					"finish_goods": item.type,
-					"qty": (item.width_left + item.width_right + item.width_middle) / 100,
-					"uom": item_doc.stock_uom
+					"qty": (width) / 100,
+					"uom": frappe.get_value("Item", item.type, "stock_uom")
 				})
 	def before_submit(self):
 		try:
