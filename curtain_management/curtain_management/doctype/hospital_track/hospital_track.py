@@ -13,8 +13,21 @@ class HospitalTrack(Document):
 			width = (item.get('width_left') or 0 )+ (item.get('width_right') or 0 )+ (item.get('width_middle') or 0)
 			if doc.item_calculations == "Product Wise":
 				existing_item = next((d for d in doc.finish_goods if d.get("finish_goods") == item.type), None)
+				if item.extra_teesh and item.get("extra_teesh_qty") > 0:
+					# Accumulate extra_teesh qty for each item type
+					existing_teesh = next((d for d in doc.finish_goods if d.get("finish_goods") == item.extra_teesh), None)
+					if existing_teesh:
+						existing_teesh.qty += item.extra_teesh_qty
+					else:
+						item_doc = frappe.get_doc("Item", item.extra_teesh)
+						doc.append("finish_goods", {
+							"finish_goods": item.extra_teesh,
+							"qty": item.extra_teesh_qty,
+							"uom": item_doc.stock_uom
+						})
+
 				if existing_item:
-					existing_item.qty += (item.width_left + item.width_right + item.width_middle) / 100
+					existing_item.qty += (item.get('width_left') or 0 )+ (item.get('width_right') or 0 )+ (item.get('width_middle') or 0) / 100
 				else:
 					item_doc = frappe.get_doc("Item", item.type)
 					doc.append("finish_goods", {

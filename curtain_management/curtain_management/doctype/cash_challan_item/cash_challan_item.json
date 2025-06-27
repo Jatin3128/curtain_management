@@ -16,6 +16,8 @@
   "column_break_pymm",
   "rate",
   "amount",
+  "section_break_jrcw",
+  "description",
   "section_break_bzgn",
   "production_order_type",
   "column_break_mydf",
@@ -118,17 +120,27 @@
    "fieldname": "item_details_section",
    "fieldtype": "Section Break",
    "label": "Item Details"
+  },
+  {
+   "fieldname": "section_break_jrcw",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-03-09 02:41:45.398727",
+ "modified": "2025-06-27 01:14:02.903977",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Cash Challan Item",
  "owner": "Administrator",
  "permissions": [],
+ "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": []

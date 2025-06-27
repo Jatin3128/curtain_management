@@ -15,7 +15,9 @@
   "uom",
   "column_break_pymm",
   "rate",
-  "amount"
+  "amount",
+  "section_break_tozx",
+  "description"
  ],
  "fields": [
   {
@@ -88,13 +90,22 @@
    "label": "Target Warehouse",
    "options": "Warehouse",
    "reqd": 1
+  },
+  {
+   "fieldname": "section_break_tozx",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-06-22 03:11:00.667055",
+ "modified": "2025-06-27 01:13:26.296430",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Cash Challan Receipt Item",

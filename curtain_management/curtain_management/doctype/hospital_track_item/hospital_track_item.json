@@ -17,12 +17,22 @@
   "column_break_jkpn",
   "teesh_pcs",
   "height_teesh",
+  "extra_teesh",
+  "extra_teesh_qty",
+  "price_section",
+  "fabric_rate",
+  "column_break_ekye",
+  "track_rate",
+  "column_break_gawf",
+  "extra_teesh_rate",
   "accessories_section",
+  "hospital_track",
   "teesh",
   "teesh_screws",
   "ring",
   "hospital_track_locks",
   "column_break_mebm",
+  "hospital_track_qty",
   "teesh_qty",
   "teesh_screws_qty",
   "ring_qty",
@@ -42,6 +52,7 @@
  ],
  "fields": [
   {
+   "columns": 1,
    "fieldname": "type",
    "fieldtype": "Link",
    "in_list_view": 1,
@@ -246,13 +257,78 @@
    "in_list_view": 1,
    "label": "Teesh Pcs",
    "precision": "2"
+  },
+  {
+   "fieldname": "extra_teesh_qty",
+   "fieldtype": "Float",
+   "label": "Extra Teesh QTY",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "extra_teesh",
+   "fieldtype": "Link",
+   "label": "Extra Teesh",
+   "options": "Item"
+  },
+  {
+   "fieldname": "hospital_track",
+   "fieldtype": "Link",
+   "label": "Hospital Track",
+   "options": "Item"
+  },
+  {
+   "fieldname": "hospital_track_qty",
+   "fieldtype": "Float",
+   "label": "Hospital Track QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "price_section",
+   "fieldtype": "Section Break",
+   "label": "Price"
+  },
+  {
+   "columns": 1,
+   "fieldname": "fabric_rate",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Fabric Rate",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_ekye",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "track_rate",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Track Rate",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_gawf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "extra_teesh_rate",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Extra Teesh Rate",
+   "non_negative": 1,
+   "precision": "2"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-06-25 01:26:50.140759",
+ "modified": "2025-06-27 02:06:19.278495",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Hospital Track Item",
