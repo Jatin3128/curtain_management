@@ -39,7 +39,8 @@ class HospitalTrack(Document):
 				doc.append("finish_goods", {
 					"finish_goods": item.type,
 					"qty": (width) / 100,
-					"uom": frappe.get_value("Item", item.type, "stock_uom")
+					"uom": frappe.get_value("Item", item.type, "stock_uom"),
+					"amount": (item.fabric_rate or 0) + (item.track_rate or 0) + (item.extra_teesh_rate or 0)
 				})
 	def before_submit(self):
 		try:
