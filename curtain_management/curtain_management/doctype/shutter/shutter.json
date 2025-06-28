@@ -1,6 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "format:SH-{customer}-{#####}",
  "creation": "2025-04-10 00:38:34.519913",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -20,9 +21,11 @@
   "total_square_meter",
   "amended_from",
   "section_break_prnp",
+  "item_calculations",
   "items",
   "finish_goods",
-  "bom_items"
+  "bom_items",
+  "comments"
  ],
  "fields": [
   {
@@ -134,15 +137,27 @@
    "label": "BOM Items",
    "options": "Accessory Item",
    "read_only": 1
+  },
+  {
+   "fieldname": "comments",
+   "fieldtype": "Small Text",
+   "label": "Comments"
+  },
+  {
+   "fieldname": "item_calculations",
+   "fieldtype": "Select",
+   "label": "Item Calculations",
+   "options": "Product Wise\nLine Item Wise"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-04-29 16:44:46.990572",
+ "modified": "2025-06-29 00:53:57.158166",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Shutter",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {
@@ -172,6 +187,7 @@
    "write": 1
   }
  ],
+ "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": []

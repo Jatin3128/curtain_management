@@ -50,22 +50,24 @@ frappe.ui.form.on("Shutter Item", {
 async function calculate_row(row, frm) {
     row.box_size = getValueByHeight(row.height);
     row.box_width = row.width - 1;
+    row.box_qty = row.box_width
     row.slats_pcs = Math.round((row.height / row.slat_size-2)*row.qty);
     row.slats_width = row.width - 8;
     row.gc_qty = 2*row.qty;
     row.gc_height = row.height - row.box_size;
     row.oct_qty = (row.width - 9)*row.qty;
+    row.shutter_pipe_qty = row.oct_qty
     row.box = `Box ${row.box_size} CM`;
     row.box_cover = `Box Cover ${row.box_size}`;
     row.slats_qty = row.slats_pcs*row.slats_width;
     row.last_slat_qty = row.qty*(row.slats_width-8);
-    // row.slat_lock_qty = need better undertsanding of this
-    // make it even but with the same unber of slats_pcs
-    row.channel_qty = row.gc_qty*row.gc_height;
-    row.channel_base_qty = row.qty*2;
-    row.channel_brush_qty = row.gc_height*(4*row.qty)/100;
-    row.pipe_lock_qty = Math.round((row.width/50)+row.qty);
-
+    row.slat_lock_qty = row.slats_pcs % 2 === 0 ? row.slats_pcs : row.slats_pcs + 1;
+    row.channel_qty = row.gc_qty * row.gc_height;
+    row.channel_base_qty = row.qty * 2;
+    row.channel_brush_qty = row.gc_height * (4 * row.qty) / 100;
+    row.pipe_lock_qty = Math.round((row.width / 50) + row.qty);
+    row.last_slat_brush_qty = row.width * row.qty
+    await calculate_row_for_type(row, frm); 
 
     frm.refresh_field('items');
 
@@ -90,7 +92,13 @@ function getValueByHeight(height) {
     }
   }
   async function calculate_row_for_type(row, frm) {
+    row.bracket_of_pipe_qty = 0;
+    row.motor_cylinder_qty = 0
+    row.manual_cylinder_qty = 0
+    row.manual_machine_qty = 0
+    row.handle_machine_qty = 0
     if (row.type == "Remote" || row.type == "Switch" || row.type == "Receiver") {
+      console.log("Remote or Switch or Receiver")
       row.bracket_of_pipe_qty = row.qty;
       row.motor_cylinder_qty = row.qty;
       row.manual_cylinder_qty = 0
@@ -98,6 +106,7 @@ function getValueByHeight(height) {
       row.handle_machine_qty = 0
     }
     if (row.type == "Manual"){
+      console.log("Manual")
       row.bracket_of_pipe_qty = 0;
       row.motor_cylinder_qty = 0;
       row.handle_machine_qty = 0;
@@ -106,16 +115,11 @@ function getValueByHeight(height) {
       
     }
     if(row.type == "Handle"){
+      console.log("Handle")
       row.handle_machine_qty = row.qty;
       row.manual_machine_qty = 0
       row.manual_cylinder_qty = 1;
     }
-    else{
-      row.bracket_of_pipe_qty = 0;
-      row.motor_cylinder_qty = 0
-      row.manual_cylinder_qty = 0
-      row.manual_machine_qty = 0
-      row.handle_machine_qty = 0
-    }
+    
     frm.refresh_field('items');
   }

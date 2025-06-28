@@ -62,13 +62,15 @@
   "box_cover",
   "motor_cylinder",
   "handle_machine",
+  "last_slat_brush",
   "column_break_klzt",
   "channel_qty_copy",
   "channel_base_qty",
   "channel_brush_qty",
   "box_cover_qty",
   "motor_cylinder_qty",
-  "handle_machine_qty"
+  "handle_machine_qty",
+  "last_slat_brush_qty"
  ],
  "fields": [
   {
@@ -137,6 +139,7 @@
    "options": "Item"
   },
   {
+   "default": "Shutter Pipe",
    "fieldname": "oct",
    "fieldtype": "Link",
    "label": "OCT",
@@ -263,6 +266,7 @@
    "options": "Item"
   },
   {
+   "default": "Shutter Pipe",
    "fieldname": "shutter_pipe",
    "fieldtype": "Link",
    "label": "Shutter Pipe",
@@ -308,6 +312,7 @@
    "fieldtype": "Column Break"
   },
   {
+   "default": "Channel",
    "fieldname": "channel",
    "fieldtype": "Link",
    "label": "Channel",
@@ -447,17 +452,31 @@
    "fieldtype": "Float",
    "label": "Motor QTY",
    "precision": "2"
+  },
+  {
+   "default": "Last Slat Brush",
+   "fieldname": "last_slat_brush",
+   "fieldtype": "Link",
+   "label": "Last Slat Brush",
+   "options": "Item"
+  },
+  {
+   "fieldname": "last_slat_brush_qty",
+   "fieldtype": "Float",
+   "label": "Last Slat Brush QTY",
+   "precision": "2"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-04-20 06:17:45.617877",
+ "modified": "2025-06-29 01:29:42.471991",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Shutter Item",
  "owner": "Administrator",
  "permissions": [],
+ "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": []

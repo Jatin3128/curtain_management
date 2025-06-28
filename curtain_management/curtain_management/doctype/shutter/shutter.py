@@ -28,6 +28,8 @@ class Shutter(Document):
 			doc.bom_items = []
 			print(bom_items, "this is bom item")
 			for item in bom_items:
+				if item.get("qty") <= 0:
+					continue
 				doc.append("bom_items", {
 					"finish_good": "Shutter",
 					"item_code": item.get("item_code"),

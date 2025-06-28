@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "format:CR-{customer}-{MM}-{####}",
+ "autoname": "format:HT-{customer}-{MM}-{####}",
  "creation": "2025-06-23 22:29:27.393005",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -29,7 +29,6 @@
   "items",
   "finish_goods",
   "section_break_gdrk",
-  "calculation",
   "bom_items",
   "section_break_tlfb",
   "comments"
@@ -167,13 +166,6 @@
    "fieldtype": "Section Break"
   },
   {
-   "fieldname": "calculation",
-   "fieldtype": "Table",
-   "label": "Calculation",
-   "options": "Curtain Roll Calculations",
-   "width": "150px"
-  },
-  {
    "fieldname": "bom_items",
    "fieldtype": "Table",
    "label": "BOM Items",
@@ -205,7 +197,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-06-24 03:35:01.720042",
+ "modified": "2025-06-29 00:47:30.838274",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Hospital Track",
