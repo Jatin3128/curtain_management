@@ -138,6 +138,30 @@ frappe.ui.form.on("Hospital Track", {
                
         }
 	},
+    async item_calculations(frm){
+        
+        if (frm.doc.items && frm.doc.items.length > 0) {
+            for (let row of frm.doc.items) {
+                console.log("inside the line item wise ")
+                if (frm.doc.item_calculations == "Line Item Wise") {
+                    row.teesh_qty = row.teesh_pcs * row.height_teesh / 100;
+                    row.extra_teesh_qty = 0;
+                    
+                }
+                if (frm.doc.item_calculations == "Product Wise") {
+                    if (row.height_teesh <= 100) {
+                        row.teesh_qty = (row.teesh_pcs * row.height_teesh) / 100;
+                        row.extra_teesh_qty = 0;
+                    } else {
+                        row.extra_teesh = row.teesh
+                        row.teesh_qty = (row.teesh_pcs) * row.qty;
+                        row.extra_teesh_qty = ((((row.height_teesh - 100) * row.teesh_pcs) / 100) * row.qty);
+                    }
+                }
+            }
+            frm.refresh_field('items');
+        }
+    }
 });
 frappe.ui.form.on("Hospital Track Item", {
 	async items_add(frm, cdt, cdn) {
@@ -273,12 +297,17 @@ async function calculate_accessories(frm, cdt, cdn) {
         row.teesh_screws_qty = (row.teesh_pcs)*row.qty;
         row.hospital_track_locks_qty = (2*row.qty);
         row.flange_qty = (row.teesh_pcs)*row.qty;
-        if (row.height_teesh <= 100) {
+        if(frm.doc.item_calculations == "Product Wise"){
+                if (row.height_teesh <= 100) {
+                row.teesh_qty = ((row.teesh_pcs * row.height_teesh) / 100)*row.qty;
+            } else {
+                row.teesh_qty = (row.teesh_pcs)*row.qty;
+                row.extra_teesh = row.teesh;
+                row.extra_teesh_qty = ((((row.height_teesh - 100) * row.teesh_pcs) / 100)*row.qty);
+            }
+        }
+        else {
             row.teesh_qty = ((row.teesh_pcs * row.height_teesh) / 100)*row.qty;
-        } else {
-            row.teesh_qty = (row.teesh_pcs)*row.qty;
-            row.extra_teesh = row.teesh;
-            row.extra_teesh_qty = ((((row.height_teesh - 100) * row.teesh_pcs) / 100)*row.qty);
         }
     } else if (type == "hospital curtain with track") {
         // All accessories including fabric and ring
@@ -290,12 +319,17 @@ async function calculate_accessories(frm, cdt, cdn) {
         row.ring_qty = Math.ceil((row_width / 15)*row.qty);
         row.hospital_track_locks_qty = (2*row.qty);
         row.flange_qty = (row.teesh_pcs)*row.qty;
-        if (row.height_teesh <= 100) {
+        if(frm.doc.item_calculations == "Product Wise"){
+                if (row.height_teesh <= 100) {
+                row.teesh_qty = ((row.teesh_pcs * row.height_teesh) / 100)*row.qty;
+            } else {
+                row.teesh_qty = (row.teesh_pcs)*row.qty;
+                row.extra_teesh = row.teesh;
+                row.extra_teesh_qty = ((((row.height_teesh - 100) * row.teesh_pcs) / 100)*row.qty);
+            }
+        }
+        else {
             row.teesh_qty = ((row.teesh_pcs * row.height_teesh) / 100)*row.qty;
-        } else {
-            row.teesh_qty = (row.teesh_pcs)*row.qty;
-            row.extra_teesh = row.teesh;
-            row.extra_teesh_qty = ((((row.height_teesh - 100) * row.teesh_pcs) / 100)*row.qty);
         }
     }
     if(row.width_middle && row.width_left && row.width_right){
