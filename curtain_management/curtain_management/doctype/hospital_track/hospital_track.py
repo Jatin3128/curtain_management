@@ -7,41 +7,45 @@ from frappe.model.document import Document
 
 class HospitalTrack(Document):
 	def before_save(self):
-		doc = self
-		doc.finish_goods = []
-		for item in doc.items:
-			width = (item.get('width_left') or 0 )+ (item.get('width_right') or 0 )+ (item.get('width_middle') or 0)
-			if doc.item_calculations == "Product Wise":
-				existing_item = next((d for d in doc.finish_goods if d.get("finish_goods") == item.type), None)
-				if item.extra_teesh and item.get("extra_teesh_qty") > 0:
-					# Accumulate extra_teesh qty for each item type
-					existing_teesh = next((d for d in doc.finish_goods if d.get("finish_goods") == item.extra_teesh), None)
-					if existing_teesh:
-						existing_teesh.qty += item.extra_teesh_qty
+		try:
+			doc = self
+			doc.finish_goods = []
+			for item in doc.items:
+				width = (item.get('width_left') or 0 )+ (item.get('width_right') or 0 )+ (item.get('width_middle') or 0)
+				if doc.item_calculations == "Product Wise":
+					existing_item = next((d for d in doc.finish_goods if d.get("finish_goods") == item.type), None)
+					if item.extra_teesh and item.get("extra_teesh_qty") > 0:
+						# Accumulate extra_teesh qty for each item type
+						existing_teesh = next((d for d in doc.finish_goods if d.get("finish_goods") == item.extra_teesh), None)
+						if existing_teesh:
+							existing_teesh.qty += item.extra_teesh_qty
+						else:
+							item_doc = frappe.get_doc("Item", item.extra_teesh)
+							doc.append("finish_goods", {
+								"finish_goods": item.extra_teesh,
+								"qty": item.extra_teesh_qty,
+								"uom": item_doc.stock_uom
+							})
+
+					if existing_item:
+						existing_item.qty += (((item.get('width_left') or 0 )+ (item.get('width_right') or 0 )+ (item.get('width_middle') or 0) / 100) * item.qty)
 					else:
-						item_doc = frappe.get_doc("Item", item.extra_teesh)
+						item_doc = frappe.get_doc("Item", item.type)
 						doc.append("finish_goods", {
-							"finish_goods": item.extra_teesh,
-							"qty": item.extra_teesh_qty,
+							"finish_goods": item.type,
+							"qty": ((width/ 100) * item.qty),
 							"uom": item_doc.stock_uom
 						})
-
-				if existing_item:
-					existing_item.qty += (((item.get('width_left') or 0 )+ (item.get('width_right') or 0 )+ (item.get('width_middle') or 0) / 100) * item.qty)
-				else:
-					item_doc = frappe.get_doc("Item", item.type)
+				elif doc.item_calculations == "Line Item Wise":
 					doc.append("finish_goods", {
 						"finish_goods": item.type,
-						"qty": ((width/ 100) * item.qty),
-						"uom": item_doc.stock_uom
+						"qty": (width) / 100,
+						"uom": frappe.get_value("Item", item.type, "stock_uom"),
+						"amount": (item.fabric_amount or 0) + (item.track_amount or 0) + (item.extra_teesh_amount or 0)
 					})
-			elif doc.item_calculations == "Line Item Wise":
-				doc.append("finish_goods", {
-					"finish_goods": item.type,
-					"qty": (width) / 100,
-					"uom": frappe.get_value("Item", item.type, "stock_uom"),
-					"amount": (item.fabric_amount or 0) + (item.track_amount or 0) + (item.extra_teesh_amount or 0)
-				})
+		except Exception as e:
+			frappe.log_error(frappe.get_traceback(), "Error in before_save of HospitalTrack")
+			raise e
 	def before_submit(self):
 		try:
 			doc = self

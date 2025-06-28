@@ -259,7 +259,6 @@ async function calculate_accessories(frm, cdt, cdn) {
     row.hospital_track_locks_qty = 0;
     row.flange_qty = 0;
     row.teesh_qty = 0;
-    row.extra_teesh = 0;
     row.extra_teesh_qty = 0;
 
     if (type == "hospital curtain") {
