@@ -27,12 +27,12 @@ class HospitalTrack(Document):
 						})
 
 				if existing_item:
-					existing_item.qty += (item.get('width_left') or 0 )+ (item.get('width_right') or 0 )+ (item.get('width_middle') or 0) / 100
+					existing_item.qty += (((item.get('width_left') or 0 )+ (item.get('width_right') or 0 )+ (item.get('width_middle') or 0) / 100) * item.qty)
 				else:
 					item_doc = frappe.get_doc("Item", item.type)
 					doc.append("finish_goods", {
 						"finish_goods": item.type,
-						"qty": (width) / 100,
+						"qty": ((width/ 100) * item.qty),
 						"uom": item_doc.stock_uom
 					})
 			elif doc.item_calculations == "Line Item Wise":
@@ -59,6 +59,7 @@ class HospitalTrack(Document):
 						bom_items.append({"finish_good": item.get("type"), "item_code": item.get(row.item_key), "qty": qty})
 			doc.bom_items = []
 			for item in bom_items:
+				if item.get("qty")== 0:continue
 				doc.append("bom_items", {
 					"finish_good": item.get("finish_good"),
 					"item_code": item.get("item_code"),

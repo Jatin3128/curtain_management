@@ -152,6 +152,48 @@ frappe.ui.form.on("Hospital Track Item", {
             }
         }
     },
+    type: async function(frm, cdt, cdn){
+        let row = frappe.get_doc(cdt, cdn);
+        calculate_accessories(frm , cdt, cdn);
+        console.log(row.name)
+        let grid_row = frm.fields_dict.items.grid.grid_rows_by_docname[row.name];
+        if (grid_row) {
+            if (row.type.toLowerCase() == "hospital curtain") {
+               
+                grid_row.toggle_editable("teesh_pcs", false);
+                grid_row.toggle_reqd("teesh_pcs", false);
+                grid_row.toggle_editable("height_teesh", false);
+                grid_row.toggle_reqd("height_teesh", false);
+                grid_row.toggle_editable("track_rate", false);
+                grid_row.toggle_reqd("track_rate", false);
+                grid_row.toggle_editable("fabric_rate", true);
+                grid_row.toggle_reqd("fabric_rate", true);
+
+                row.teesh_pcs = 0;
+                row.height_teesh = 0;
+                row.runner_qty = 0;
+                row.extra_teesh_qty = 0;
+                row.track_rate = 0;
+                
+
+            } else  {
+                
+                grid_row.toggle_editable("teesh_pcs", true);
+                grid_row.toggle_reqd("teesh_pcs", true);
+                grid_row.toggle_editable("height_teesh", true);
+                grid_row.toggle_reqd("height_teesh", true);
+                grid_row.toggle_editable("track_rate", true);
+                grid_row.toggle_reqd("track_rate", true);
+                grid_row.toggle_editable("fabric_rate", false);
+                grid_row.toggle_reqd("fabric_rate", false);
+
+                
+            }
+            grid_row.refresh();  
+        } 
+    
+
+    },
     async width_right(frm, cdt, cdn) {
         await calculate_accessories(frm, cdt, cdn);
     },
@@ -166,6 +208,28 @@ frappe.ui.form.on("Hospital Track Item", {
     },
     async height_teesh(frm, cdt, cdn) {
         await calculate_accessories(frm, cdt, cdn);
+    },
+    async fabric_rate(frm, cdt, cdn) {
+        let row = locals[cdt][cdn];
+        row.fabric_amount = row.fabric_qty*row.fabric_rate
+        if (row.type && row.type.toLowerCase() == "hospital curtain") {
+            row.track_rate = 0;
+            row.track_amount = 0;
+        } else {
+            row.track_amount = row.hospital_track_qty*row.track_rate;
+        }
+        frm.refresh_field('items');
+    },
+    async track_rate(frm, cdt, cdn) {
+        let row = locals[cdt][cdn];
+        row.track_amount = row.hospital_track_qty*row.track_rate;
+        if (row.type && row.type.toLowerCase() == "hospital track") {
+            row.fabric_rate = 0;
+            row.fabric_amount = 0;
+        } else {
+            row.fabric_amount = row.fabric_qty*row.fabric_rate;
+        }
+        frm.refresh_field('items');
     }
 });
 
@@ -200,39 +264,39 @@ async function calculate_accessories(frm, cdt, cdn) {
 
     if (type == "hospital curtain") {
         // Only fabric and ring
-        row.fabric_qty = (row_width + (row_width * 0.20)) / 100; // 20% extra
-        row.ring_qty = Math.ceil(row_width / 15);
+        row.fabric_qty = ((row_width + (row_width * 0.20)) / 100)*row.qty; // 20% extra
+        row.ring_qty = Math.ceil(row_width / 15)*row.qty; // 15 cm per ring
     } else if (type == "hospital track") {
         // All except fabric and ring
-        row.runner_qty = Math.round((row_width / 100) * 10);
-        row.hospital_track_qty = row_width / 100;
-        row.teesh_neck_qty = row.teesh_pcs;
-        row.teesh_screws_qty = row.teesh_pcs;
-        row.hospital_track_locks_qty = 2;
-        row.flange_qty = row.teesh_pcs;
+        row.runner_qty = Math.round(((row_width / 100) * 10)*row.qty); // 10 runners per meter
+        row.hospital_track_qty = ((row_width / 100)*row.qty); // 1 track per meter
+        row.teesh_neck_qty = (row.teesh_pcs)*row.qty;
+        row.teesh_screws_qty = (row.teesh_pcs)*row.qty;
+        row.hospital_track_locks_qty = (2*row.qty);
+        row.flange_qty = (row.teesh_pcs)*row.qty;
         if (row.height_teesh <= 100) {
-            row.teesh_qty = (row.teesh_pcs * row.height_teesh) / 100;
+            row.teesh_qty = ((row.teesh_pcs * row.height_teesh) / 100)*row.qty;
         } else {
-            row.teesh_qty = row.teesh_pcs;
+            row.teesh_qty = (row.teesh_pcs)*row.qty;
             row.extra_teesh = row.teesh;
-            row.extra_teesh_qty = ((row.height_teesh - 100) * row.teesh_pcs) / 100;
+            row.extra_teesh_qty = ((((row.height_teesh - 100) * row.teesh_pcs) / 100)*row.qty);
         }
     } else if (type == "hospital curtain with track") {
         // All accessories including fabric and ring
-        row.runner_qty = Math.round((row_width / 100) * 10);
-        row.hospital_track_qty = row_width / 100;
-        row.teesh_neck_qty = row.teesh_pcs;
-        row.teesh_screws_qty = row.teesh_pcs;
-        row.fabric_qty = (row_width + (row_width * 0.20)) / 100;
-        row.ring_qty = Math.ceil(row_width / 15);
-        row.hospital_track_locks_qty = 2;
-        row.flange_qty = row.teesh_pcs;
+        row.runner_qty = Math.round(((row_width / 100) * 10)*row.qty);
+        row.hospital_track_qty = ((row_width / 100)*row.qty);
+        row.teesh_neck_qty = (row.teesh_pcs)*row.qty;
+        row.teesh_screws_qty = (row.teesh_pcs)*row.qty;
+        row.fabric_qty = ((row_width + (row_width * 0.20)) / 100)*row.qty;
+        row.ring_qty = Math.ceil((row_width / 15)*row.qty);
+        row.hospital_track_locks_qty = (2*row.qty);
+        row.flange_qty = (row.teesh_pcs)*row.qty;
         if (row.height_teesh <= 100) {
-            row.teesh_qty = (row.teesh_pcs * row.height_teesh) / 100;
+            row.teesh_qty = ((row.teesh_pcs * row.height_teesh) / 100)*row.qty;
         } else {
-            row.teesh_qty = row.teesh_pcs;
+            row.teesh_qty = (row.teesh_pcs)*row.qty;
             row.extra_teesh = row.teesh;
-            row.extra_teesh_qty = ((row.height_teesh - 100) * row.teesh_pcs) / 100;
+            row.extra_teesh_qty = ((((row.height_teesh - 100) * row.teesh_pcs) / 100)*row.qty);
         }
     }
     if(row.width_middle && row.width_left && row.width_right){

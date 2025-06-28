@@ -9,6 +9,7 @@
   "type",
   "column_break_rpud",
   "location",
+  "qty",
   "column_break_vghh",
   "width_right",
   "width_middle",
@@ -21,10 +22,13 @@
   "extra_teesh_qty",
   "price_section",
   "fabric_rate",
+  "fabric_amount",
   "column_break_ekye",
   "track_rate",
+  "track_amount",
   "column_break_gawf",
   "extra_teesh_rate",
+  "extra_teesh_amount",
   "accessories_section",
   "hospital_track",
   "teesh",
@@ -232,7 +236,6 @@
    "precision": "2"
   },
   {
-   "default": "1",
    "fieldname": "hospital_track_jointer_qty",
    "fieldtype": "Float",
    "label": "Hospital Track Jointer QTY",
@@ -322,13 +325,50 @@
    "label": "Extra Teesh Rate",
    "non_negative": 1,
    "precision": "2"
+  },
+  {
+   "columns": 1,
+   "default": "1",
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "QTY",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "fabric_amount",
+   "fieldtype": "Float",
+   "label": "Fabric Amount",
+   "non_negative": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "track_amount",
+   "fieldtype": "Float",
+   "label": "Track Amount",
+   "non_negative": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "extra_teesh_amount",
+   "fieldtype": "Float",
+   "label": "Extra Teesh Amount",
+   "non_negative": 1,
+   "precision": "2",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-06-27 02:06:19.278495",
+ "modified": "2025-06-28 16:08:59.485582",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Hospital Track Item",
