@@ -26,16 +26,26 @@ class HospitalTrack(Document):
 								"qty": item.extra_teesh_qty,
 								"uom": item_doc.stock_uom
 							})
-
-					if existing_item:
-						existing_item.qty += (((item.get('width_left') or 0 )+ (item.get('width_right') or 0 )+ (item.get('width_middle') or 0) / 100) * item.qty)
+					if item.type == "Hospital Curtain":
+						if existing_item:
+							existing_item.qty += (item.fabric_qty * item.qty)
+						else:
+							item_doc = frappe.get_doc("Item", item.type)
+							doc.append("finish_goods", {
+								"finish_goods": item.type,
+								"qty": (item.fabric_qty * item.qty),
+								"uom": item_doc.stock_uom
+							})
 					else:
-						item_doc = frappe.get_doc("Item", item.type)
-						doc.append("finish_goods", {
-							"finish_goods": item.type,
-							"qty": ((width/ 100) * item.qty),
-							"uom": item_doc.stock_uom
-						})
+						if existing_item:
+							existing_item.qty += (((item.get('width_left') or 0 )+ (item.get('width_right') or 0 )+ (item.get('width_middle') or 0) / 100) * item.qty)
+						else:
+							item_doc = frappe.get_doc("Item", item.type)
+							doc.append("finish_goods", {
+								"finish_goods": item.type,
+								"qty": ((width/ 100) * item.qty),
+								"uom": item_doc.stock_uom
+							})
 				elif doc.item_calculations == "Line Item Wise":
 					doc.append("finish_goods", {
 						"finish_goods": item.type,
