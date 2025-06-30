@@ -17,10 +17,13 @@
   "type",
   "column_break_ypsg",
   "motor",
+  "remote",
   "column_break_road",
   "motor_qty",
+  "remote_qty",
   "column_break_pkjz",
   "slat_size",
+  "slat_weight",
   "accessories_section",
   "slats",
   "gc",
@@ -44,37 +47,61 @@
   "slat_lock",
   "shutter_pipe",
   "pipe_lock",
-  "bracket_of_pipe",
-  "manual_cylinder",
-  "manual_machine",
   "column_break_kqdc",
   "last_slat_qty",
   "slat_lock_qty",
   "shutter_pipe_qty",
   "pipe_lock_qty",
-  "bracket_of_pipe_qty",
-  "manual_cylinder_qty",
-  "manual_machine_qty",
   "column_break_ouwl",
   "channel",
   "channel_base",
   "channel_brush",
   "box_cover",
-  "motor_cylinder",
-  "handle_machine",
   "last_slat_brush",
   "column_break_klzt",
   "channel_qty_copy",
   "channel_base_qty",
   "channel_brush_qty",
   "box_cover_qty",
-  "motor_cylinder_qty",
+  "last_slat_brush_qty",
+  "manual_accessories_section",
+  "handle_machine",
+  "handle_shutter",
+  "stopper_shutter",
+  "machine_tape_shutter",
+  "tape_shutter",
+  "column_break_rifm",
   "handle_machine_qty",
-  "last_slat_brush_qty"
+  "handle_shutter_qty",
+  "stopper_shutter_qty",
+  "machine_tape_shutter_qty",
+  "tape_shutter_qty",
+  "column_break_psyi",
+  "manual_cylinder",
+  "cylinder_square_plastic",
+  "handle_clip_shutter",
+  "bearing_big_42mm",
+  "base_tape_shutter",
+  "column_break_dppc",
+  "manual_cylinder_qty",
+  "cylinder_square_plastic_qty",
+  "handle_clip_shutter_qty",
+  "bearing_big_42mm_qty",
+  "base_tape_shutter_qty",
+  "motorised_accessories_section",
+  "bracket_of_pipe",
+  "bearing_big_6cm",
+  "column_break_rquz",
+  "bracket_of_pipe_qty",
+  "bearing_big_6cm_qty",
+  "column_break_bjrt",
+  "cylinder_adjustable_6cm",
+  "column_break_nijc",
+  "cylinder_adjustable_6cm_qty"
  ],
  "fields": [
   {
-   "columns": 3,
+   "columns": 2,
    "fieldname": "place",
    "fieldtype": "Data",
    "in_list_view": 1,
@@ -208,7 +235,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Type",
-   "options": "Remote\nSwitch\nHandle\nManual\nReceiver"
+   "options": "Remote\nSwitch\nHandle\nTape\nReceiver"
   },
   {
    "fieldname": "column_break_ypsg",
@@ -384,43 +411,11 @@
    "options": "Item"
   },
   {
-   "default": "Manual Machine",
-   "fieldname": "manual_machine",
-   "fieldtype": "Link",
-   "label": "Manual Machine",
-   "options": "Item"
-  },
-  {
-   "fieldname": "manual_cylinder_qty",
-   "fieldtype": "Float",
-   "label": "Manual Cylinder QTY",
-   "precision": "2"
-  },
-  {
-   "fieldname": "manual_machine_qty",
-   "fieldtype": "Float",
-   "label": "Manual Machine QTY",
-   "precision": "2"
-  },
-  {
-   "default": "Motor Cylinder",
-   "fieldname": "motor_cylinder",
-   "fieldtype": "Link",
-   "label": "Motor Cylinder",
-   "options": "Item"
-  },
-  {
    "default": "Handle Machine",
    "fieldname": "handle_machine",
    "fieldtype": "Link",
    "label": "Handle Machine",
    "options": "Item"
-  },
-  {
-   "fieldname": "motor_cylinder_qty",
-   "fieldtype": "Float",
-   "label": "Motor Cylinder QTY",
-   "precision": "2"
   },
   {
    "fieldname": "handle_machine_qty",
@@ -465,12 +460,206 @@
    "fieldtype": "Float",
    "label": "Last Slat Brush QTY",
    "precision": "2"
+  },
+  {
+   "columns": 1,
+   "fieldname": "remote",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Remote",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Remote\"]]",
+   "options": "Item"
+  },
+  {
+   "fieldname": "remote_qty",
+   "fieldtype": "Float",
+   "label": "Remote QTY",
+   "precision": "2"
+  },
+  {
+   "columns": 1,
+   "fieldname": "slat_weight",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Slat Weight",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "manual_accessories_section",
+   "fieldtype": "Section Break",
+   "label": "Manual Accessories"
+  },
+  {
+   "fieldname": "column_break_rifm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_psyi",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Cylinder Square Plastic",
+   "fieldname": "cylinder_square_plastic",
+   "fieldtype": "Link",
+   "label": "Cylinder Square Plastic",
+   "options": "Item"
+  },
+  {
+   "fieldname": "column_break_dppc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cylinder_square_plastic_qty",
+   "fieldtype": "Float",
+   "label": "Cylinder Square Plastic QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "motorised_accessories_section",
+   "fieldtype": "Section Break",
+   "label": "Motorised Accessories "
+  },
+  {
+   "fieldname": "column_break_rquz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_bjrt",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_nijc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Handle Shutter",
+   "fieldname": "handle_shutter",
+   "fieldtype": "Link",
+   "label": "Handle Shutter",
+   "options": "Item"
+  },
+  {
+   "fieldname": "handle_shutter_qty",
+   "fieldtype": "Float",
+   "label": "Handle Shutter QTY",
+   "precision": "2"
+  },
+  {
+   "default": "Handle Clip Shutter",
+   "fieldname": "handle_clip_shutter",
+   "fieldtype": "Link",
+   "label": "Handle Clip Shutter",
+   "options": "Item"
+  },
+  {
+   "fieldname": "handle_clip_shutter_qty",
+   "fieldtype": "Float",
+   "label": "Handle Clip Shutter QTY",
+   "precision": "2"
+  },
+  {
+   "default": "Stopper Shutter",
+   "fieldname": "stopper_shutter",
+   "fieldtype": "Link",
+   "label": "Stopper Shutter",
+   "options": "Item"
+  },
+  {
+   "fieldname": "stopper_shutter_qty",
+   "fieldtype": "Float",
+   "label": "Stopper Shutter QTY",
+   "precision": "2"
+  },
+  {
+   "default": "Bearing Big 42MM",
+   "fieldname": "bearing_big_42mm",
+   "fieldtype": "Link",
+   "label": "Bearing Big 42MM",
+   "options": "Item"
+  },
+  {
+   "fieldname": "bearing_big_42mm_qty",
+   "fieldtype": "Float",
+   "label": "Bearing Big 42MM QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "manual_cylinder_qty",
+   "fieldtype": "Float",
+   "label": "Manual Cylinder QTY",
+   "precision": "2"
+  },
+  {
+   "default": "Machine Tape Shutter",
+   "fieldname": "machine_tape_shutter",
+   "fieldtype": "Link",
+   "label": "Machine Tape Shutter",
+   "options": "Item"
+  },
+  {
+   "fieldname": "machine_tape_shutter_qty",
+   "fieldtype": "Float",
+   "label": "Machine Tape Shutter QTY",
+   "precision": "2"
+  },
+  {
+   "default": "Base Tape Shutter",
+   "fieldname": "base_tape_shutter",
+   "fieldtype": "Link",
+   "label": "Base Tape Shutter",
+   "options": "Item"
+  },
+  {
+   "fieldname": "base_tape_shutter_qty",
+   "fieldtype": "Float",
+   "label": "Base Tape Shutter QTY",
+   "precision": "2"
+  },
+  {
+   "default": "Tape Shutter",
+   "fieldname": "tape_shutter",
+   "fieldtype": "Link",
+   "label": "Tape Shutter",
+   "options": "Item"
+  },
+  {
+   "fieldname": "tape_shutter_qty",
+   "fieldtype": "Float",
+   "label": "Tape Shutter QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "cylinder_adjustable_6cm_qty",
+   "fieldtype": "Float",
+   "label": "Cylinder Adjustable 6CM QTY",
+   "precision": "2"
+  },
+  {
+   "default": "Cylinder Adjustable 6CM",
+   "fieldname": "cylinder_adjustable_6cm",
+   "fieldtype": "Link",
+   "label": "Cylinder Adjustable 6CM",
+   "options": "Item"
+  },
+  {
+   "default": "Bearing Big 6CM",
+   "fieldname": "bearing_big_6cm",
+   "fieldtype": "Link",
+   "label": "Bearing Big 6CM",
+   "options": "Item"
+  },
+  {
+   "fieldname": "bearing_big_6cm_qty",
+   "fieldtype": "Float",
+   "label": "Bearing  Big 6CM QTY",
+   "precision": "2"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-06-29 01:29:42.471991",
+ "modified": "2025-06-30 02:53:44.622915",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Shutter Item",

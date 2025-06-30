@@ -1,0 +1,735 @@
+[
+ {
+  "add_remote_motor_and_print_in_curtain_roll": 1,
+  "american_curtain_finish_goods": [
+   {
+    "item_code": "Fabric",
+    "parent": "Curtain Management Settings",
+    "parentfield": "american_curtain_finish_goods",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Sheer",
+    "parent": "Curtain Management Settings",
+    "parentfield": "american_curtain_finish_goods",
+    "parenttype": "Curtain Management Settings"
+   }
+  ],
+  "auth_key": null,
+  "auth_secret": "**************",
+  "curtain_roll_finish_goods": [
+   {
+    "item_code": "Curtain Roll",
+    "parent": "Curtain Management Settings",
+    "parentfield": "curtain_roll_finish_goods",
+    "parenttype": "Curtain Management Settings"
+   }
+  ],
+  "docstatus": 0,
+  "doctype": "Curtain Management Settings",
+  "enable_line_item_calculations": 1,
+  "hospital_track_finish_goods": [
+   {
+    "item_code": "Hospital Curtain",
+    "parent": "Curtain Management Settings",
+    "parentfield": "hospital_track_finish_goods",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Hospital Track",
+    "parent": "Curtain Management Settings",
+    "parentfield": "hospital_track_finish_goods",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Hospital Curtain with Track",
+    "parent": "Curtain Management Settings",
+    "parentfield": "hospital_track_finish_goods",
+    "parenttype": "Curtain Management Settings"
+   }
+  ],
+  "item_map_american_curtain": [],
+  "item_map_cr": [],
+  "item_map_curtain_roll": [
+   {
+    "item_code": "Pipe 45",
+    "item_key": "pipe_45",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Pipe 38",
+    "item_key": "pipe_38",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Pipe 50",
+    "item_key": "pipe_50",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Machine 45",
+    "item_key": "machine_45",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Machine 38",
+    "item_key": "machine_38",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Machine 50",
+    "item_key": "machine_50",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Tape Double Faced 3M",
+    "item_key": "dst",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Tube",
+    "item_key": "tube",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Bottom",
+    "item_key": "bottom",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Fabric",
+    "item_key": "fabric",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Bottom Lock",
+    "item_key": "bottom_lock",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Macroni Pipe",
+    "item_key": "macroni_pipe",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Manual Double-Sided Tape 7mm",
+    "item_key": "tape",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Metal chain",
+    "item_key": "metal_chain",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Plastic Chain",
+    "item_key": "plastic_chain",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Plastic Chain Lock",
+    "item_key": "plastic_chain_lock",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Metal Chain Lock",
+    "item_key": "metal_chain_lock",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_curtain_roll",
+    "parenttype": "Curtain Management Settings"
+   }
+  ],
+  "item_map_hospital_track": [
+   {
+    "item_code": "Pipe Teesh 6 MTR",
+    "item_key": "teesh",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_hospital_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Hospital Track Runner Plastic",
+    "item_key": "runner",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_hospital_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Hospital Track Neck",
+    "item_key": "teesh_neck",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_hospital_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Teesh Screw Hospital Track",
+    "item_key": "teesh_screws",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_hospital_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Hospital Curtain Rings",
+    "item_key": "ring",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_hospital_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Hospital Track Corner Plastic",
+    "item_key": "hospital_track_locks",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_hospital_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Hospital Track Flange",
+    "item_key": "flange",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_hospital_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Hospital Fabric Light Beige",
+    "item_key": "fabric",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_hospital_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Hospital Track Jointer",
+    "item_key": "hospital_track_jointer",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_hospital_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Hospital Track 6 Mtr",
+    "item_key": "hospital_track",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_hospital_track",
+    "parenttype": "Curtain Management Settings"
+   }
+  ],
+  "item_map_shutter": [
+   {
+    "item_code": "Slats",
+    "item_key": "slats",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Last Slat",
+    "item_key": "last_slat",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Slat Lock",
+    "item_key": "slat_lock",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Box 25 CM",
+    "item_key": "box",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Channel",
+    "item_key": "channel",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Box Cover 15",
+    "item_key": "box_cover",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Pipe lock",
+    "item_key": "pipe_lock",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Bracket of Pipe",
+    "item_key": "bracket_of_pipe",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Manual Cylinder",
+    "item_key": "manual_cylinder",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Manual Machine",
+    "item_key": "manual_machine",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Channel Base",
+    "item_key": "channel_base",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Channel Brush",
+    "item_key": "channel_brush",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Motor Cylinder",
+    "item_key": "motor_cylinder",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Handle Machine",
+    "item_key": "handle_machine",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Motor Base Forest",
+    "item_key": "motor",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Shutter Pipe",
+    "item_key": "shutter_pipe",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Shutter Pipe",
+    "item_key": "otc",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Last Slat Brush",
+    "item_key": "last_slat_brush",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Handle Machine",
+    "item_key": "handle_machine",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Handle Shutter",
+    "item_key": "handle_shutter",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Stopper Shutter",
+    "item_key": "stopper_shutter",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Machine Tape Shutter",
+    "item_key": "machine_tape_shutter",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Tape Shutter",
+    "item_key": "tape_shutter",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Bracket of Pipe",
+    "item_key": "bracket_of_pipe",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Bearing Big 6CM",
+    "item_key": "bearing_big_6cm",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Manual Cylinder",
+    "item_key": "manual_cylinder",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Cylinder Square Plastic",
+    "item_key": "cylinder_square_plastic",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Handle Clip Shutter",
+    "item_key": "handle_clip_shutter",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Bearing Big 42MM",
+    "item_key": "bearing_big_42mm",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Base Tape Shutter",
+    "item_key": "base_tape_shutter",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Cylinder Adjustable 6CM",
+    "item_key": "cylinder_adjustable_6cm",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Remote  A-OK 1 CH",
+    "item_key": "remote",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_shutter",
+    "parenttype": "Curtain Management Settings"
+   }
+  ],
+  "item_map_track": [
+   {
+    "item_code": "Runner American Forest",
+    "item_key": "runner",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Track Glydea",
+    "item_key": "track",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Plastic Baser",
+    "item_key": "plastic_baser",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Motor Base Forest",
+    "item_key": "motor",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Motor Base Forest",
+    "item_key": "motor_base",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "American Curtain",
+    "item_key": "fabric_tape",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Remote Somfy 1 CH",
+    "item_key": "remote",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Forest Belt",
+    "item_key": "belt",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Corner Manual",
+    "item_key": "corner",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Corner Forest",
+    "item_key": "corner_lock",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Overlap American Forest",
+    "item_key": "overlap",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track",
+    "parenttype": "Curtain Management Settings"
+   }
+  ],
+  "item_map_track_type": [
+   {
+    "item_code": "Glydea American",
+    "item_key": "glydea_american",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track_type",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Glydea Wave",
+    "item_key": "glydea_wave",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track_type",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Manual American",
+    "item_key": "manual_american",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track_type",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Manual Wave",
+    "item_key": "manual_wave",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track_type",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Forest Motorized American",
+    "item_key": "forest_motorized_american",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track_type",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Forest Motorized Wave",
+    "item_key": "forest_motorized_wave",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track_type",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Forest Manual American",
+    "item_key": "forest_manual_american",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track_type",
+    "parenttype": "Curtain Management Settings"
+   },
+   {
+    "item_code": "Forest Manual Wave",
+    "item_key": "forest_manual_wave",
+    "parent": "Curtain Management Settings",
+    "parentfield": "item_map_track_type",
+    "parenttype": "Curtain Management Settings"
+   }
+  ],
+  "modified": "2025-06-30 03:02:20.251779",
+  "name": "Curtain Management Settings",
+  "shutter_finish_goods": [
+   {
+    "item_code": "Shutter",
+    "parent": "Curtain Management Settings",
+    "parentfield": "shutter_finish_goods",
+    "parenttype": "Curtain Management Settings"
+   }
+  ],
+  "track_finish_goods": [],
+  "track_line_items": [
+   {
+    "belt": "Glydea Belt",
+    "corner": "Corner Glydea",
+    "corner_lock": "Corner Lock Glydea",
+    "item_code": "Glydea American",
+    "motor_base": "Motor Base Glydea",
+    "overlap": "Overlap American Glydea",
+    "parent": "Curtain Management Settings",
+    "parentfield": "track_line_items",
+    "parenttype": "Curtain Management Settings",
+    "plastic_baser": "Plastic Baser Glydea",
+    "runner": "Runner American Glydea",
+    "track": "Track Glydea"
+   },
+   {
+    "belt": "Glydea Belt",
+    "corner": "Corner Glydea",
+    "corner_lock": "Corner Lock Glydea",
+    "item_code": "Glydea Wave",
+    "motor_base": "Motor Base Glydea",
+    "overlap": "Overlap Wave Glydea",
+    "parent": "Curtain Management Settings",
+    "parentfield": "track_line_items",
+    "parenttype": "Curtain Management Settings",
+    "plastic_baser": "Plastic Baser",
+    "runner": "Runner Wave Glydea",
+    "track": "Track Glydea"
+   },
+   {
+    "belt": null,
+    "corner": "Corner Manual",
+    "corner_lock": "Corner Lock",
+    "item_code": "Manual American",
+    "motor_base": null,
+    "overlap": null,
+    "parent": "Curtain Management Settings",
+    "parentfield": "track_line_items",
+    "parenttype": "Curtain Management Settings",
+    "plastic_baser": null,
+    "runner": "Runner Manual American",
+    "track": "Manual Track"
+   },
+   {
+    "belt": null,
+    "corner": "Corner Manual",
+    "corner_lock": "Corner Lock",
+    "item_code": "Manual Wave",
+    "motor_base": null,
+    "overlap": null,
+    "parent": "Curtain Management Settings",
+    "parentfield": "track_line_items",
+    "parenttype": "Curtain Management Settings",
+    "plastic_baser": null,
+    "runner": "Runner Manual Wave",
+    "track": "Manual Track"
+   },
+   {
+    "belt": "Forest Belt",
+    "corner": "Corner Forest",
+    "corner_lock": "Corner Lock Forest",
+    "item_code": "Forest Motorized American",
+    "motor_base": "Motor Base Forest",
+    "overlap": "Overlap American Forest",
+    "parent": "Curtain Management Settings",
+    "parentfield": "track_line_items",
+    "parenttype": "Curtain Management Settings",
+    "plastic_baser": "Plastic Baser Forest",
+    "runner": "Runner American Forest",
+    "track": "Track Forest Motorized"
+   },
+   {
+    "belt": "Forest Belt",
+    "corner": "Corner Forest",
+    "corner_lock": "Corner Lock Forest",
+    "item_code": "Forest Motorized Wave",
+    "motor_base": "Motor Base Forest",
+    "overlap": "Overlap Wave Forest",
+    "parent": "Curtain Management Settings",
+    "parentfield": "track_line_items",
+    "parenttype": "Curtain Management Settings",
+    "plastic_baser": "Plastic Baser Forest",
+    "runner": "Runner Forest Wave",
+    "track": "Track Forest Motorized"
+   },
+   {
+    "belt": null,
+    "corner": "Corner Manual Forest",
+    "corner_lock": "Corner Lock Manual Forest",
+    "item_code": "Forest Manual American",
+    "motor_base": null,
+    "overlap": null,
+    "parent": "Curtain Management Settings",
+    "parentfield": "track_line_items",
+    "parenttype": "Curtain Management Settings",
+    "plastic_baser": null,
+    "runner": "Runner Manual American",
+    "track": "Manual Track Forest"
+   },
+   {
+    "belt": null,
+    "corner": "Corner Manual Forest",
+    "corner_lock": "Corner Lock Manual Forest",
+    "item_code": "Forest Manual Wave",
+    "motor_base": null,
+    "overlap": null,
+    "parent": "Curtain Management Settings",
+    "parentfield": "track_line_items",
+    "parenttype": "Curtain Management Settings",
+    "plastic_baser": null,
+    "runner": "Runner Manual Wave",
+    "track": "Manual Track Forest"
+   }
+  ]
+ }
+]

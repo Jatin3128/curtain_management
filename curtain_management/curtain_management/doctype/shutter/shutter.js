@@ -41,8 +41,36 @@ frappe.ui.form.on("Shutter Item", {
         await calculate_row(row, frm);
 	},
   async type(frm,cdt,cdn){
-        const row = locals[cdt][cdn]
-        await calculate_row_for_type(row, frm);
+    
+    const row = locals[cdt][cdn]
+        
+    let grid_row = frm.fields_dict.items.grid.grid_rows_by_docname[row.name];
+    if (grid_row) {
+        if (row.type == "Remote" || row.type == "Switch" || row.type == "Receiver") {
+            grid_row.toggle_editable("motor_qty", true);
+            grid_row.toggle_editable("remote_qty", true);
+            grid_row.toggle_editable("motor", true);
+            grid_row.toggle_editable("remote", true);
+
+            
+            row.motor_qty = row.qty;
+            row.remote_qty = row.qty;
+            console.log("Remote or Switch or Receiver selected, motor_qty and remote_qty set to qty", row.qty);
+            
+        }
+        else{
+          
+          grid_row.toggle_editable("remote_qty", false);
+          grid_row.toggle_editable("motor_qty", false);
+          grid_row.toggle_editable("remote", false);
+          grid_row.toggle_editable("motor", false);
+          console.log("Other type selected, motor_qty and remote_qty set to 0");
+          
+          row.motor_qty = 0;
+          row.remote_qty = 0;
+        }
+      }
+    await calculate_row_for_type(row, frm);
   }
    
 });
@@ -56,17 +84,18 @@ async function calculate_row(row, frm) {
     row.gc_qty = 2*row.qty;
     row.gc_height = row.height - row.box_size;
     row.oct_qty = (row.width - 9)*row.qty;
-    row.shutter_pipe_qty = row.oct_qty
+    row.shutter_pipe_qty = row.oct_qty/100
     row.box = `Box ${row.box_size} CM`;
     row.box_cover = `Box Cover ${row.box_size}`;
-    row.slats_qty = row.slats_pcs*row.slats_width;
-    row.last_slat_qty = row.qty*(row.slats_width-8);
+    row.slats_qty = (row.slats_pcs * row.slats_width) / 100;
+    row.last_slat_qty = ((row.width) * row.qty) / 100;
     row.slat_lock_qty = row.slats_pcs % 2 === 0 ? row.slats_pcs : row.slats_pcs + 1;
-    row.channel_qty = row.gc_qty * row.gc_height;
-    row.channel_base_qty = row.qty * 2;
+    row.channel_qty = row.gc_qty * row.gc_height/100; 
+    row.channel_base_qty = row.qty * 1;
     row.channel_brush_qty = row.gc_height * (4 * row.qty) / 100;
     row.pipe_lock_qty = Math.round((row.width / 50) + row.qty);
-    row.last_slat_brush_qty = row.width * row.qty
+    row.last_slat_brush_qty = (row.width * row.qty) / 100;
+    row.box_cover_qty = row.qty
     await calculate_row_for_type(row, frm); 
 
     frm.refresh_field('items');
@@ -92,33 +121,49 @@ function getValueByHeight(height) {
     }
   }
   async function calculate_row_for_type(row, frm) {
+
     row.bracket_of_pipe_qty = 0;
-    row.motor_cylinder_qty = 0
-    row.manual_cylinder_qty = 0
-    row.manual_machine_qty = 0
-    row.handle_machine_qty = 0
+    row.cylinder_adjustable_6cm_qty = 0;
+    row.bearing_big_6cm_qty = 0;
+    row.machine_tape_shutter_qty = 0;
+    row.base_tape_shutter_qty  = 0;
+    row.tape_shutter_qty = 0;
+    row.cylinder_square_plastic_qty = 0;
+    row.handle_machine_qty = 0;
+    row.handle_shutter_qty = 0;
+    row.handle_clip_shutter_qty = 0;
+    row.stopper_shutter_qty = 0;
+    row.bearing_big_42mm_qty = 0;
+    row.manual_cylinder_qty = 0;
+    row.motor_qty = 0;
+    row.remote_qty = 0;
+
+  
     if (row.type == "Remote" || row.type == "Switch" || row.type == "Receiver") {
-      console.log("Remote or Switch or Receiver")
       row.bracket_of_pipe_qty = row.qty;
-      row.motor_cylinder_qty = row.qty;
-      row.manual_cylinder_qty = 0
-      row.manual_machine_qty = 0
-      row.handle_machine_qty = 0
+      row.cylinder_adjustable_6cm_qty = row.qty;
+      row.bearing_big_6cm_qty = row.qty;
+      row.motor_qty = 1;
+      row.remote_qty = 1;
     }
-    if (row.type == "Manual"){
-      console.log("Manual")
-      row.bracket_of_pipe_qty = 0;
-      row.motor_cylinder_qty = 0;
-      row.handle_machine_qty = 0;
-      row.manual_machine_qty = row.qty;
-      row.manual_cylinder_qty = 1;
+    else if (row.type == "Tape"){
+      row.machine_tape_shutter_qty = row.qty;
+      row.base_tape_shutter_qty  = row.qty;
+      row.tape_shutter_qty = row.qty;
+      row.stopper_shutter_qty = row.qty * 2;
+      row.bearing_big_42mm_qty = row.qty;
+      row.manual_cylinder_qty = row.qty;
+
       
     }
-    if(row.type == "Handle"){
-      console.log("Handle")
-      row.handle_machine_qty = row.qty;
-      row.manual_machine_qty = 0
-      row.manual_cylinder_qty = 1;
+    else if(row.type == "Handle"){
+    row.cylinder_square_plastic_qty = row.qty;
+    row.handle_machine_qty = row.qty;
+    row.handle_shutter_qty = row.qty;
+    row.handle_clip_shutter_qty = row.qty;
+    row.stopper_shutter_qty = row.qty * 2;
+    row.bearing_big_42mm_qty = row.qty;
+    row.manual_cylinder_qty = row.qty;
     }
     
     frm.refresh_field('items');

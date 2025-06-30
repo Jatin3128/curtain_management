@@ -200,7 +200,18 @@ frappe.ui.form.on("Hospital Track Item", {
                 row.track_rate = 0;
                 
 
-            } else  {
+            }
+            else if (row.type.toLowerCase() == "hospital curtain with track") {
+                grid_row.toggle_editable("teesh_pcs", true);
+                grid_row.toggle_reqd("teesh_pcs", true);
+                grid_row.toggle_editable("height_teesh", true);
+                grid_row.toggle_reqd("height_teesh", true);
+                grid_row.toggle_editable("track_rate", true);
+                grid_row.toggle_reqd("track_rate", true);
+                grid_row.toggle_editable("fabric_rate", true);
+                grid_row.toggle_reqd("fabric_rate", true);
+                
+            }else  {
                 
                 grid_row.toggle_editable("teesh_pcs", true);
                 grid_row.toggle_reqd("teesh_pcs", true);

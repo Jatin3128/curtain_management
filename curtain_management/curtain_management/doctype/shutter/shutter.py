@@ -28,6 +28,8 @@ class Shutter(Document):
 			doc.bom_items = []
 			print(bom_items, "this is bom item")
 			for item in bom_items:
+				if item.get("item_code") == "Channel":
+					print("Channel item found, skipping", item.get("qty"))
 				if item.get("qty") <= 0:
 					continue
 				doc.append("bom_items", {
