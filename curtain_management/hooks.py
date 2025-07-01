@@ -153,6 +153,7 @@ doc_events = {
 
 # Scheduled Tasks
 # ---------------
+
 # scheduler_events = {
 # 	"all": [
 # 		"curtain_management.tasks.all"
