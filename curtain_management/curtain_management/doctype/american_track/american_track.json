@@ -1,48 +1,41 @@
 {
  "actions": [],
  "allow_rename": 1,
- "creation": "2025-06-22 00:46:01.041574",
+ "creation": "2025-06-25 11:29:56.867388",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "section_break_ftof",
   "customer",
   "customer_name",
   "customer_no",
   "total_fabric",
   "total_track",
-  "phone",
-  "column_break_lccv",
+  "column_break_xuuy",
   "date",
   "installation_date",
-  "sales__person",
+  "sales_person",
   "project",
-  "number_of_lines",
-  "column_break_ujon",
+  "column_break_oecd",
   "total_sheer",
   "pieces",
   "quotation",
   "amended_from",
-  "section_break_jayc",
+  "section_break_fuee",
   "address",
   "full_address",
-  "section_break_ckmx",
+  "section_break_wlsg",
   "extra",
   "parts",
-  "column_break_wxcs",
+  "column_break_womy",
   "deduction",
-  "section_break_raso",
+  "section_break_phwa",
   "items",
   "finish_goods",
   "bom_items",
-  "section_break_qnbw",
+  "section_break_gfvh",
   "comment"
  ],
  "fields": [
-  {
-   "fieldname": "section_break_ftof",
-   "fieldtype": "Section Break"
-  },
   {
    "fieldname": "customer",
    "fieldtype": "Link",
@@ -74,19 +67,12 @@
    "precision": "2"
   },
   {
-   "fetch_from": "address.phone",
-   "fieldname": "phone",
-   "fieldtype": "Data",
-   "label": "Phone"
-  },
-  {
-   "fieldname": "column_break_lccv",
+   "fieldname": "column_break_xuuy",
    "fieldtype": "Column Break"
   },
   {
    "fieldname": "date",
    "fieldtype": "Date",
-   "in_list_view": 1,
    "label": "Date",
    "reqd": 1
   },
@@ -96,9 +82,9 @@
    "label": "Installation Date"
   },
   {
-   "fieldname": "sales__person",
+   "fieldname": "sales_person",
    "fieldtype": "Link",
-   "label": "Sales  Person",
+   "label": "Sales Person",
    "options": "Sales Person"
   },
   {
@@ -107,13 +93,7 @@
    "label": "Project"
   },
   {
-   "fieldname": "number_of_lines",
-   "fieldtype": "Float",
-   "label": "Number Of Lines",
-   "precision": "2"
-  },
-  {
-   "fieldname": "column_break_ujon",
+   "fieldname": "column_break_oecd",
    "fieldtype": "Column Break"
   },
   {
@@ -125,8 +105,7 @@
   {
    "fieldname": "pieces",
    "fieldtype": "Float",
-   "label": "Pieces",
-   "precision": "2"
+   "label": "Pieces"
   },
   {
    "fieldname": "quotation",
@@ -138,18 +117,14 @@
    "fieldname": "amended_from",
    "fieldtype": "Link",
    "label": "Amended From",
-   "no_copy": 1,
    "options": "American Track",
-   "print_hide": 1,
-   "read_only": 1,
    "search_index": 1
   },
   {
-   "fieldname": "section_break_jayc",
+   "fieldname": "section_break_fuee",
    "fieldtype": "Section Break"
   },
   {
-   "fetch_from": "customer.customer_primary_address",
    "fieldname": "address",
    "fieldtype": "Link",
    "label": "Address",
@@ -162,33 +137,32 @@
    "label": "Full Address"
   },
   {
-   "fieldname": "section_break_ckmx",
+   "fieldname": "section_break_wlsg",
    "fieldtype": "Section Break"
   },
   {
    "fieldname": "extra",
    "fieldtype": "Float",
    "label": "Extra",
-   "precision": "2"
+   "precision": "0"
   },
   {
    "fieldname": "parts",
    "fieldtype": "Float",
    "label": "Parts",
-   "precision": "2"
+   "precision": "0"
   },
   {
-   "fieldname": "column_break_wxcs",
+   "fieldname": "column_break_womy",
    "fieldtype": "Column Break"
   },
   {
    "fieldname": "deduction",
    "fieldtype": "Float",
-   "label": "Deduction",
-   "precision": "2"
+   "label": "Deduction"
   },
   {
-   "fieldname": "section_break_raso",
+   "fieldname": "section_break_phwa",
    "fieldtype": "Section Break"
   },
   {
@@ -210,7 +184,7 @@
    "options": "Accessory Item"
   },
   {
-   "fieldname": "section_break_qnbw",
+   "fieldname": "section_break_gfvh",
    "fieldtype": "Section Break"
   },
   {
@@ -221,9 +195,8 @@
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
- "is_submittable": 1,
  "links": [],
- "modified": "2025-06-22 16:52:41.479387",
+ "modified": "2025-06-25 12:44:24.218677",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "American Track",
@@ -239,7 +212,6 @@
    "report": 1,
    "role": "System Manager",
    "share": 1,
-   "submit": 1,
    "write": 1
   }
  ],
