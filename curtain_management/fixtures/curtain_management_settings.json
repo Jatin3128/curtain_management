@@ -294,13 +294,6 @@
     "parenttype": "Curtain Management Settings"
    },
    {
-    "item_code": "Bracket of Pipe",
-    "item_key": "bracket_of_pipe",
-    "parent": "Curtain Management Settings",
-    "parentfield": "item_map_shutter",
-    "parenttype": "Curtain Management Settings"
-   },
-   {
     "item_code": "Manual Cylinder",
     "item_key": "manual_cylinder",
     "parent": "Curtain Management Settings",
@@ -331,13 +324,6 @@
    {
     "item_code": "Motor Cylinder",
     "item_key": "motor_cylinder",
-    "parent": "Curtain Management Settings",
-    "parentfield": "item_map_shutter",
-    "parenttype": "Curtain Management Settings"
-   },
-   {
-    "item_code": "Handle Machine",
-    "item_key": "handle_machine",
     "parent": "Curtain Management Settings",
     "parentfield": "item_map_shutter",
     "parenttype": "Curtain Management Settings"
@@ -415,13 +401,6 @@
    {
     "item_code": "Bearing Big 6CM",
     "item_key": "bearing_big_6cm",
-    "parent": "Curtain Management Settings",
-    "parentfield": "item_map_shutter",
-    "parenttype": "Curtain Management Settings"
-   },
-   {
-    "item_code": "Manual Cylinder",
-    "item_key": "manual_cylinder",
     "parent": "Curtain Management Settings",
     "parentfield": "item_map_shutter",
     "parenttype": "Curtain Management Settings"
@@ -606,7 +585,7 @@
     "parenttype": "Curtain Management Settings"
    }
   ],
-  "modified": "2025-06-30 03:02:20.251779",
+  "modified": "2025-07-07 02:44:48.967920",
   "name": "Curtain Management Settings",
   "shutter_finish_goods": [
    {
@@ -643,7 +622,7 @@
     "parentfield": "track_line_items",
     "parenttype": "Curtain Management Settings",
     "plastic_baser": "Plastic Baser",
-    "runner": "Runner Wave Glydea",
+    "runner": "Runner Glydea Wave",
     "track": "Track Glydea"
    },
    {
