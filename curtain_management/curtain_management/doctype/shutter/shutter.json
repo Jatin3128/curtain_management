@@ -10,7 +10,7 @@
   "customer",
   "address",
   "customer_phone",
-  "full_address",
+  "display_address",
   "column_break_stpg",
   "date",
   "installation_date",
@@ -19,9 +19,13 @@
   "shutter_type",
   "colour",
   "total_square_meter",
+  "quotation",
   "amended_from",
-  "section_break_prnp",
+  "section_break_rmof",
+  "shutter_calculation",
+  "column_break_pusv",
   "item_calculations",
+  "section_break_prnp",
   "items",
   "finish_goods",
   "bom_items",
@@ -71,12 +75,6 @@
   {
    "fieldname": "column_break_uzzm",
    "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "full_address",
-   "fieldtype": "Text",
-   "label": "Full Address",
-   "read_only": 1
   },
   {
    "fetch_from": "address.phone",
@@ -148,12 +146,40 @@
    "fieldtype": "Select",
    "label": "Item Calculations",
    "options": "Product Wise\nLine Item Wise"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "quotation",
+   "fieldtype": "Link",
+   "label": "Quotation",
+   "options": "Quotation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "display_address",
+   "fieldtype": "Text",
+   "label": "Full Address",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_rmof",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "shutter_calculation",
+   "fieldtype": "Select",
+   "label": "Shutter Calculation",
+   "options": "Standard\n2SQ MTR Rule"
+  },
+  {
+   "fieldname": "column_break_pusv",
+   "fieldtype": "Column Break"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-06-29 00:53:57.158166",
+ "modified": "2025-07-07 02:03:35.617556",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Shutter",

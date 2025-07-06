@@ -47,11 +47,20 @@ class HospitalTrack(Document):
 								"uom": item_doc.stock_uom
 							})
 				elif doc.item_calculations == "Line Item Wise":
+					description = ""
+					if item.type == "Hospital Curtain":
+						description = f"{item.type} - Width {item.fabric_qty} Linear Meter"
+					elif item.type == "Hospital Track":
+						description = f"{item.type} - Width {width} Linear Meter x Teesh - {item.teesh_pcs} pcs"
+					else:
+						description = f"{item.type} - Width {width}  Linear Meter x  Teesh - {item.teesh_pcs} pcs"
+
 					doc.append("finish_goods", {
 						"finish_goods": item.type,
-						"qty": (width) / 100,
+						"qty": item.qty,
 						"uom": frappe.get_value("Item", item.type, "stock_uom"),
-						"amount": (item.fabric_amount or 0) + (item.track_amount or 0) + (item.extra_teesh_amount or 0)
+						"amount": (item.fabric_amount or 0) + (item.track_amount or 0) + (item.extra_teesh_amount or 0),
+						"description": description
 					})
 		except Exception as e:
 			frappe.log_error(frappe.get_traceback(), "Error in before_save of HospitalTrack")
