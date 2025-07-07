@@ -14,15 +14,15 @@ frappe.ui.form.on("Shutter", {
         
         for(let item of frm.doc.items){
             console.log("item", item)
-            sq_mtr = 0;
-            if(frm.doc.curtain_roll_calculation === "2SQ MTR Rule" && item.width*item.height < 20000){
+            let sq_mtr = 0;
+            if(frm.doc.shutter_calculation === "2SQ MTR Rule" && item.width*item.height < 20000){
                 sq_mtr = 20000;
             }
-            total = total + ((sq_mtr/100)*item.qty)/100
+            total = total + (((sq_mtr || (item.width*item.height))/100)*item.qty)/100
             total_srmtr = total_srmtr + ((item.width*item.height/100)*item.qty)/100
 
         }
-        console.log("total", total)
+        
         row.qty = total
     }
     frm.doc.total_square_meter = total_srmtr

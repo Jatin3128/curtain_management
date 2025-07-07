@@ -15,6 +15,7 @@
   "date",
   "installation_date",
   "sales_person",
+  "project",
   "column_break_uzzm",
   "shutter_type",
   "colour",
@@ -174,12 +175,17 @@
   {
    "fieldname": "column_break_pusv",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Data",
+   "label": "Project"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-07-07 02:03:35.617556",
+ "modified": "2025-07-07 02:15:36.572371",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Shutter",
