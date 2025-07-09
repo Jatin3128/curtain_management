@@ -27,6 +27,12 @@
   "slat_size",
   "slat_weight",
   "shutter_weight",
+  "prices_section",
+  "per_square_meter_rate",
+  "column_break_bxbv",
+  "remote_rate",
+  "column_break_ewfk",
+  "motor_rate",
   "accessories_section",
   "slats",
   "gc",
@@ -675,12 +681,43 @@
    "fieldtype": "Float",
    "label": "Shutter Weight",
    "precision": "2"
+  },
+  {
+   "fieldname": "prices_section",
+   "fieldtype": "Section Break",
+   "label": "Prices"
+  },
+  {
+   "fieldname": "per_square_meter_rate",
+   "fieldtype": "Float",
+   "label": "Per Square Meter Rate",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_bxbv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "remote_rate",
+   "fieldtype": "Float",
+   "label": "Remote Rate",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_ewfk",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "motor_rate",
+   "fieldtype": "Float",
+   "label": "Motor Rate",
+   "precision": "2"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-07-10 01:09:04.947299",
+ "modified": "2025-07-10 02:00:34.140920",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Shutter Item",

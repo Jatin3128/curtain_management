@@ -8,33 +8,70 @@ frappe.ui.form.on("Shutter", {
     let finish_goods_row = await frappe.db.get_doc('Curtain Management Settings');
     console.log(finish_goods_row.curtain_roll_finish_goods)
     let itemQtyMap = {};
-    for(let finish_goods of finish_goods_row.shutter_finish_goods){
-        let row = frm.add_child('finish_goods');
-        row.finish_goods = finish_goods.item_code;
-        let total = 0
-        
-        for(let item of frm.doc.items){
-            console.log("item", item)
+
+    let calculation_type = frm.doc.item_calculations === "Line Item Wise" ? "Line Item Wise" : "Product Wise";
+
+    if (calculation_type === "Line Item Wise") {
+        // LINE ITEM WISE LOGIC
+        for (let item of frm.doc.items) {
             let sq_mtr = 0;
-            if(frm.doc.shutter_calculation === "2SQ MTR Rule" && item.width*item.height < 20000){
+
+            // Apply 2SQ MTR Rule
+            if (frm.doc.shutter_calculation === "2SQ MTR Rule" && (item.width * item.height) < 20000) {
                 sq_mtr = 20000;
             }
-            total = total + (((sq_mtr || (item.width*item.height))/100)*item.qty)/100
-            total_srmtr = total_srmtr + ((item.width*item.height/100)*item.qty)/100
-            if (item.remote) itemQtyMap[item.remote] = (itemQtyMap[item.remote] || 0) + flt(item.remote_qty);
-            if (item.motor) itemQtyMap[item.motor] = (itemQtyMap[item.motor] || 0) + flt(item.motor_qty);
-            
+
+            let area = ((sq_mtr || (item.width * item.height)) / 100) / 100;
+
+            let row = frm.add_child('finish_goods');
+            row.finish_goods = "Shutter";  // Replace with item-specific if needed
+            row.qty = item.qty;
+            row.description = `Shutter - W${item.width}cm x H${item.height}cm, Qty: ${item.qty}, ${item.remote}: ${item.remote_qty}, ${item.motor}: ${item.motor_qty}`;
+            row.amount = ((area * item.qty) * item.per_square_meter_rate) + (item.remote_rate * item.remote_qty) + (item.motor_rate * item.motor_qty);
+            // Use real area (not 2SQ) for total
+            total_srmtr += (item.width * item.height / 100) * item.qty / 100;
+
         }
-        if(frm.doc.item_calculations === "Product Wise"){
-                for (let item_code in itemQtyMap) {
-                    let row = frm.add_child("finish_goods");
-                    row.finish_goods = item_code;
-                    row.qty = itemQtyMap[item_code];
+
+    } else {
+        // PRODUCT WISE LOGIC
+        for (let finish_goods of finish_goods_row.shutter_finish_goods) {
+            let row = frm.add_child('finish_goods');
+            row.finish_goods = finish_goods.item_code;
+
+            let total = 0;
+
+            for (let item of frm.doc.items) {
+                let sq_mtr = 0;
+
+                if (frm.doc.shutter_calculation === "2SQ MTR Rule" && (item.width * item.height) < 20000) {
+                    sq_mtr = 20000;
                 }
+
+                let area = ((sq_mtr || (item.width * item.height)) / 100) / 100;
+
+                total += area * item.qty;
+                total_srmtr += (item.width * item.height / 100) * item.qty / 100;
+
+                if (item.remote) itemQtyMap[item.remote] = (itemQtyMap[item.remote] || 0) + flt(item.remote_qty);
+                if (item.motor) itemQtyMap[item.motor] = (itemQtyMap[item.motor] || 0) + flt(item.motor_qty);
             }
-        row.qty = total
+
+            row.qty = total;
+        }
     }
-    frm.doc.total_square_meter = total_srmtr
+
+    // Add remote/motor items if setting is enabled
+
+    if (frm.doc.item_calculations === "Product Wise") {
+        for (let item_code in itemQtyMap) {
+            let row = frm.add_child("finish_goods");
+            row.finish_goods = item_code;
+            row.qty = itemQtyMap[item_code];
+        }
+    }
+
+    frm.doc.total_square_meter = total_srmtr;
 	},
    refresh: async function(frm) {
         
