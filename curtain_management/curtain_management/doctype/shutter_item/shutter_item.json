@@ -673,13 +673,14 @@
   {
    "fieldname": "shutter_weight",
    "fieldtype": "Float",
-   "label": "Shutter Weight"
+   "label": "Shutter Weight",
+   "precision": "2"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-07-09 11:26:41.547306",
+ "modified": "2025-07-10 01:09:04.947299",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Shutter Item",

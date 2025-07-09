@@ -1,6 +1,7 @@
 # Copyright (c) 2025, Jatin Sarna and contributors
 # For license information, please see license.txt
 
+from curtain_management.integration.sales.quotation import add_item_to_list
 import frappe
 from frappe.utils import flt
 from frappe import _
@@ -111,12 +112,13 @@ def get_initial_item_list(production_doctype):
     return [{"item_code": item.item_code,"qty":0} for item in settings.item_map_curtain_roll]
 
 def consolidate_items(po_doc, item_list):
-    for item in po_doc.items:
-        add_item_to_list(item.remote, item_list)
-        add_item_to_list(item.motor, item_list)
-        add_item_to_list(item.chain, item_list)
-        update_item_quantities(item, item_list)
-    return [item for item in item_list if item.get("qty")]
+	for item in po_doc.items:
+		if po_doc.get("item_calculations") != "Product Wise":
+			add_item_to_list(item.remote, item_list)
+			add_item_to_list(item.motor, item_list)
+		add_item_to_list(item.chain, item_list)
+		update_item_quantities(item, item_list)
+	return [item for item in item_list if item.get("qty")]
 
 def add_item_to_list(item_code, item_list):
     if item_code and item_code not in [i["item_code"] for i in item_list]:

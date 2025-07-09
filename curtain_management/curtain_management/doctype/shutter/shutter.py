@@ -17,6 +17,8 @@ class Shutter(Document):
 
 				for row in cur_setting.item_map_shutter:
 					print (item.get(row.item_key), "this is item", row.item_key)
+					if doc.get("item_calculations") == "Product Wise" and (row.item_key == "motor" or row.item_key == "remote"):
+						continue
 					if not item.get(row.item_key):
 						continue
 					existing_item = next((d for d in bom_items if d.get("item_code") == item.get(row.item_key)) , None)

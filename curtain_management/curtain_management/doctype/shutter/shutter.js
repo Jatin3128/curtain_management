@@ -7,6 +7,7 @@ frappe.ui.form.on("Shutter", {
     frm.doc.finish_goods = [];
     let finish_goods_row = await frappe.db.get_doc('Curtain Management Settings');
     console.log(finish_goods_row.curtain_roll_finish_goods)
+    let itemQtyMap = {};
     for(let finish_goods of finish_goods_row.shutter_finish_goods){
         let row = frm.add_child('finish_goods');
         row.finish_goods = finish_goods.item_code;
@@ -20,9 +21,17 @@ frappe.ui.form.on("Shutter", {
             }
             total = total + (((sq_mtr || (item.width*item.height))/100)*item.qty)/100
             total_srmtr = total_srmtr + ((item.width*item.height/100)*item.qty)/100
-
+            if (item.remote) itemQtyMap[item.remote] = (itemQtyMap[item.remote] || 0) + flt(item.remote_qty);
+            if (item.motor) itemQtyMap[item.motor] = (itemQtyMap[item.motor] || 0) + flt(item.motor_qty);
+            
         }
-        
+        if(frm.doc.item_calculations === "Product Wise"){
+                for (let item_code in itemQtyMap) {
+                    let row = frm.add_child("finish_goods");
+                    row.finish_goods = item_code;
+                    row.qty = itemQtyMap[item_code];
+                }
+            }
         row.qty = total
     }
     frm.doc.total_square_meter = total_srmtr
@@ -171,6 +180,10 @@ frappe.ui.form.on("Shutter Item", {
         const row = locals[ctd][cdn]
         await calculate_row(row, frm);
 	},
+    async slat_weight(frm, ctd,cdn){
+        const row = locals[ctd][cdn]
+        await calculate_row(row, frm);
+    },
   async type(frm,cdt,cdn){
     
     const row = locals[cdt][cdn]
@@ -227,6 +240,7 @@ async function calculate_row(row, frm) {
     row.pipe_lock_qty = Math.round((row.width / 50) + row.qty);
     row.last_slat_brush_qty = (row.width * row.qty) / 100;
     row.box_cover_qty = row.qty
+    row.shutter_weight = ((row.width * row.height / 10000) * row.slat_weight)* row.qty;
     await calculate_row_for_type(row, frm); 
 
     frm.refresh_field('items');
