@@ -144,13 +144,13 @@ frappe.ui.form.on("Hospital Track", {
             for (let row of frm.doc.items) {
                 console.log("inside the line item wise ")
                 if (frm.doc.item_calculations == "Line Item Wise") {
-                    row.teesh_qty = row.teesh_pcs * row.height_teesh / 100;
+                    row.teesh_qty = (row.teesh_pcs * row.height_teesh / 100)* row.qty;
                     row.extra_teesh_qty = 0;
                     
                 }
                 if (frm.doc.item_calculations == "Product Wise") {
                     if (row.height_teesh <= 100) {
-                        row.teesh_qty = (row.teesh_pcs * row.height_teesh) / 100;
+                        row.teesh_qty = ((row.teesh_pcs * row.height_teesh) / 100) * row.qty;
                         row.extra_teesh_qty = 0;
                     } else {
                         row.extra_teesh = row.teesh
