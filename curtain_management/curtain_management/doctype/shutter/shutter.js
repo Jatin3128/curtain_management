@@ -137,7 +137,22 @@ frappe.ui.form.on("Shutter", {
 
                
         }
-      }  
+      } ,
+      async address(frm){
+        address_doc = await frappe.call({
+            method: "curtain_management.curtain_management.doctype.curtain_roll.curtain_roll.get_address",
+            args: {
+                address: frm.doc.address
+            }
+        });
+        frm.set_value('display_address', address_doc.message)
+        
+    },
+    async customer(frm){
+        let customer = await frappe.db.get_doc("Customer", frm.doc.customer)
+        frm.set_value('address', customer.customer_primary_address)
+        
+    }
 });
 frappe.ui.form.on("Shutter Item", {
 	async width(frm, ctd,cdn){
@@ -259,7 +274,7 @@ function getValueByHeight(height) {
       row.bracket_of_pipe_qty = row.qty;
       row.cylinder_adjustable_6cm_qty = row.qty;
       row.bearing_big_6cm_qty = row.qty;
-      row.motor_qty = 1;
+      row.motor_qty = row.qty;
       row.remote_qty = 1;
     }
     else if (row.type == "Tape"){
