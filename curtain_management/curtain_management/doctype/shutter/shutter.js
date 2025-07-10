@@ -266,8 +266,8 @@ async function calculate_row(row, frm) {
     row.gc_height = row.height - row.box_size;
     row.oct_qty = (row.width - 9)*row.qty;
     row.shutter_pipe_qty = row.oct_qty/100
-    row.box = `Box ${row.box_size} CM`;
-    row.box_cover = `Box Cover ${row.box_size}`;
+    row.box = row.box_size ? `Box ${row.box_size} CM` : "";
+    row.box_cover = row.box_size ? `Box Cover ${row.box_size}` : "";
     row.slats_qty = (row.slats_pcs * row.slats_width) / 100;
     row.last_slat_qty = ((row.width) * row.qty) / 100;
     row.slat_lock_qty = row.slats_pcs % 2 === 0 ? row.slats_pcs : row.slats_pcs + 1;
