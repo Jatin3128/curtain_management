@@ -24,9 +24,15 @@ frappe.ui.form.on("Shutter", {
             let area = ((sq_mtr || (item.width * item.height)) / 100) / 100;
 
             let row = frm.add_child('finish_goods');
-            row.finish_goods = "Shutter";  // Replace with item-specific if needed
+            row.finish_goods = "Shutter PCS";  // Replace with item-specific if needed
             row.qty = item.qty;
-            row.description = `Shutter - W${item.width}cm x H${item.height}cm, Qty: ${item.qty}, ${item.remote}: ${item.remote_qty}, ${item.motor}: ${item.motor_qty}`;
+            let descParts = [
+                `Shutter - Type: ${item.type || ""}`,
+                `Size: H${item.height}CM W${item.width}CM`
+            ];
+            if (item.remote) descParts.push(`${item.remote}: ${item.remote_qty || ""}`);
+            if (item.motor) descParts.push(`${item.motor}: ${item.motor_qty || ""}`);
+            row.description = descParts.join(", ");
             row.amount = ((area * item.qty) * item.per_square_meter_rate) + (item.remote_rate * item.remote_qty) + (item.motor_rate * item.motor_qty);
             // Use real area (not 2SQ) for total
             total_srmtr += (item.width * item.height / 100) * item.qty / 100;
