@@ -26,6 +26,18 @@ class HospitalTrack(Document):
 								"qty": item.extra_teesh_qty,
 								"uom": item_doc.stock_uom
 							})
+					if item.extra_teesh_pcs and item.get("extra_teesh_pcs_qty") > 0:
+						# Accumulate extra_teesh_pcs qty for each item type
+						existing_teesh = next((d for d in doc.finish_goods if d.get("finish_goods") == item.extra_teesh_pcs), None)
+						if existing_teesh:
+							existing_teesh.qty += item.extra_teesh_pcs_qty
+						else:
+							item_doc = frappe.get_doc("Item", item.extra_teesh_pcs)
+							doc.append("finish_goods", {
+								"finish_goods": item.extra_teesh_pcs,
+								"qty": item.extra_teesh_pcs_qty,
+								"uom": item_doc.stock_uom
+							})
 					if item.type == "Hospital Curtain":
 						if existing_item:
 							existing_item.qty += (item.fabric_qty * item.qty)
@@ -56,12 +68,20 @@ class HospitalTrack(Document):
 						description = f"{item.type} - Width {width}  Linear Meter x  Teesh - {item.teesh_pcs} pcs"
 
 					doc.append("finish_goods", {
-						"finish_goods": item.type,
+						"finish_goods": f"{item.type} PCS",
 						"qty": item.qty,
-						"uom": frappe.get_value("Item", item.type, "stock_uom"),
+						"uom": frappe.get_value("Item", f"{item.type} PCS", "stock_uom"),
 						"amount": (item.fabric_amount or 0) + (item.track_amount or 0) + (item.extra_teesh_amount or 0),
 						"description": description
 					})
+					if item.extra_teesh_pcs and item.get("extra_teesh_pcs_qty") > 0:
+						doc.append("finish_goods", {
+							"finish_goods": item.extra_teesh_pcs,
+							"qty": item.extra_teesh_pcs_qty,
+							"uom": frappe.get_value("Item", item.extra_teesh_pcs, "stock_uom"),
+							"amount": item.extra_teesh_pcs_amount,
+							"description": f"{item.extra_teesh_pcs} - Teesh - {item.extra_teesh_pcs_qty} pcs"
+						})
 		except Exception as e:
 			frappe.log_error(frappe.get_traceback(), "Error in before_save of HospitalTrack")
 			raise e

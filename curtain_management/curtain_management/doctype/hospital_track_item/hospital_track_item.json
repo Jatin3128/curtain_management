@@ -18,6 +18,8 @@
   "column_break_jkpn",
   "teesh_pcs",
   "height_teesh",
+  "extra_teesh_pcs",
+  "extra_teesh_pcs_qty",
   "extra_teesh",
   "extra_teesh_qty",
   "price_section",
@@ -29,6 +31,9 @@
   "column_break_gawf",
   "extra_teesh_rate",
   "extra_teesh_amount",
+  "column_break_yjzh",
+  "extra_teesh_pcs_rate",
+  "extra_teesh_pcs_amount",
   "accessories_section",
   "hospital_track",
   "teesh",
@@ -362,13 +367,51 @@
    "non_negative": 1,
    "precision": "2",
    "read_only": 1
+  },
+  {
+   "default": "Extra Teesh PCS",
+   "fieldname": "extra_teesh_pcs",
+   "fieldtype": "Link",
+   "label": "Extra Teesh PCS",
+   "options": "Item"
+  },
+  {
+   "columns": 1,
+   "fieldname": "extra_teesh_pcs_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Extra Teesh PCS QTY",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_yjzh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "extra_teesh_pcs_rate",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Extra Teesh PCS Rate",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "columns": 1,
+   "fieldname": "extra_teesh_pcs_amount",
+   "fieldtype": "Float",
+   "label": "Extra Teesh PCS Amount",
+   "non_negative": 1,
+   "precision": "2",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-06-28 16:08:59.485582",
+ "modified": "2025-07-11 01:07:51.279854",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Hospital Track Item",
