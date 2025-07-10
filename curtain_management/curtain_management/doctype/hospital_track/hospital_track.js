@@ -284,9 +284,9 @@ frappe.ui.form.on("Hospital Track Item", {
     async extra_teesh_pcs_qty(frm, cdt, cdn) {
         let row = locals[cdt][cdn];
         if (row.extra_teesh_qty > 0) {
-            row.extra_teesh_amount = row.extra_teesh_qty * row.teesh_rate;
+            row.extra_teesh_pcs_amount = row.extra_teesh_pcs_qty * row.extra_teesh_pcs_rate;
         } else {
-            row.extra_teesh_amount = 0;
+            row.extra_teesh_pcs_amount = 0;
         }
         frm.refresh_field('items');
         await calculate_accessories(frm, cdt, cdn);
@@ -338,22 +338,22 @@ async function calculate_accessories(frm, cdt, cdn) {
         // All except fabric and ring
         row.runner_qty = Math.round(((row_width / 100) * 10)*row.qty); // 10 runners per meter
         row.hospital_track_qty = ((row_width / 100)*row.qty); // 1 track per meter
-        row.teesh_neck_qty = (row.teesh_pcs)*row.qty;
-        row.teesh_screws_qty = (row.teesh_pcs)*row.qty;
+        row.teesh_neck_qty = (row.teesh_pcs)*row.qty + (row.extra_teesh_pcs_qty || 0);
+        row.teesh_screws_qty = (row.teesh_pcs)*row.qty + (row.extra_teesh_pcs_qty || 0);
         row.hospital_track_locks_qty = (2*row.qty);
-        row.flange_qty = (row.teesh_pcs)*row.qty;
+        row.flange_qty = (row.teesh_pcs)*row.qty + (row.extra_teesh_pcs_qty || 0);
         if(frm.doc.item_calculations == "Product Wise"){
                 if (row.height_teesh <= 100) {
-                row.teesh_qty = ((row.teesh_pcs * row.height_teesh) / 100)*row.qty;
+                row.teesh_qty = (((row.teesh_pcs * row.height_teesh) / 100) * row.qty) + (row.extra_teesh_pcs_qty || 0);
                 } else {
-                row.teesh_qty = (row.teesh_pcs)*row.qty;
+                row.teesh_qty = (row.teesh_pcs) * row.qty + (row.extra_teesh_pcs_qty || 0);
                 row.extra_teesh = row.teesh;
-                row.extra_teesh_qty = ((((row.height_teesh - 100) * row.teesh_pcs) / 100)*row.qty);
+                row.extra_teesh_qty = ((((row.height_teesh - 100) * row.teesh_pcs) / 100) * row.qty);
                 }
         }
         else {
-            row.teesh_qty = ((row.teesh_pcs * row.height_teesh) / 100)*row.qty;
-            
+            row.teesh_qty = (((row.teesh_pcs * row.height_teesh) / 100) * row.qty) + (row.extra_teesh_pcs_qty || 0);
+
         }
     } else if (type == "hospital curtain with track") {
         // All accessories including fabric and ring
