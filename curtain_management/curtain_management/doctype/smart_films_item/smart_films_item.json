@@ -1,0 +1,107 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-07-27 15:55:22.264918",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "place",
+  "column_break_kllb",
+  "qty",
+  "column_break_czgt",
+  "width",
+  "height",
+  "column_break_irxj",
+  "transaformer",
+  "section_break_hyyo",
+  "remote",
+  "column_break_lzxr",
+  "remote_qty"
+ ],
+ "fields": [
+  {
+   "fieldname": "place",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Place"
+  },
+  {
+   "fieldname": "column_break_kllb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "width",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Width",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_czgt",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "height",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Height",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_irxj",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "transaformer",
+   "fieldtype": "Select",
+   "label": "Transaformer"
+  },
+  {
+   "fieldname": "section_break_hyyo",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "remote",
+   "fieldtype": "Link",
+   "label": "Remote",
+   "options": "Item"
+  },
+  {
+   "fieldname": "column_break_lzxr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "remote_qty",
+   "fieldtype": "Float",
+   "label": "Remote QTY",
+   "non_negative": 1,
+   "precision": "0"
+  },
+  {
+   "default": "1",
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "QTY",
+   "precision": "0",
+   "reqd": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-07-28 03:51:11.493728",
+ "modified_by": "Administrator",
+ "module": "Curtain Management",
+ "name": "Smart Films Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
