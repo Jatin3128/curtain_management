@@ -137,8 +137,10 @@ frappe.ui.form.on("Track", {
     
 });
 frappe.ui.form.on("Track Item", {
-	width(frm, ctd,cdn){
+	async width(frm, ctd,cdn){
         let row = locals[ctd][cdn];
+        let settings = await frappe.db.get_doc("Curtain Management Settings");
+        await row_calculate(row, frm, settings.item_map_track_type);
 	},
     async track_type(frm, ctd,cdn){
         let row = locals[ctd][cdn];
@@ -158,7 +160,13 @@ frappe.ui.form.on("Track Item", {
         let row = locals[ctd][cdn];
         let settings = await frappe.db.get_doc("Curtain Management Settings");
         await row_calculate(row, frm, settings.item_map_track_type);
-    }
+    },
+    async qty(frm, ctd,cdn){
+        let row = locals[ctd][cdn];
+        let settings = await frappe.db.get_doc("Curtain Management Settings");
+        await row_calculate(row, frm, settings.item_map_track_type);
+	},
+    
 });
 
 
