@@ -19,6 +19,7 @@
   "fabric_tape",
   "runner",
   "plastic_baser",
+  "remote",
   "column_break_kwwe",
   "track_qty",
   "motor_qty",
@@ -26,18 +27,23 @@
   "fabric_tape_qty",
   "runner_qty",
   "plastic_baser_qty",
+  "remote_qty",
   "column_break_xgyz",
-  "remote",
   "belt",
   "corner",
   "corner_lock",
   "overlap",
+  "track_jointer_forest",
+  "underlap",
+  "endcap_manual_track_forest",
   "column_break_teaa",
-  "remote_qty",
   "belt_qty",
   "corner_qty",
   "corner_lock_qty",
-  "overlap_qty"
+  "overlap_qty",
+  "track_jointer_forest_qty",
+  "underlap_qty",
+  "endcap_manual_track_forest_qty"
  ],
  "fields": [
   {
@@ -213,7 +219,6 @@
    "columns": 1,
    "fieldname": "overlap",
    "fieldtype": "Link",
-   "in_list_view": 1,
    "label": "Overlap",
    "options": "Item"
   },
@@ -251,17 +256,57 @@
    "fieldtype": "Float",
    "label": "Track QTY",
    "precision": "2"
+  },
+  {
+   "columns": 1,
+   "fieldname": "track_jointer_forest",
+   "fieldtype": "Link",
+   "label": "Track Jointer Forest",
+   "options": "Item"
+  },
+  {
+   "fieldname": "track_jointer_forest_qty",
+   "fieldtype": "Float",
+   "label": "Track Jointer Forest QTY",
+   "precision": "2"
+  },
+  {
+   "columns": 1,
+   "fieldname": "underlap",
+   "fieldtype": "Link",
+   "label": "Underlap",
+   "options": "Item"
+  },
+  {
+   "columns": 1,
+   "fieldname": "endcap_manual_track_forest",
+   "fieldtype": "Link",
+   "label": "Endcap Manual Track Forest",
+   "options": "Item"
+  },
+  {
+   "fieldname": "underlap_qty",
+   "fieldtype": "Float",
+   "label": "Underlap QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "endcap_manual_track_forest_qty",
+   "fieldtype": "Float",
+   "label": "Endcap Manual Track Forest QTY",
+   "precision": "2"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-04-18 19:01:07.542002",
+ "modified": "2025-08-04 03:45:54.050327",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Track Item",
  "owner": "Administrator",
  "permissions": [],
+ "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": []

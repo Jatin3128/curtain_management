@@ -287,7 +287,7 @@
     "parenttype": "Curtain Management Settings"
    },
    {
-    "item_code": "Pipe lock",
+    "item_code": "Pipe lock - 120478",
     "item_key": "pipe_lock",
     "parent": "Curtain Management Settings",
     "parentfield": "item_map_shutter",
@@ -308,7 +308,7 @@
     "parenttype": "Curtain Management Settings"
    },
    {
-    "item_code": "Channel Base",
+    "item_code": "Channel Base - 120545",
     "item_key": "channel_base",
     "parent": "Curtain Management Settings",
     "parentfield": "item_map_shutter",
@@ -357,7 +357,7 @@
     "parenttype": "Curtain Management Settings"
    },
    {
-    "item_code": "Handle Machine",
+    "item_code": "Handle Machine - 120701",
     "item_key": "handle_machine",
     "parent": "Curtain Management Settings",
     "parentfield": "item_map_shutter",
@@ -585,7 +585,7 @@
     "parenttype": "Curtain Management Settings"
    }
   ],
-  "modified": "2025-07-07 02:44:48.967920",
+  "modified": "2025-08-04 03:42:34.545115",
   "name": "Curtain Management Settings",
   "shutter_finish_goods": [
    {
@@ -600,21 +600,25 @@
    {
     "belt": "Glydea Belt",
     "corner": "Corner Glydea",
-    "corner_lock": "Corner Lock Glydea",
+    "corner_lock": "Track Lock Glydea",
+    "endcap_manual_track_forest": null,
     "item_code": "Glydea American",
     "motor_base": "Motor Base Glydea",
     "overlap": "Overlap American Glydea",
     "parent": "Curtain Management Settings",
     "parentfield": "track_line_items",
     "parenttype": "Curtain Management Settings",
-    "plastic_baser": "Plastic Baser Glydea",
+    "plastic_baser": "Plastic Baser Glydea ِAmerican",
     "runner": "Runner American Glydea",
-    "track": "Track Glydea"
+    "track": "Track Glydea 7 Mtr",
+    "track_jointer_forest": null,
+    "underlap": null
    },
    {
     "belt": "Glydea Belt",
     "corner": "Corner Glydea",
-    "corner_lock": "Corner Lock Glydea",
+    "corner_lock": "Track Lock Glydea",
+    "endcap_manual_track_forest": null,
     "item_code": "Glydea Wave",
     "motor_base": "Motor Base Glydea",
     "overlap": "Overlap Wave Glydea",
@@ -623,12 +627,15 @@
     "parenttype": "Curtain Management Settings",
     "plastic_baser": "Plastic Baser",
     "runner": "Runner Glydea Wave",
-    "track": "Track Glydea"
+    "track": "Track Glydea 7 Mtr",
+    "track_jointer_forest": null,
+    "underlap": null
    },
    {
     "belt": null,
     "corner": "Corner Manual",
     "corner_lock": "Corner Lock",
+    "endcap_manual_track_forest": null,
     "item_code": "Manual American",
     "motor_base": null,
     "overlap": null,
@@ -637,12 +644,15 @@
     "parenttype": "Curtain Management Settings",
     "plastic_baser": null,
     "runner": "Runner Manual American",
-    "track": "Manual Track"
+    "track": "Track Manual 6 Mtr",
+    "track_jointer_forest": null,
+    "underlap": null
    },
    {
     "belt": null,
     "corner": "Corner Manual",
     "corner_lock": "Corner Lock",
+    "endcap_manual_track_forest": null,
     "item_code": "Manual Wave",
     "motor_base": null,
     "overlap": null,
@@ -651,63 +661,77 @@
     "parenttype": "Curtain Management Settings",
     "plastic_baser": null,
     "runner": "Runner Manual Wave",
-    "track": "Manual Track"
+    "track": "Track Manual 6 Mtr",
+    "track_jointer_forest": null,
+    "underlap": null
    },
    {
     "belt": "Forest Belt",
     "corner": "Corner Forest",
     "corner_lock": "Corner Lock Forest",
+    "endcap_manual_track_forest": null,
     "item_code": "Forest Motorized American",
-    "motor_base": "Motor Base Forest",
-    "overlap": "Overlap American Forest",
+    "motor_base": "Motor Base Return Forest",
+    "overlap": "FMS Overlap",
     "parent": "Curtain Management Settings",
     "parentfield": "track_line_items",
     "parenttype": "Curtain Management Settings",
     "plastic_baser": "Plastic Baser Forest",
     "runner": "Runner American Forest",
-    "track": "Track Forest Motorized"
+    "track": "Motorized Track  Forest 6 Mtr",
+    "track_jointer_forest": "Track Jointer Forest",
+    "underlap": "FMS Underlap"
    },
    {
     "belt": "Forest Belt",
     "corner": "Corner Forest",
     "corner_lock": "Corner Lock Forest",
+    "endcap_manual_track_forest": null,
     "item_code": "Forest Motorized Wave",
-    "motor_base": "Motor Base Forest",
-    "overlap": "Overlap Wave Forest",
+    "motor_base": "Motor Base Return Forest",
+    "overlap": "FMS Overlap",
     "parent": "Curtain Management Settings",
     "parentfield": "track_line_items",
     "parenttype": "Curtain Management Settings",
     "plastic_baser": "Plastic Baser Forest",
     "runner": "Runner Forest Wave",
-    "track": "Track Forest Motorized"
+    "track": "Motorized Track  Forest 6 Mtr",
+    "track_jointer_forest": "Track Jointer Forest",
+    "underlap": "FMS Underlap"
    },
    {
     "belt": null,
-    "corner": "Corner Manual Forest",
+    "corner": "Corner Forest",
     "corner_lock": "Corner Lock Manual Forest",
+    "endcap_manual_track_forest": "Endcap Manual Track Forest",
     "item_code": "Forest Manual American",
     "motor_base": null,
-    "overlap": null,
+    "overlap": "Overlap Forest Manual CS",
     "parent": "Curtain Management Settings",
     "parentfield": "track_line_items",
     "parenttype": "Curtain Management Settings",
     "plastic_baser": null,
-    "runner": "Runner Manual American",
-    "track": "Manual Track Forest"
+    "runner": "Runner American Forest",
+    "track": "Manual Track  Forest 6 Mtr",
+    "track_jointer_forest": null,
+    "underlap": "Underlap Forest Manual"
    },
    {
     "belt": null,
-    "corner": "Corner Manual Forest",
+    "corner": "Corner Forest",
     "corner_lock": "Corner Lock Manual Forest",
+    "endcap_manual_track_forest": "Endcap Manual Track Forest",
     "item_code": "Forest Manual Wave",
     "motor_base": null,
-    "overlap": null,
+    "overlap": "Overlap Forest Manual CS",
     "parent": "Curtain Management Settings",
     "parentfield": "track_line_items",
     "parenttype": "Curtain Management Settings",
     "plastic_baser": null,
-    "runner": "Runner Manual Wave",
-    "track": "Manual Track Forest"
+    "runner": "Runner Forest Wave",
+    "track": "Manual Track  Forest 6 Mtr",
+    "track_jointer_forest": null,
+    "underlap": "Underlap Forest Manual"
    }
   ]
  }

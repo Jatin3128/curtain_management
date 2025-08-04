@@ -14,7 +14,10 @@
   "plastic_baser",
   "motor_base",
   "corner",
-  "corner_lock"
+  "corner_lock",
+  "underlap",
+  "track_jointer_forest",
+  "endcap_manual_track_forest"
  ],
  "fields": [
   {
@@ -97,17 +100,43 @@
    "label": "Corner Lock",
    "link_filters": "[]",
    "options": "Item"
+  },
+  {
+   "columns": 1,
+   "fieldname": "track_jointer_forest",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Track Jointer Forest",
+   "link_filters": "[]",
+   "options": "Item"
+  },
+  {
+   "columns": 1,
+   "fieldname": "endcap_manual_track_forest",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Endcap Manual Track Forest",
+   "options": "Item"
+  },
+  {
+   "columns": 1,
+   "fieldname": "underlap",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Underlap",
+   "options": "Item"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-03-30 01:09:58.019437",
+ "modified": "2025-08-04 03:38:06.733243",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "track defaults",
  "owner": "Administrator",
  "permissions": [],
+ "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": []
