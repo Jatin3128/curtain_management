@@ -166,7 +166,11 @@ frappe.ui.form.on("Track Item", {
         let settings = await frappe.db.get_doc("Curtain Management Settings");
         await row_calculate(row, frm, settings.item_map_track_type);
 	},
-    
+    async fabric_tape(frm, ctd,cdn){
+        let row = locals[ctd][cdn];
+        let settings = await frappe.db.get_doc("Curtain Management Settings");
+        await row_calculate(row, frm, settings.item_map_track_type);
+    }
 });
 
 
@@ -198,32 +202,28 @@ async function row_calculate(row, frm, item_map) {
                 row.motor_base_qty = row.qty;
                 row.corner_qty = Math.round(row.width / 65) * row.qty;
                 row.corner_lock_qty = 2 * row.qty;
-                // Fabric tape calculation for Wave Wide/Thin
-                if (row.fabric_tape && row.fabric_tape.toLowerCase().includes('wide')) {
-                    row.fabric_tape_qty = Math.round((row.width / 100 * 2.6) * 10) / 10 * row.qty;
-                } else if (row.fabric_tape && row.fabric_tape.toLowerCase().includes('thin')) {
-                    row.fabric_tape_qty = Math.round((row.width / 100 * 2.25) * 10) / 10 * row.qty;
-                }
+               
                 frm.refresh_field('items');
                 return;
             }
 
             // ------------ MANUAL AMERICAN (Track Manual 6 Mtr) ------------
             if (item.item_key == "manual_american") {
-                row.track_qty = (row.width / 100) * row.qty;
+                row.track_qty = (row.width) * row.qty;
                 row.runner_qty = Math.round(row.width / 100 * 10) * row.qty;
-                // American Fabric Tape
-                if (row.fabric_tape && row.fabric_tape.toLowerCase().includes('american')) {
-                    row.fabric_tape_qty = Math.round((row.width / 100 * 2.25) * 10) / 10 * row.qty;
-                }
+              
+                row.corner_qty = Math.round(row.width / 65) * row.qty;
+                row.corner_lock_qty = 2 * row.qty;
                 frm.refresh_field('items');
                 return;
             }
 
             // ------------ MANUAL WAVE (Track Manual 6 Mtr) ------------
             if (item.item_key == "manual_wave") {
-                row.track_qty = (row.width / 100) * row.qty;
+                row.track_qty = (row.width) * row.qty;
                 row.runner_qty = (row.width / 100) * row.qty;
+                row.corner_qty = Math.round(row.width / 65) * row.qty;
+                row.corner_lock_qty = 2 * row.qty;
                 // Wave specific tape logic (add if required)
                 frm.refresh_field('items');
                 return;
@@ -235,7 +235,7 @@ async function row_calculate(row, frm, item_map) {
                 row.runner_qty = Math.round(row.width / 100 * 10) * row.qty;
                 row.belt_qty = ((row.width / 100) * 2.2) * row.qty;
                 row.overlap_qty = row.qty;
-                row.plastic_baser_qty = (row.open_from == "Middle") ? row.qty * 2 : row.qty;
+              
                 row.motor_base_qty = row.qty;
                 row.corner_qty = Math.round(row.width / 65) * row.qty;
                 row.underlap_qty = (row.open_from == "Middle") ? row.qty : 0;               
@@ -251,7 +251,6 @@ async function row_calculate(row, frm, item_map) {
                 row.belt_qty = ((row.width / 100) * 2.2) * row.qty;
                 row.overlap_qty = row.qty;
                 row.underlap_qty = (row.open_from == "Middle") ? row.qty : 0;
-                row.plastic_baser_qty = (row.open_from == "Middle") ? row.qty * 2 : row.qty;
                 row.motor_base_qty = row.qty;
                 row.corner_qty = Math.round(row.width / 65) * row.qty;
                 
@@ -264,9 +263,10 @@ async function row_calculate(row, frm, item_map) {
                 row.track_qty = row.width * row.qty;
                 row.runner_qty = Math.round(row.width / 100 * 10) * row.qty;
                 row.track_jointer_forest_qty = (row.width > 470) ? row.qty : 0;
-                row.endcap_manual_track_forest_qty = row.qty;
+                row.endcap_manual_track_forest_qty = row.qty*2;
                 row.underlap_qty = (row.open_from == "Middle") ? row.qty : 0;
                 row.overlap_qty = (row.open_from != "Middle") ? row.qty : 0;
+                row.corner_qty = Math.round(row.width / 65) * row.qty;
                 frm.refresh_field('items');
                 return;
             }
@@ -277,9 +277,10 @@ async function row_calculate(row, frm, item_map) {
                 // If your spec requires a fixed runner count (e.g. 18 runners/m), set here; default to 18 for new file
                 row.runner_qty = Math.round((row.width / 100) * 18 * row.qty);
                 row.track_jointer_forest_qty = (row.width > 470) ? row.qty : 0;
-                row.endcap_manual_track_forest_qty = row.qty;
+                row.endcap_manual_track_forest_qty = row.qty*2;
                 row.underlap_qty = (row.open_from == "Middle") ? row.qty : 0;
                 row.overlap_qty = (row.open_from != "Middle") ? row.qty : 0;
+                row.corner_qty = Math.round(row.width / 65) * row.qty;
                 frm.refresh_field('items');
                 return;
             }
