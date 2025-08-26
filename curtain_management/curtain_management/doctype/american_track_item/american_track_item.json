@@ -1,0 +1,475 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-06-25 12:06:39.623772",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "type",
+  "track_type",
+  "column_break_umvm",
+  "width",
+  "height",
+  "qty",
+  "colour",
+  "column_break_cncy",
+  "location",
+  "open_from",
+  "price_section",
+  "fabric_rate",
+  "fabric_amount",
+  "track_rate",
+  "track_amount",
+  "column_break_ngse",
+  "stitching_rate",
+  "stitching_amount",
+  "remote_rate",
+  "remote_amount",
+  "column_break_klmf",
+  "motor_rate",
+  "motor_amount",
+  "section_break_qaqw",
+  "fabric_fullness",
+  "sheer_fullness",
+  "column_break_ayab",
+  "fabric_roll_width",
+  "sheer_roll_width",
+  "column_break_ugcy",
+  "fabric_parts",
+  "sheer_parts",
+  "column_break_btwx",
+  "fabric_qty",
+  "sheer_qty",
+  "accessories_section",
+  "track",
+  "motor",
+  "motor_base",
+  "fabric_tape",
+  "runner",
+  "plastic_baser",
+  "column_break_rdye",
+  "track_qty",
+  "motor_qty",
+  "motor_base_qty",
+  "fabric_tape_qty",
+  "runner_qty",
+  "plastic_baser_qty",
+  "column_break_aben",
+  "remote",
+  "belt",
+  "corner",
+  "corner_lock",
+  "overlap",
+  "column_break_gypl",
+  "remote_qty",
+  "belt_qty",
+  "corner_qty",
+  "corner_lock_qty",
+  "overlap_qty"
+ ],
+ "fields": [
+  {
+   "fieldname": "track_type",
+   "fieldtype": "Link",
+   "label": "Track Type",
+   "link_filters": "[[\"Item\",\"item_group\",\"=\",\"Track\"]]",
+   "options": "Item"
+  },
+  {
+   "fieldname": "column_break_umvm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "width",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Width",
+   "non_negative": 1,
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_cncy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "height",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Height",
+   "non_negative": 1,
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "QTY",
+   "non_negative": 1,
+   "precision": "0"
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Data",
+   "label": "Location"
+  },
+  {
+   "fieldname": "open_from",
+   "fieldtype": "Select",
+   "label": "Open From",
+   "options": "\nRight\nLeft\nMiddle"
+  },
+  {
+   "fieldname": "section_break_qaqw",
+   "fieldtype": "Section Break"
+  },
+  {
+   "description": "In Percent",
+   "fieldname": "fabric_fullness",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Fabric Fullness",
+   "non_negative": 1,
+   "precision": "0"
+  },
+  {
+   "description": "In Percent",
+   "fieldname": "sheer_fullness",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Sheer Fullness",
+   "non_negative": 1,
+   "precision": "0"
+  },
+  {
+   "fieldname": "column_break_ayab",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fabric_roll_width",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Fabric Roll Width"
+  },
+  {
+   "fieldname": "sheer_roll_width",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Sheer Roll Width"
+  },
+  {
+   "fieldname": "column_break_ugcy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fabric_parts",
+   "fieldtype": "Float",
+   "label": "Fabric Parts",
+   "precision": "0"
+  },
+  {
+   "fieldname": "sheer_parts",
+   "fieldtype": "Float",
+   "label": "Sheer Parts",
+   "precision": "0"
+  },
+  {
+   "fieldname": "column_break_btwx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fabric_qty",
+   "fieldtype": "Float",
+   "label": "Fabric QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "sheer_qty",
+   "fieldtype": "Float",
+   "label": "Sheer QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "accessories_section",
+   "fieldtype": "Section Break",
+   "label": "Accessories "
+  },
+  {
+   "fieldname": "track",
+   "fieldtype": "Link",
+   "label": "Track",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Motor\"]]",
+   "options": "Item"
+  },
+  {
+   "fieldname": "motor",
+   "fieldtype": "Link",
+   "label": "Motor",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Motor\"]]",
+   "options": "Item"
+  },
+  {
+   "fieldname": "motor_base",
+   "fieldtype": "Link",
+   "label": "Motor Base",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Motor\"]]",
+   "options": "Item"
+  },
+  {
+   "fieldname": "fabric_tape",
+   "fieldtype": "Link",
+   "label": "Fabric Tape",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Motor\"]]",
+   "options": "Item"
+  },
+  {
+   "fieldname": "runner",
+   "fieldtype": "Link",
+   "label": "Runner",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Motor\"]]",
+   "options": "Item"
+  },
+  {
+   "fieldname": "plastic_baser",
+   "fieldtype": "Link",
+   "label": "Plastic Baser",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Motor\"]]",
+   "options": "Item"
+  },
+  {
+   "fieldname": "column_break_rdye",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "track_qty",
+   "fieldtype": "Float",
+   "label": "Track QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "motor_qty",
+   "fieldtype": "Float",
+   "label": "Motor QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "motor_base_qty",
+   "fieldtype": "Float",
+   "label": "Motor Base QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "fabric_tape_qty",
+   "fieldtype": "Float",
+   "label": "Fabric Tape QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "runner_qty",
+   "fieldtype": "Float",
+   "label": "Runner QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "plastic_baser_qty",
+   "fieldtype": "Float",
+   "label": "Plastic Baser QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_aben",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "remote",
+   "fieldtype": "Link",
+   "label": "Remote",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Remote\"]]",
+   "options": "Item"
+  },
+  {
+   "fieldname": "belt",
+   "fieldtype": "Link",
+   "label": "Belt",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Remote\"]]",
+   "options": "Item"
+  },
+  {
+   "fieldname": "corner",
+   "fieldtype": "Link",
+   "label": "Corner",
+   "options": "Item"
+  },
+  {
+   "fieldname": "corner_lock",
+   "fieldtype": "Link",
+   "label": "Corner Lock",
+   "options": "Item"
+  },
+  {
+   "fieldname": "overlap",
+   "fieldtype": "Link",
+   "label": "Overlap",
+   "link_filters": "[[\"Item\",\"custom_accessory_type\",\"=\",\"Remote\"]]",
+   "options": "Item"
+  },
+  {
+   "fieldname": "column_break_gypl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "remote_qty",
+   "fieldtype": "Float",
+   "label": "Remote QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "belt_qty",
+   "fieldtype": "Float",
+   "label": "Belt QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "corner_qty",
+   "fieldtype": "Float",
+   "label": "Corner QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "corner_lock_qty",
+   "fieldtype": "Float",
+   "label": "Corner Lock QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "overlap_qty",
+   "fieldtype": "Float",
+   "label": "Overlap QTY",
+   "precision": "2"
+  },
+  {
+   "fieldname": "colour",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Colour",
+   "translatable": 1
+  },
+  {
+   "fieldname": "type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Type",
+   "options": "\nManual\nMotorized",
+   "reqd": 1
+  },
+  {
+   "fieldname": "price_section",
+   "fieldtype": "Section Break",
+   "label": "Price"
+  },
+  {
+   "fieldname": "column_break_ngse",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fabric_rate",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Fabric Rate",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "track_rate",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Track Rate",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "stitching_rate",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Stitching Rate",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "fabric_amount",
+   "fieldtype": "Float",
+   "label": "Fabric Amount",
+   "non_negative": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "track_amount",
+   "fieldtype": "Float",
+   "label": "Track Amount",
+   "non_negative": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stitching_amount",
+   "fieldtype": "Float",
+   "label": "Stitching Amount",
+   "non_negative": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remote_rate",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Remote Rate",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "remote_amount",
+   "fieldtype": "Float",
+   "label": "Remote Amount",
+   "non_negative": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_klmf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "motor_rate",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Motor Rate",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "motor_amount",
+   "fieldtype": "Float",
+   "label": "Motor Amount",
+   "non_negative": 1,
+   "precision": "2",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-07-02 11:41:07.592023",
+ "modified_by": "Administrator",
+ "module": "Curtain Management",
+ "name": "American Track Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
