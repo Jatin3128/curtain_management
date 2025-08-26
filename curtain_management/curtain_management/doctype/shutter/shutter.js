@@ -265,7 +265,7 @@ frappe.ui.form.on("Shutter Item", {
 async function calculate_row(row, frm) {
     row.box_size = getValueByHeight(row.height);
     row.box_width = row.width - 1;
-    row.box_qty = row.box_width
+    row.box_qty = (row.box_width/100)*row.qty;
     row.slats_pcs = Math.round((row.height / row.slat_size-2)*row.qty);
     row.slats_width = row.width - 8;
     row.gc_qty = 2*row.qty;
