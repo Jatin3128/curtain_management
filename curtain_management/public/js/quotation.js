@@ -11,7 +11,7 @@ frappe.ui.form.on('Quotation', {
 							fieldname: 'production_doctype',
 							fieldtype: 'Select',
 							// TODO: Add additional doctypes as needed
-							options: ['Curtain Roll', 'American Curtain', 'Track'],
+							options: ['Curtain Roll', 'American Curtain', 'Track', 'Shutter','Hospital Track', 'Smart Film'],
 							reqd: 1
 						},
 						{
