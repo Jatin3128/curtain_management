@@ -20,6 +20,8 @@
   "runner",
   "plastic_baser",
   "remote",
+  "belt",
+  "corner",
   "column_break_kwwe",
   "track_qty",
   "motor_qty",
@@ -28,22 +30,24 @@
   "runner_qty",
   "plastic_baser_qty",
   "remote_qty",
+  "belt_qty",
+  "corner_qty",
   "column_break_xgyz",
-  "belt",
-  "corner",
   "corner_lock",
   "overlap",
   "track_jointer_forest",
   "underlap",
   "endcap_manual_track_forest",
+  "motor_base_forest",
+  "overlap_connector_forest",
   "column_break_teaa",
-  "belt_qty",
-  "corner_qty",
   "corner_lock_qty",
   "overlap_qty",
   "track_jointer_forest_qty",
   "underlap_qty",
-  "endcap_manual_track_forest_qty"
+  "endcap_manual_track_forest_qty",
+  "motor_base_forest_qty",
+  "overlap_connector_forest_qty"
  ],
  "fields": [
   {
@@ -295,12 +299,38 @@
    "fieldtype": "Float",
    "label": "Endcap Manual Track Forest QTY",
    "precision": "2"
+  },
+  {
+   "columns": 1,
+   "fieldname": "motor_base_forest",
+   "fieldtype": "Link",
+   "label": "Motor Base Forest",
+   "options": "Item"
+  },
+  {
+   "fieldname": "motor_base_forest_qty",
+   "fieldtype": "Float",
+   "label": "Motor Base Forest QTY",
+   "precision": "2"
+  },
+  {
+   "columns": 1,
+   "fieldname": "overlap_connector_forest",
+   "fieldtype": "Link",
+   "label": "Overlap Connector Forest",
+   "options": "Item"
+  },
+  {
+   "fieldname": "overlap_connector_forest_qty",
+   "fieldtype": "Float",
+   "label": "Overlap Connector Forest QTY",
+   "precision": "2"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-08-04 03:45:54.050327",
+ "modified": "2025-08-27 01:40:34.493603",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "Track Item",

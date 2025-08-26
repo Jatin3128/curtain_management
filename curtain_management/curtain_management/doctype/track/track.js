@@ -238,7 +238,9 @@ async function row_calculate(row, frm, item_map) {
               
                 row.motor_base_qty = row.qty;
                 row.corner_qty = Math.round(row.width / 65) * row.qty;
-                row.underlap_qty = (row.open_from == "Middle") ? row.qty : 0;               
+                row.underlap_qty = (row.open_from == "Middle") ? row.qty : 0;
+                row.motor_base_forest_qty = row.qty;
+                row.overlap_connector_forest_qty =  (row.open_from == "Middle") ? row.qty * 2 : row.qty;        
                 
                 frm.refresh_field('items');
                 return;
@@ -253,6 +255,8 @@ async function row_calculate(row, frm, item_map) {
                 row.underlap_qty = (row.open_from == "Middle") ? row.qty : 0;
                 row.motor_base_qty = row.qty;
                 row.corner_qty = Math.round(row.width / 65) * row.qty;
+                row.motor_base_forest_qty = row.qty;
+                row.overlap_connector_forest_qty =  (row.open_from == "Middle") ? row.qty * 2 : row.qty;      
                 
                 frm.refresh_field('items');
                 return;

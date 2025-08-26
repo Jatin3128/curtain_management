@@ -13,11 +13,14 @@
   "overlap",
   "plastic_baser",
   "motor_base",
+  "column_break_xgjo",
   "corner",
   "corner_lock",
   "underlap",
   "track_jointer_forest",
-  "endcap_manual_track_forest"
+  "endcap_manual_track_forest",
+  "motor_base_forest",
+  "overlap_connector_forest"
  ],
  "fields": [
   {
@@ -125,12 +128,34 @@
    "in_list_view": 1,
    "label": "Underlap",
    "options": "Item"
+  },
+  {
+   "fieldname": "column_break_xgjo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "motor_base_forest",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Motor Base Forest",
+   "link_filters": "[]",
+   "options": "Item"
+  },
+  {
+   "columns": 1,
+   "fieldname": "overlap_connector_forest",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Overlap Connector Forest",
+   "link_filters": "[]",
+   "options": "Item"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-08-04 03:38:06.733243",
+ "modified": "2025-08-27 01:38:33.985998",
  "modified_by": "Administrator",
  "module": "Curtain Management",
  "name": "track defaults",
